@@ -1,0 +1,33 @@
+# Pravidla a stav ověření
+
+Tento dokument odděluje ověřená pravidla originálu od návrhů vlastní týmové varianty. Zdrojem pro první průzkum byl veřejný anglický rulebook Trial by Trolley v1 a oficiální demonstrace na PlayingCards.io. Text je pouze shrnutí pravidel, nikoli kopie karet nebo grafiky.
+
+## Ověřený klasický režim
+
+- Hra je určena pro 3–13 hráčů. Jeden hráč je v každém kole průvodčí (rozhodčí), ostatní vytvoří dva přibližně stejně velké týmy.
+- Na začátku kola jeden člen každého týmu dostane tři nevinné karty, jiný tři vinné karty a další tři modifikátory. Při menším týmu může jeden hráč zastávat více rolí.
+- Každá kolej nejprve dostane jednu náhodnou nevinnou kartu z balíčku.
+- Každý tým vybere ze své ruky jednu nevinnou kartu na vlastní kolej.
+- Každý tým vybere jednu vinnou kartu na soupeřovu kolej.
+- Každý tým zahraje jeden modifikátor na libovolnou postavu na libovolné koleji. Při více než třech hráčích v týmu dostává každý další hráč tři modifikátory a jeden zahraje.
+- Po argumentaci průvodčí vybere kolej. Každý hráč týmu na zvolené koleji získá jeden trestný žeton.
+- Všechny zahrané karty se odhodí; dojde-li balíček, zamíchá se odhazovací hromádka.
+- Průvodčím dalšího kola je hráč nalevo od současného průvodčího. Ostatní se posunou tak, aby vznikly nové, přibližně stejně velké týmy.
+- Hra končí, jakmile byl každý hráč jednou průvodčím. Vyhrává hráč s nejmenším počtem trestných žetonů; shoda zůstává shodou.
+
+## Volitelný vlastní týmový režim
+
+Stálé týmy A a B a stálý rozhodčí nejsou základním pravidlem originálu. Budou označeny jako vlastní varianta. Před implementací je potřeba definitivně určit délku partie, týmové bodování a způsob střídání rolí uvnitř týmů.
+
+## Otevřené otázky
+
+- Přesná hot-seat interpretace rolí u 3–5 hráčů, aby každý soukromě viděl jen své karty a ovládání nebylo zdlouhavé.
+- Zda nabídnout volitelnou variantu „Spolupachatelé“, ve které hraje modifikátor každý účastník.
+- Jak řešit pořadí modifikátorů v digitální verzi, protože originál umožňuje týmovou domluvu a fyzické hraní je volnější.
+- Konečná pravidla vlastního týmového režimu.
+- České názvosloví: v prototypu používáme „rozhodčí“, v tematických textech lze později přejít na „průvodčí“.
+
+## Zdroje
+
+- Trial by Trolley Rulebook v1, Explosm / Skybound (veřejně dostupné PDF)
+- Oficiální ukázka Trial by Trolley na PlayingCards.io
