@@ -1,3 +1,4 @@
+import { lightClayPortrait } from "./hand-clay.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
@@ -272,12 +273,16 @@ export function createWorld(container, cards, onSelect, interaction) {
     preview(appearance, canvas) {
       const portrait = new THREE.Scene();
       portrait.background = new THREE.Color(0xe4ddca);
-      const softbox = new THREE.DirectionalLight(0xffefd7, 2);
-      softbox.position.set(-3,6,5);
-      portrait.add(softbox);
+      if (appearance.model === "robot") {
+        lightClayPortrait(portrait);
+      } else {
+        const softbox = new THREE.DirectionalLight(0xffefd7, 2);
+        softbox.position.set(-3,6,5);
+        portrait.add(softbox, new THREE.HemisphereLight(0xfff3df, 0x687953, 2.8));
+      }
       const model = createCharacter({ ...appearance, position: [0, 0, 0] });
       model.scale.setScalar(1);
-      portrait.add(model, new THREE.HemisphereLight(0xfff3df, 0x687953, 2.8));
+      portrait.add(model);
       const lens = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .1, 20);
       const dog = ["dog", "cat"].includes(appearance.model);
       lens.position.set(dog ? 1.95 : 1.15, dog ? 1.5 : 1.75, dog ? 3.2 : 5.12);

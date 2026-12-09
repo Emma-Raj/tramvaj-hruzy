@@ -75,3 +75,7 @@ Hráč vybere kartu a potvrdí ji. Figurka zamíří na první volné místo na 
 Dokončeno dvacet modelů, vlastní úvodní ilustrace, sjednocení obrazovek, volba omezeného pohybu a přehled trestných bodů s trofejí. Statistiky ukazují poslední uloženou partii. Výsledky respektují rozdíl mezi zachráněnou kolejí kola a konečným vítězem podle minima trestných bodů.
 
 Ověření zahrnuje automatické testy herní logiky, vykreslení všech dvaceti náhledů ve WebGL 2 a jedno celé kolo pevných týmů přes hlavní aplikaci v Chromiu. Při střídání byla zkontrolována předávací obrazovka, po vyhodnocení skóre a obnova výsledku po načtení stránky. Výkon na konkrétním školním počítači zbývá vyzkoušet. Následuje vizuální schválení před D3.
+
+## Výtvarná zkouška po D2 · retro robot
+
+Model `robot` má nové tělo, kloubové nohy, žebrované rukávy a ladicí panel. Všechny robotí karty používají stejný model v portrétu i na koleji. V Chromiu se softwarovým WebGL 2 jsme ověřili vykreslení portrétu a figurky v obnovené testovací partii. Srovnání původního a nového robota je v [obrazové příloze](docs/d2/retro-robot.md). Další použití techniky čeká na schválení.

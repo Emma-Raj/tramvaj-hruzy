@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createRetroRobot } from "./retro-robot.js";
 import { sculptModel } from "./sculpts.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -14,8 +15,8 @@ function mesh(geometry, material, position, scale = [1, 1, 1]) {
   return item;
 }
 
-function addFace(group, headY, robot = false) {
-  const faceDepth = robot ? .447 : .398;
+function addFace(group, headY) {
+  const faceDepth = .398;
   for (const x of [-.135, .135]) group.add(mesh(new THREE.SphereGeometry(.039, 12, 8), dark, [x, headY + .06, faceDepth]));
   const smile = mesh(new THREE.TorusGeometry(.085, .014, 8, 14, Math.PI), dark, [0, headY - .06, faceDepth + .016]);
   smile.rotation.z = Math.PI;
@@ -53,35 +54,9 @@ function createHuman(card) {
   return group;
 }
 
-function createRobot(card) {
-  const group = new THREE.Group();
-  const main = new THREE.MeshStandardMaterial({ color: card.color, roughness: .94 });
-  const accent = new THREE.MeshStandardMaterial({ color: card.accent, roughness: .55 });
-  group.add(mesh(new THREE.CapsuleGeometry(.58, .75, 8, 18), main, [0, 1.25, 0]));
-  group.add(mesh(new RoundedBoxGeometry(.96, .78, .83, 4, .21), main, [0, 2.25, 0]));
-  group.add(mesh(new THREE.SphereGeometry(.1, 14, 10), accent, [0, 2.84, 0]));
-  group.add(mesh(new THREE.CapsuleGeometry(.04, .18, 4, 8), main, [0, 2.71, 0]));
-  group.userData.legs = [];
-  for (const x of [-.42, .42]) {
-    group.add(mesh(new THREE.CapsuleGeometry(.12, .65, 6, 12), main, [x * 1.55, 1.35, 0]));
-    const leg = new THREE.Group();
-    leg.position.set(x*.75,.80,0);
-    group.add(leg);
-    group.userData.legs.push(leg);
-    leg.add(mesh(new THREE.CapsuleGeometry(.17,.43,5,12),main,[0,-.4,0]));
-    leg.add(mesh(new RoundedBoxGeometry(.33,.18,.45,2,.07),dark,[0,-.70,.07]));
-    group.add(mesh(new THREE.SphereGeometry(.12,12,8),accent,[x*1.35,2.24,0]));
-
-  }
-  group.add(mesh(new THREE.CircleGeometry(.18, 18), accent, [0, 1.42, .59]));
-  group.add(mesh(new RoundedBoxGeometry(.65,.32,.09,3,.04),accent,[0,2.26,.39]));
-  addFace(group, 2.25, true);
-  return group;
-}
-
 export function createCharacter(card) {
   const root = new THREE.Group();
-  const model = sculptModel(card.model) ?? (card.model === "robot" ? createRobot(card) : createHuman(card));
+  const model = sculptModel(card.model) ?? (card.model === "robot" ? createRetroRobot() : createHuman(card));
   root.add(model);
   root.position.set(...card.position);
   root.userData.card = card;

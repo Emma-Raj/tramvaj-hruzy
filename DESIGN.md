@@ -54,3 +54,11 @@ Lékaře rozlišuje světlý plášť a stetoskop, vědkyni drdol, obroučky a b
 Úvodní obrazovka používá vlastní ilustraci vytvořenou pro projekt pomocí generátoru obrázků. Soubor WebP se načítá lokálně. Papírové plochy, petrolejová tlačítka, teplé terakotové akcenty a výrazné patkové titulky propojují nabídku, předávání, karty a výsledky. Trofej i zámek jsou tvořené CSS.
 
 Všech dvacet identifikátorů databáze vede ke konkrétní figurce. Lidské modely sdílejí části obličeje a těla, kostým doplňují účes, pokrývka hlavy, oděv nebo nástroj. Zvířata mají čtyři pohyblivé nohy, robot mechanické končetiny a mimozemšťan tykadla. Portréty vznikají stejnou funkcí jako figurky na kolejích. Scéna sdílí jeden WebGL renderer s náhledy a vykresluje nejvýše třicet snímků za sekundu. Při omezeném pohybu se statický záběr znovu vykreslí až při změně kamery nebo rozměrů.
+
+## Zkouška ručně tvarované plastelíny · retro robot
+
+Robot vychází z tvaru stolního rádia. Šalvějový plášť, krémový obličej, meruňkové boty a tmavá spára mezi díly pomáhají číst siluetu i v malém náhledu. Tlačítka, ručička ladění a krátké oblouky v rohu obličejové destičky jsou součástí geometrie.
+
+Modul `hand-clay.js` generuje za běhu dvě dlaždice 192 × 192 ze společného periodického vzoru. Jedna mění jas pigmentu, druhá směr odrazu světla na drobných rýhách. Materiály podle barvy sdílejí obě mapy. Při vzdálení kamery se používají menší úrovně textury, aby jemné proužky neblikaly. Větší otlaky mění samotný obrys zaoblených dílů.
+
+Portrét robota má teplé boční světlo, chladné protisvětlo a rozptýlené vyplnění stínů. Na kolejích materiál reaguje na dosavadní denní osvětlení. O použití textur a světel u dalších figur rozhodne vizuální posouzení robota.
