@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createDemo, validateDeck, playCard, moveFigure, decide, figures, draw, endDebate } from "../js/demo.js";
+import { createDemo, validateDeck, playCard, moveFigure, decide, figures, draw, endDebate, modelAppearance, renderableFigure } from "../js/demo.js";
 import { getRoleView, requestRole, revealPendingRole, ROLES } from "../js/game.js";
 
 const deck = JSON.parse(readFileSync(new URL("../tramvaj-karty.json", import.meta.url), "utf8"));
@@ -57,4 +57,12 @@ test("prázdný dobírací balíček znovu zamíchá odhozené karty", () => {
   const cards = Array.from({ length: 3 }, () => draw(pile, () => 0));
   assert.deepEqual(cards, ["a", "c", "b"]);
   assert.deepEqual(pile.discard, []);
+});
+
+test("figurky D2 mají stejný model v náhledu karty i na stanovišti", () => {
+  for (const model of ["doctor", "scientist", "dog"]) {
+    const card = deck.find(entry => entry.model === model);
+    assert.equal(modelAppearance(card).model, model);
+    assert.equal(renderableFigure({ ...card, slot: "team-a-0" }).model, model);
+  }
 });

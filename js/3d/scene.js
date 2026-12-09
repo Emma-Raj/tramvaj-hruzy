@@ -102,6 +102,27 @@ function addTram(scene) {
       tram.add(lamp);
     }
   }
+  const brass = standard(0xb78949);
+  const enamel = standard(0xf1d3a1);
+  for (const side of [-1,1]) {
+    const trim = new THREE.Mesh(new RoundedBoxGeometry(3.13,.09,.08,2,.03), enamel);
+    trim.position.set(0,.99,side*.781);
+    tram.add(trim);
+    for (const x of [-.03,.54]) {
+      const handle = new THREE.Mesh(new THREE.CapsuleGeometry(.034,.32,4,8), brass);
+      handle.position.set(x,1.08,side*.82);
+      tram.add(handle);
+    }
+  }
+  const wire = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-.69,2.13,0), new THREE.Vector3(.13,2.73,0),
+    new THREE.Vector3(.74,2.18,0)
+  ]);
+  tram.add(new THREE.Mesh(new THREE.TubeGeometry(wire,16,.049,8,false), brass));
+  const bell = new THREE.Mesh(new THREE.SphereGeometry(.19,16,10),brass);
+  bell.scale.y=.7;
+  bell.position.set(1.05,2.19,0);
+  tram.add(bell);
   tram.position.set(-7.3, .09, 0);
   scene.add(tram);
 }
@@ -257,12 +278,17 @@ export function createWorld(container, cards, onSelect, interaction) {
     scene, camera, renderer, labelRenderer, controls, characters, animateNature,
     preview(appearance, canvas) {
       const portrait = new THREE.Scene();
+      portrait.background = new THREE.Color(0xe4ddca);
+      const softbox = new THREE.DirectionalLight(0xffefd7, 2);
+      softbox.position.set(-3,6,5);
+      portrait.add(softbox);
       const model = createCharacter({ ...appearance, position: [0, 0, 0] });
       model.scale.setScalar(1);
       portrait.add(model, new THREE.HemisphereLight(0xfff3df, 0x687953, 2.8));
       const lens = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .1, 20);
-      lens.position.set(.9, 1.8, 5);
-      lens.lookAt(0, 1.45, 0);
+      const dog = appearance.model === "dog";
+      lens.position.set(dog ? 1.95 : 1.15, dog ? 1.5 : 1.75, dog ? 3.2 : 4.65);
+      lens.lookAt(0, dog ? .95 : 1.38, 0);
       const size = renderer.getSize(new THREE.Vector2());
       renderer.setSize(canvas.width, canvas.height, false);
       renderer.render(portrait, lens);

@@ -16,9 +16,9 @@ export function mountBoard(container, cards, select, move, destinations, preview
       else {
         const ctx = canvas.getContext("2d");
         ctx.fillStyle = "#79549a";
-        ctx.font = "44px serif";
+        ctx.font = "96px serif";
         ctx.textAlign = "center";
-        ctx.fillText("✦", 50, 60);
+        ctx.fillText("✦", canvas.width / 2, canvas.height * .68);
       }
     }
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;

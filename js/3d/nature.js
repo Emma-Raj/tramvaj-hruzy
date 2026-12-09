@@ -48,6 +48,30 @@ export function addNature(scene) {
     scene.add(bird);
     return { bird, wings };
   });
+  // Clustered clover, wildflowers and rounded stones in one instanced draw.
+  const meadow = new THREE.InstancedMesh(blob, new THREE.MeshStandardMaterial({ roughness: .97 }), 360);
+  const transform = new THREE.Object3D();
+  let count = 0;
+  function sprig(x,y,z,w,h,d,color,angle) {
+    transform.position.set(x,y,z);
+    transform.scale.set(w,h,d);
+    transform.rotation.set(0,angle,.17*Math.sin(angle));
+    transform.updateMatrix();
+    meadow.setMatrixAt(count,transform.matrix);
+    meadow.setColorAt(count++,new THREE.Color(color));
+  }
+  for (let i=0;i<60;i++) {
+    const a=i*2.39996, r=8+(i%7)*.98;
+    const x=r*Math.cos(a), z=r*Math.sin(a);
+    if (Math.abs(x)<11 && Math.abs(z)<8) continue;
+    const y=-.06-r*r*.00082;
+    for(let j=0;j<3;j++) sprig(x+.13*Math.cos(j*2),y+.08,z+.13*Math.sin(j*2),.18,.065,.12,0x67955d,j*2);
+    sprig(x,y+.13,z,.039,.24,.039,0x507a53,a);
+    sprig(x,y+.38,z,.14,.10,.14,i%2 ? 0xf3bd72 : 0xdd9984,a);
+    sprig(x+.35,y+.04,z-.15,.23,.13,.16,0xa8a496,a);
+  }
+  meadow.count=count;
+  scene.add(meadow);
   return (elapsed) => {
     moving.forEach((flower, i) => { flower.rotation.z = Math.sin(elapsed * 1.4 + i) * .12; });
     birds.forEach(({ bird, wings }, i) => {

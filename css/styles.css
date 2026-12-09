@@ -90,7 +90,7 @@ h1 { margin-bottom: .2rem; font-size: clamp(2.4rem, 9vw, 5.2rem); line-height: .
 }
 
 .dealt-deck summary { cursor: pointer; margin-bottom: .85rem; background: repeating-linear-gradient(135deg, #ffc857 0 9px, #ffdb8d 9px 18px); }
-.card-preview { display: block; width: 100px; height: 90px; margin: 0 auto .35rem; background: #e8efd9; border-radius: 12px; }
+.card-preview { display: block; width: min(100%, 180px); height: auto; margin: 0 auto .35rem; background: #e8efd9; border-radius: 12px; }
 .card:has(select:valid) { outline: 4px solid #6d3fc0; outline-offset: 2px; }
 
 .game-screen { width: min(1450px, 100%); padding: clamp(.8rem, 2vw, 1.5rem); }

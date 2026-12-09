@@ -44,3 +44,7 @@ Přibližně 20 původních opakovaně použitelných procedurálních 3D model�
 Plocha dominuje obrazovce. Týmy označují dvě barevná stanoviště, názvy postav zůstávají nad figurkami a symbol ✦ označuje modifikátory. Myš ukazuje krátký popis. Kliknutí nebo dotyk otevírá detail. Sbalený přehled umožňuje ovládání klávesnicí i bez WebGL.
 
 D2 rozvine modely, materiály, animace, náhledy a plastelínový vzhled všech obrazovek. D3 doplní přeskočitelnou výsledkovou sekvenci s tramvají, trofejí a tancem. D4 rozšíří motivy karet a přidá volitelné hosty. D5 doplní zvuky, hudbu a hlasitost.
+
+## Tři vzory D2 v hlavní hře
+
+Lékaře rozlišuje světlý plášť a stetoskop, vědkyni drdol, obroučky a baňka. Pes má čtyřnohou siluetu, převislé uši a obojek. Modul sculpts.js skládá díly ze sdíleného nepravidelného oválu, křivek a matných materiálů s procedurálním reliéfem. Karta používá stejnou figurku s portrétním osvětlením. Drobné rostliny a kameny na okraji louky sdílejí jednu instancovanou síť.

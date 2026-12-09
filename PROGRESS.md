@@ -61,3 +61,9 @@ Je potřeba schválit barevnost, čitelnost štítků, styl procedurálních pos
 ## Technická poznámka k ověření
 
 Automatické testy, syntaxe modulů, dostupnost CDN a chování při chybě byly ověřeny v cloudovém prostředí. Jeho spravovaný Chrome má WebGL vypnuté na úrovni rendereru, proto v něm nebylo možné vizuálně ověřit samotný 3D obraz. Prototyp je nutné před schválením otevřít také v běžném Chrome, Firefoxu nebo Edge s aktivním WebGL.
+
+## D2 · První výtvarná kontrola
+
+V hlavní hře se lékař, vědkyně a pes zobrazují na stanovištích i na rozdaných kartách. Přibyly pohyblivé nohy, psí ocas, detaily tramvaje a porost na okraji louky. Databáze 140 karet i pravidla zůstávají kompatibilní s uloženými partiemi.
+
+Regresní sada pokrývá také přiřazení všech tří modelů na kartě a na stanovišti. Skutečné vykreslení jsme ověřili v Chromiu se softwarovým WebGL 2 přes obnovení partie, převzetí obrazovky a otevření balíčku. [Srovnávací snímky](docs/d2/README.md) ukazují obě verze ve stejné testovací pozici. Plynulost na školním počítači zbývá posoudit při vizuálním schválení.

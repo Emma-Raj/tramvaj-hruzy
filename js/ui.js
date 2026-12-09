@@ -78,7 +78,7 @@ export function createUI(root, handlers) {
         ? figures(game).map(figure => ({ id: figure.id, label: figure.title }))
         : allowedSlots(game, card);
       const category = { positive: "Nevinná postava", negative: "Vinná postava", modifier: "Modifikátor" }[card.category];
-      return `<article class="card"><canvas class="card-preview" width="100" height="90" aria-hidden="true"></canvas><span class="tag">${category}</span>
+      return `<article class="card"><canvas class="card-preview" width="240" height="216" aria-hidden="true"></canvas><span class="tag">${category}</span>
         <h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
         <form data-play="${escapeHtml(card.id)}">
           <label>Cíl <select name="destination" required>

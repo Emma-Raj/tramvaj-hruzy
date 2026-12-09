@@ -8,6 +8,15 @@ export function animateCharacters(characters, elapsed, reducedMotion = false) {
     character.scale.setScalar(Math.max(.001, eased));
     const breath = reducedMotion || progress < 1 ? 0 : Math.sin(elapsed * 2.2 + index) * .013;
     character.scale.y *= 1 + breath;
+    const rig = character.userData.model.userData;
+    if (rig.legs) {
+      character.scale.set(1, 1 + breath, 1);
+      character.position.z = character.userData.card.position[2] + (1 - eased) * .85;
+      rig.legs.forEach((leg, i) => {
+        leg.rotation.x = reducedMotion ? 0 : Math.sin(progress * Math.PI * 4 + i * Math.PI) * .3 * (1-progress);
+      });
+      if (rig.tail) rig.tail.rotation.z = reducedMotion ? 0 : Math.sin(elapsed * 4) * .29;
+    }
     character.rotation.y = reducedMotion ? 0 : Math.sin(elapsed * .75 + index * 1.7) * .06;
   });
 }

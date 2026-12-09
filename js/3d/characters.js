@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { sampleModel } from "./sculpts.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const skin = new THREE.MeshStandardMaterial({ color: 0xffc9a8, roughness: .8 });
@@ -71,7 +72,7 @@ function createRobot(card) {
 
 export function createCharacter(card) {
   const root = new THREE.Group();
-  const model = card.model === "robot" ? createRobot(card) : createHuman(card);
+  const model = sampleModel(card.model) ?? (card.model === "robot" ? createRobot(card) : createHuman(card));
   root.add(model);
   root.position.set(...card.position);
   root.userData.card = card;

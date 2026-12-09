@@ -168,7 +168,7 @@ export function finishRound(game, savedTeam) {
 }
 
 export function modelAppearance(figure) {
-  const model = ["robot", "scientist", "firefighter"].includes(figure.model) ? figure.model : "person";
+  const model = ["doctor", "dog", "robot", "scientist", "firefighter"].includes(figure.model) ? figure.model : "person";
   const hue = MODELS.indexOf(figure.model) * 47 % 360;
   return {
     model, color: "hsl(" + hue + ", 42%, 54%)", accent: 0xf0dbaf

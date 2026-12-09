@@ -39,3 +39,5 @@
 - D3 · Filmové odhalení za 8–10 sekund s kamerou, symbolickým přechodem, trofejí, konfetami a tancem. Přeskočení a vypnutí zvuku.
 - D4 · Obměna 15–20 karet při zachování 140 položek a volitelné bonusové osobnosti bez vlivu na bodování.
 - D5 · Originální či licencované zvuky, hudba a nastavení hlasitosti. Realizace těchto etap následuje po schválení.
+
+Tři vzorové modely D2, jejich kartičky a první úpravy krajiny čekají na vizuální schválení. Poté naváže rozšíření sady figur a jednotný vzhled menu, předávacích obrazovek a výsledků.
