@@ -8,3 +8,14 @@
 6. **Pohyb a zvuk** – jemné přechody, symbolické vyhodnocení kola, přístupné ovládání zvuku a animací.
 7. **Správa hry** – ukládání, obnovení, historie, statistiky, časovač a administrace rozhodčího.
 8. **Dokončení** – responzivní a přístupnostní testy, opravy a nasazení na GitHub Pages.
+
+## Vizuální větev 3D prototypu
+
+1. **Audit repozitáře** – ověřit oddělení herní logiky, UI a dat. *(dokončeno)*
+2. **3D architektura** – samostatná stránka a moduly scény, modelů, animací a dat. *(dokončeno)*
+3. **Minimální prostředí** – louka, les, dvě koleje a procedurální tramvaj. *(dokončeno)*
+4. **Tři vzorové postavy** – vědkyně, hasič a robot. *(dokončeno)*
+5. **Interakce** – omezená otočná kamera, zoom, štítky, výběr a základní animace. *(dokončeno)*
+6. **Napojení karet** – až po schválení vzhledu a výkonu.
+7. **Další modely a zvuky** – až po schválení prototypu.
+8. **Integrace a testování** – postupné napojení na veřejnou herní plochu bez narušení hot-seat soukromí.

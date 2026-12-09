@@ -13,6 +13,24 @@ Původní hravá kreslená atmosféra, ale bez kopírování komerčních ilustr
 - Rozvržení se skládá do jednoho sloupce na mobilu.
 - Animace respektují systémové nastavení omezení pohybu.
 
+## Schvalovaný 3D směr
+
+- Scéna je samostatná od hlavního UI, dokud nebude schválen vzhled a výkon.
+- Three.js vykresluje barevnou louku, procedurální les, koleje, tramvaj a postavy bez placených assetů.
+- Karty zůstávají obyčejná datová pole. Renderer dostává pouze identifikátor modelu a vizuální parametry.
+- `scene.js` skládá svět a interakce, `characters.js` vytváří opakovaně použitelné modely a `animations.js` řídí pohyb.
+- Kamera má omezený zoom i náklon, aby hráč neztratil herní plochu.
+- Plovoucí HTML štítky zůstávají čitelné nezávisle na vzdálenosti kamery.
+- Prototyp používá měkké tvary, výrazné barvy, jednoduché obličeje a abstraktní humor.
+- Při systémovém omezení pohybu se vypne nástup a pohupování postav.
+
+## Technická omezení prototypu
+
+- Three.js 0.170.0 a jeho doplňky se načítají z bezplatného CDN jsDelivr; verze je pevně připnutá.
+- Procedurální modely nevyžadují externí textury ani 3D soubory.
+- Maximální pixel ratio je 2 a stíny jsou omezené na jednu hlavní lampu kvůli výkonu.
+- WebGL a první načtení CDN jsou nutné pouze pro samostatnou 3D stránku; původní aplikace zůstává funkční bez nich.
+
 ## Budoucí grafika
 
-Přibližně 20 původních opakovaně použitelných postav ve formátu SVG nebo WebP. Karty budou odkazovat na identifikátor ilustrace, nikoli přímo obsahovat obrázek. V prototypu jsou použity symbolické emoji a CSS tvary.
+Přibližně 20 původních opakovaně použitelných procedurálních 3D modelů. Karty budou odkazovat na identifikátor modelu, nikoli obsahovat geometrii. V hlavní 2D aplikaci zatím zůstávají symbolické emoji a CSS tvary.

@@ -22,3 +22,22 @@ Etapa 2: nahradit tři demonstrační role skutečnými hráčskými profily, im
 - Týmový režim je zatím pouze označená vlastní varianta.
 - Uložen je jen koncept nastavení, nikoli rozběhnutá partie.
 - Finální ilustrace, zvuky, statistiky a administrační ovládání nejsou součástí této etapy.
+
+## Milník 2.0 – samostatný 3D vizuální prototyp (dokončeno 9. 12. 2026)
+
+- Proveden audit architektury; původní herní logika a hot-seat obrazovky zůstaly beze změny.
+- Přidána samostatná stránka `prototype-3d.html`, která není napojena na hlavní hru.
+- Vytvořena louka, procedurální les, dvě koleje a stylizovaná tramvaj.
+- Přidány tři procedurální postavy: vědkyně, hasič a robot.
+- Přidány plovoucí názvy, výběr kliknutím a panel s popisem a ukázkovým modifikátorem.
+- Přidána otočná kamera s tlumením, omezeným náklonem a zoomem.
+- Postavy mají nástupní a jemnou klidovou animaci; respektuje se `prefers-reduced-motion`.
+- Přidány testy integrity ukázkových 3D dat.
+
+## Rozhodnutí před další prací
+
+Je potřeba schválit barevnost, čitelnost štítků, styl procedurálních postav a výkon na cílovém školním zařízení. Do schválení se nevytvářejí další modely, zvuky ani kompletní databáze.
+
+## Technická poznámka k ověření
+
+Automatické testy, syntaxe modulů, dostupnost CDN a chování při chybě byly ověřeny v cloudovém prostředí. Jeho spravovaný Chrome má WebGL vypnuté na úrovni rendereru, proto v něm nebylo možné vizuálně ověřit samotný 3D obraz. Prototyp je nutné před schválením otevřít také v běžném Chrome, Firefoxu nebo Edge s aktivním WebGL.

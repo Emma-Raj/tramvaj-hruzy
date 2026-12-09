@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8ed8f8">
+    <meta name="description" content="Samostatný 3D vizuální prototyp hry Tramvaj hrůzy.">
+    <title>3D prototyp – Tramvaj hrůzy</title>
+    <link rel="stylesheet" href="css/prototype-3d.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="prototype-shell">
+      <header class="prototype-header">
+        <div>
+          <span class="eyebrow">Samostatný vizuální prototyp</span>
+          <h1>Tramvaj hrůzy ve 3D</h1>
+          <p>Táhnutím otáčej scénu, kolečkem přibližuj a kliknutím prozkoumej postavy.</p>
+        </div>
+        <a class="back-link" href="index.html">← Zpět do hry</a>
+      </header>
+
+      <section class="scene-panel" aria-label="Interaktivní 3D herní plocha">
+        <div id="scene-container"></div>
+        <div id="scene-loading" class="loading" role="status">Připravuji louku a postavy…</div>
+        <div class="controls-hint" aria-hidden="true">🖱️ Otáčení · 🔍 Přiblížení · 👆 Výběr postavy</div>
+        <button id="reset-camera" class="scene-button" type="button">Srovnat kameru</button>
+        <noscript>Pro zobrazení 3D prototypu je potřeba povolit JavaScript.</noscript>
+      </section>
+
+      <aside id="character-info" class="info-panel" aria-live="polite">
+        <button id="close-info" class="close-button" type="button" aria-label="Zavřít informace">×</button>
+        <span id="info-category" class="category-pill"></span>
+        <h2 id="info-title">Vyber postavu</h2>
+        <p id="info-description">Klikni na některou postavu na louce a zobrazí se její karta.</p>
+        <div id="info-modifier" class="modifier" hidden></div>
+      </aside>
+    </main>
+
+    <script type="module" src="js/3d/main.js"></script>
+  </body>
+</html>
