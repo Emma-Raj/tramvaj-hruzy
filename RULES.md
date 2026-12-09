@@ -37,3 +37,9 @@ Stálé týmy A a B a stálý rozhodčí nejsou základním pravidlem originálu
 Oba týmy dostanou předem trojici nevinných, vinných a modifikačních karet. Každý člen týmu nad tři přidává další samostatnou trojici modifikátorů. Po rozdání se na každou kolej odhalí jedna náhodná nevinná postava. Týmy v každé fázi vybírají postupně na sdíleném zařízení. Po modifikátorech se odděluje debata a rozhodnutí. Rozhraní vybírá zachráněnou kolej. Pozice v rámci stanoviště nemá herní dopad. C1 končí po jednom kole.
 
 [Referenční příručka Trial by Trolley](https://cdn.1j1ju.com/medias/9a/da/dc-trial-by-trolley-rulebook.pdf)
+
+## Kompletní digitální partie
+
+V klasickém režimu jména určují kruhové pořadí. Po každém kole přebírá roli další osoba. Zbývající osoby se v tomto pořadí rozdělí přibližně napůl. Po společném odhalení dostane každý člen nezachráněného týmu jeden trestný bod. Konečné pořadí určuje nejnižší počet bodů. Při shodě hráči sdílejí výhru. Se třemi nebo čtyřmi hráči rozhoduje každý dvakrát.
+
+Vlastní režim pevných týmů ponechává prvního hráče jako rozhodčího. Následují členové A a poté B. Partie trvá 1–20 kol a nezachráněný tým dostává jeden týmový trestný bod za kolo.

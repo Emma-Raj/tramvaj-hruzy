@@ -1,5 +1,9 @@
 # Průběh vývoje
 
+## C2 a D1 · Kompletní partie
+
+Individuální tahy, rotace, trestné body, konečné výsledky, pevné týmy, místní uložení a pauza. Tajná volba zůstává skrytá do společného odhalení. Rozšířená plocha používá popisy při najetí, detail kliknutím a ikony modifikátorů. Pravidla jsou dostupná z menu i partie. D2–D5 čekají na schválení.
+
 ## C1 · První celé kolo
 
 Tři zamíchané balíčky, soukromé trojice, náhodné počáteční postavy, modifikátory podle velikosti týmu, odhazování, debata a rozhodnutí. Nabídky používají náhledy stávajících modelů. Načítání původního JSONu ověřuje aktuálnost cache, má časový limit a umožňuje opakování. Dalším schvalovaným krokem je C2.

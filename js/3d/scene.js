@@ -155,7 +155,7 @@ export function createWorld(container, cards, onSelect, interaction) {
     scene.add(station);
     const sign = document.createElement("span");
     sign.className = "character-label";
-    sign.textContent = "Stanoviště " + team;
+    sign.textContent = "Tým " + team;
     const label = new CSS2DObject(sign);
     label.position.set(8.65, .9, z);
     scene.add(label);
@@ -164,7 +164,7 @@ export function createWorld(container, cards, onSelect, interaction) {
     const character = createCharacter(card);
     const labelElement = document.createElement("div");
     labelElement.className = "character-label";
-    labelElement.textContent = card.title;
+    labelElement.textContent = card.title + (card.modifiers?.length ? " ✦" : "");
     const label = new CSS2DObject(labelElement);
     label.position.set(0, 3.05, 0);
     character.add(label);
@@ -189,6 +189,24 @@ export function createWorld(container, cards, onSelect, interaction) {
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(pointer, camera);
+  }
+  const tooltip = document.createElement("div");
+  tooltip.className = "figure-tooltip";
+  tooltip.hidden = true;
+  if (interaction) {
+    container.append(tooltip);
+    canvas.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || event.buttons) {
+        tooltip.hidden = true;
+        return;
+      }
+      aim(event);
+      const hit = raycaster.intersectObjects(characters, true).find(item => item.object.userData.characterRoot);
+      const card = hit?.object.userData.characterRoot.userData.card;
+      tooltip.hidden = !card;
+      if (card) tooltip.textContent = card.description;
+    });
+    canvas.addEventListener("pointerleave", () => { tooltip.hidden = true; });
   }
   function clearGesture() {
     gesture = null;

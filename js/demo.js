@@ -3,7 +3,7 @@ import { createPrototypeGame, ROLES } from "./game.js";
 export const TEAMS = [ROLES.TEAM_A, ROLES.TEAM_B];
 export const SLOTS = TEAMS.flatMap((team, index) =>
   [1.9, 4.25, 6.6].map((x, slot) => ({
-    id: team + "-" + slot, team, label: "Stanoviště " + (index ? "B" : "A") + " · " + (slot + 1),
+    id: team + "-" + slot, team, label: ["Vlevo", "Uprostřed", "Vpravo"][slot],
     position: [x, .15, index ? 6.3 : -6.3]
   }))
 );
@@ -28,6 +28,7 @@ export const PHASES = {
   modifier: ["Modifikátory", "Vyberte jednu ze tří karet a přiřaďte ji k libovolné postavě."],
   debate: ["Debata", "Oba týmy představí své argumenty. Poté ukončete debatu."],
   decision: ["Rozhodnutí", "Rozhodčí vybere zachráněnou kolej."],
+  reveal: ["Předání týmům", "Společně odhalte výsledek."],
   result: ["Výsledek kola", "Kolo skončilo."]
 };
 
@@ -59,6 +60,13 @@ export function createDemo(setup, cards, random = Math.random) {
   game.piles = Object.fromEntries(CATEGORIES.map(category => [
     category, { deck: shuffle(cards.filter(card => card.category === category), random), discard: [] }
   ]));
+  return dealRound(game, random);
+}
+
+export function dealRound(game, random = Math.random) {
+  game.result = null;
+  game.publicTracks = Object.fromEntries(TEAMS.map(team => [team, []]));
+  const setup = game.setup;
   game.offers = Object.fromEntries(TEAMS.map((team, index) => {
     const size = index ? setup.sizeB : setup.sizeA;
     const take = category => Array.from({ length: 3 }, () => draw(game.piles[category], random));
@@ -84,7 +92,7 @@ export function currentOffer(game) {
 function advance(game) {
   const { category } = game;
   const next = TEAMS.find(team => game.offers[team][category].length);
-  if (next === game.turn) return;
+  if (next === game.turn && !game.match) return;
   if (next) return setTurn(game, next, category);
   const nextCategory = CATEGORIES[CATEGORIES.indexOf(category) + 1];
   setTurn(game, nextCategory ? TEAMS[0] : ROLES.JUDGE, nextCategory ?? "debate");
@@ -140,6 +148,15 @@ export function moveFigure(game, id, destination) {
 export function decide(game, savedTeam) {
   if (game.result || game.activeRole !== ROLES.JUDGE || !TEAMS.includes(savedTeam) ||
       game.category !== "decision") return false;
+  if (game.match) {
+    game.secret = savedTeam;
+    setTurn(game, null, "reveal");
+    return true;
+  }
+  return finishRound(game, savedTeam);
+}
+
+export function finishRound(game, savedTeam) {
   game.result = savedTeam;
   game.category = "result";
   game.phase = PHASES.result[0];

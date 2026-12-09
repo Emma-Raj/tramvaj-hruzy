@@ -1,0 +1,68 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createMatch, activePlayer, nextRound, revealResult, saveMatch, loadMatch } from "../js/match.js";
+import { allowedSlots, decide, endDebate, figures, playCard, TEAMS } from "../js/demo.js";
+import { getRoleView, revealPendingRole } from "../js/game.js";
+
+const deck = JSON.parse(readFileSync(new URL("../tramvaj-karty.json", import.meta.url), "utf8"));
+const storage = () => {
+  const data = new Map();
+  return { setItem: (key, value) => data.set(key, value), getItem: key => data.get(key) };
+};
+
+function playThroughDebate(game) {
+  while (game.category !== "debate") {
+    assert.equal("privateHand" in getRoleView(game), false);
+    assert.ok(activePlayer(game, game.pendingRole));
+    Object.assign(game, revealPendingRole(game));
+    const [card] = getRoleView(game).privateHand;
+    const target = card.category === "modifier" ? figures(game)[0].id : allowedSlots(game, card)[0].id;
+    assert.equal(playCard(game, card.id, target), true);
+  }
+  Object.assign(game, revealPendingRole(game));
+  assert.equal(endDebate(game), true);
+}
+
+test("celá klasická partie se šesti koly, tajnou volbou a obnovou", () => {
+  const store = storage();
+  let game = createMatch({ names: ["A", "B", "C"], mode: "classic" }, deck);
+  assert.equal(game.match.total, 6);
+  for (let round = 1; round <= 6; round++) {
+    assert.equal(game.match.judge.name, ["A", "B", "C"][(round - 1) % 3]);
+    Object.assign(game, revealPendingRole(game));
+    const offer = getRoleView(game).privateHand.map(card => card.id);
+    assert.equal(saveMatch(game, store), true);
+    game = loadMatch(store);
+    assert.equal("privateHand" in getRoleView(game), false);
+    assert.deepEqual(getRoleView(revealPendingRole(game)).privateHand.map(card => card.id), offer);
+    playThroughDebate(game);
+    assert.equal(decide(game, TEAMS[0]), true);
+    assert.equal(game.result, null);
+    assert.equal(JSON.stringify(getRoleView(game)).includes("secret"), false);
+    assert.equal(game.match.players.reduce((sum, player) => sum + player.points, 0), round - 1);
+    saveMatch(game, store);
+    game = loadMatch(store);
+    assert.equal(revealResult(game), true);
+    assert.equal(revealResult(game), false);
+    assert.equal(nextRound(game), round < 6);
+  }
+  assert.deepEqual(game.match.players.map(player => player.points), [2, 2, 2]);
+});
+
+test("pevné týmy odehrají zadaný počet kol a obnoví balíčky", () => {
+  const game = createMatch({
+    names: Array.from({ length: 13 }, (_, index) => "Hráč " + index),
+    mode: "team", sizeA: 6, sizeB: 6, rounds: 20
+  }, deck);
+  for (let round = 1; round <= 20; round++) {
+    assert.equal(game.match.judge.id, 0);
+    assert.equal(game.match.teams[TEAMS[1]][0].id, 7);
+    playThroughDebate(game);
+    assert.equal(figures(game)[0].modifiers.length, 8);
+    assert.equal(decide(game, TEAMS[0]), true);
+    assert.equal(revealResult(game), true);
+    assert.equal(nextRound(game), round < 20);
+  }
+  assert.equal(game.scores[TEAMS[1]], 20);
+});

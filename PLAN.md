@@ -32,3 +32,10 @@
 - **C1** — rozdávání, soukromé nabídky, fáze, debata a rozhodnutí jednoho kola.
 - **C2** — po schválení C1 přidat profily hráčů, rotaci, skóre, ukládání a výsledky celé partie. Pevné týmy a bonusy budou volitelné varianty.
 - **D** — detailnější Clay Cartoon postavy, přibližně 20 modelů, odpovídající ilustrace, animovaný příchod figurek, plastelínové menu a další obrazovky, zvuky a efekty.
+
+## Po etapě C2 a D1
+
+- D2 · Přibližně 20 modulárních plastelínových modelů, jejich náhledy, bohatší krajina a jednotná stylizace aplikace.
+- D3 · Filmové odhalení za 8–10 sekund s kamerou, symbolickým přechodem, trofejí, konfetami a tancem. Přeskočení a vypnutí zvuku.
+- D4 · Obměna 15–20 karet při zachování 140 položek a volitelné bonusové osobnosti bez vlivu na bodování.
+- D5 · Originální či licencované zvuky, hudba a nastavení hlasitosti. Realizace těchto etap následuje po schválení.

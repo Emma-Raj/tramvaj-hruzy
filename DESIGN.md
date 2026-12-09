@@ -38,3 +38,9 @@ Původní hravá kreslená atmosféra, ale bez kopírování komerčních ilustr
 ## Budoucí grafika
 
 Přibližně 20 původních opakovaně použitelných procedurálních 3D modelů. Karty budou odkazovat na identifikátor modelu, nikoli obsahovat geometrii. V hlavní 2D aplikaci zatím zůstávají symbolické emoji a CSS tvary.
+
+## Herní plocha a budoucí vizuální etapy
+
+Plocha dominuje obrazovce. Týmy označují dvě barevná stanoviště, názvy postav zůstávají nad figurkami a symbol ✦ označuje modifikátory. Myš ukazuje krátký popis. Kliknutí nebo dotyk otevírá detail. Sbalený přehled umožňuje ovládání klávesnicí i bez WebGL.
+
+D2 rozvine modely, materiály, animace, náhledy a plastelínový vzhled všech obrazovek. D3 doplní přeskočitelnou výsledkovou sekvenci s tramvají, trofejí a tancem. D4 rozšíří motivy karet a přidá volitelné hosty. D5 doplní zvuky, hudbu a hlasitost.
