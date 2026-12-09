@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createDemo, validateDeck, playCard, moveFigure, decide, figures } from "../js/demo.js";
+import { createDemo, validateDeck, playCard, moveFigure, decide, figures, draw, endDebate } from "../js/demo.js";
 import { getRoleView, requestRole, revealPendingRole, ROLES } from "../js/game.js";
 
 const deck = JSON.parse(readFileSync(new URL("../tramvaj-karty.json", import.meta.url), "utf8"));
@@ -11,31 +11,50 @@ test("dodaný balíček má platné kategorie, modely a unikátní ID", () => {
   assert.throws(() => validateDeck(deck.slice(1)));
 });
 
-test("demonstrační kolo od rozdání po rozhodnutí", () => {
+test("celé kolo se třemi kartami na nabídku a s dalšími modifikátory", () => {
   const { TEAM_A, TEAM_B, JUDGE } = ROLES;
-  const setup = { teamA: "Modří", teamB: "Červení", judge: "Alex" };
-  let game = revealPendingRole(createDemo(setup, validateDeck(deck), () => 0));
-  const [positive, negative, modifier] = getRoleView(game).privateHand;
-  const foreign = game.privateHands[TEAM_B][0];
-  assert.equal(playCard(game, foreign.id, TEAM_A + "-0"), false);
-  assert.equal(playCard(game, positive.id, TEAM_B + "-0"), false);
-  assert.equal(playCard(game, positive.id, TEAM_A + "-0"), true);
-  assert.equal(playCard(game, negative.id, TEAM_B + "-0"), true);
-  assert.equal(moveFigure(game, positive.id, TEAM_B + "-1"), false);
-  assert.equal(moveFigure(game, positive.id, TEAM_A + "-1"), true);
-  assert.equal(playCard(game, modifier.id, positive.id), true);
-  game = requestRole(game, TEAM_B);
-  assert.equal("privateHand" in getRoleView(game), false);
-  assert.equal(playCard(game, foreign.id, TEAM_B + "-1"), false);
+  let game = createDemo({ sizeA: 6, sizeB: 6 }, validateDeck(deck), () => .5);
+  assert.equal(figures(game).length, 2);
+  assert.equal(game.offers[TEAM_A].modifier.length, 4);
+  assert.equal(game.offers[TEAM_B].modifier.length, 4);
+  const turns = [];
+  while (game.category !== "debate") {
+    assert.equal("privateHand" in getRoleView(game), false);
+    game = revealPendingRole(game);
+    while (game.activeRole) {
+      const offer = getRoleView(game).privateHand;
+      assert.equal(offer.length, 3);
+      assert.equal(new Set(offer.map(card => card.id)).size, 3);
+      const [card] = offer;
+      const role = game.activeRole;
+      turns.push(card.category);
+      const other = role === TEAM_A ? TEAM_B : TEAM_A;
+      assert.equal(playCard(game, "neexistující", other + "-2"), false);
+      assert.equal(playCard(game, card.id, "neplatný cíl"), false);
+      const target = card.category === "positive" ? role + "-1" :
+        card.category === "negative" ? other + "-2" : figures(game)[0].id;
+      if (card.category === "positive") assert.equal(playCard(game, card.id, other + "-1"), false);
+      assert.equal(playCard(game, card.id, target), true);
+      assert.equal(playCard(game, card.id, target), false);
+    }
+  }
+  assert.deepEqual(turns, ["positive", "positive", "negative", "negative", ...Array(8).fill("modifier")]);
+  assert.equal(figures(game).length, 6);
+  assert.equal(figures(game)[0].modifiers.length, 8);
+  assert.equal(game.piles.modifier.discard.length, 16);
   game = revealPendingRole(game);
-  assert.equal(moveFigure(game, negative.id, TEAM_B + "-2"), false);
-  assert.equal(playCard(game, foreign.id, TEAM_B + "-0"), false);
-  assert.equal(playCard(game, foreign.id, TEAM_B + "-1"), true);
-  game = revealPendingRole(requestRole(game, JUDGE));
+  assert.equal(game.activeRole, JUDGE);
   assert.equal("privateHand" in getRoleView(game), false);
-  assert.equal(figures(game)[0].slot, TEAM_A + "-1");
-  assert.equal(figures(game)[0].modifiers[0].id, modifier.id);
+  assert.equal(decide(game, TEAM_A), false);
+  assert.equal(endDebate(game), true);
   assert.equal(decide(game, TEAM_B), true);
   assert.equal(decide(game, TEAM_A), false);
-  assert.equal(game.result, TEAM_B);
+  for (const pile of Object.values(game.piles)) assert.equal(pile.deck.length + pile.discard.length, 40);
+});
+
+test("prázdný dobírací balíček znovu zamíchá odhozené karty", () => {
+  const pile = { deck: [], discard: ["a", "b", "c"] };
+  const cards = Array.from({ length: 3 }, () => draw(pile, () => 0));
+  assert.deepEqual(cards, ["a", "c", "b"]);
+  assert.deepEqual(pile.discard, []);
 });

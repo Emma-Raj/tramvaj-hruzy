@@ -13,7 +13,7 @@ Tento dokument odděluje ověřená pravidla originálu od návrhů vlastní tý
 - Po argumentaci průvodčí vybere kolej. Každý hráč týmu na zvolené koleji získá jeden trestný žeton.
 - Všechny zahrané karty se odhodí; dojde-li balíček, zamíchá se odhazovací hromádka.
 - Průvodčím dalšího kola je hráč nalevo od současného průvodčího. Ostatní se posunou tak, aby vznikly nové, přibližně stejně velké týmy.
-- Hra končí, jakmile byl každý hráč jednou průvodčím. Vyhrává hráč s nejmenším počtem trestných žetonů; shoda zůstává shodou.
+- Hra končí, jakmile byl každý hráč průvodčím. U 3–4 hráčů musí být každý průvodčím dvakrát. Vyhrává hráč s nejmenším počtem trestných žetonů; shoda zůstává shodou.
 
 ## Volitelný vlastní týmový režim
 
@@ -31,3 +31,9 @@ Stálé týmy A a B a stálý rozhodčí nejsou základním pravidlem originálu
 
 - Trial by Trolley Rulebook v1, Explosm / Skybound (veřejně dostupné PDF)
 - Oficiální ukázka Trial by Trolley na PlayingCards.io
+
+## Digitální průchod C1
+
+Oba týmy dostanou předem trojici nevinných, vinných a modifikačních karet. Každý člen týmu nad tři přidává další samostatnou trojici modifikátorů. Po rozdání se na každou kolej odhalí jedna náhodná nevinná postava. Týmy v každé fázi vybírají postupně na sdíleném zařízení. Po modifikátorech se odděluje debata a rozhodnutí. Rozhraní vybírá zachráněnou kolej. Pozice v rámci stanoviště nemá herní dopad. C1 končí po jednom kole.
+
+[Referenční příručka Trial by Trolley](https://cdn.1j1ju.com/medias/9a/da/dc-trial-by-trolley-rulebook.pdf)

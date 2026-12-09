@@ -21,19 +21,80 @@ export function validateDeck(cards) {
   return cards;
 }
 
+export const CATEGORIES = ["positive", "negative", "modifier"];
+export const PHASES = {
+  positive: ["Nevinné postavy", "Vyberte jednu ze tří karet pro vlastní kolej."],
+  negative: ["Vinné postavy", "Vyberte jednu ze tří karet pro soupeřovu kolej."],
+  modifier: ["Modifikátory", "Vyberte jednu ze tří karet a přiřaďte ji k libovolné postavě."],
+  debate: ["Debata", "Oba týmy představí své argumenty. Poté ukončete debatu."],
+  decision: ["Rozhodnutí", "Rozhodčí vybere zachráněnou kolej."],
+  result: ["Výsledek kola", "Kolo skončilo."]
+};
+
+function shuffle(cards, random) {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+
+export function draw(pile, random = Math.random) {
+  if (!pile.deck.length) pile.deck = shuffle(pile.discard.splice(0), random);
+  if (!pile.deck.length) throw new Error("V balíčku nezbývá žádná karta.");
+  return pile.deck.pop();
+}
+
+function setTurn(game, team, category) {
+  game.turn = team;
+  game.category = category;
+  game.phase = PHASES[category][0];
+  game.activeRole = null;
+  game.pendingRole = team;
+}
+
 export function createDemo(setup, cards, random = Math.random) {
   const game = createPrototypeGame(setup);
-  game.phase = "Demonstrační kolo";
   game.result = null;
-  for (const team of TEAMS) game.privateHands[team] = [];
-  for (const category of ["positive", "negative", "modifier"]) {
-    const pool = cards.filter(card => card.category === category);
-    for (const team of TEAMS) {
-      const [card] = pool.splice(Math.floor(random() * pool.length), 1);
-      game.privateHands[team].push(card);
-    }
+  game.piles = Object.fromEntries(CATEGORIES.map(category => [
+    category, { deck: shuffle(cards.filter(card => card.category === category), random), discard: [] }
+  ]));
+  game.offers = Object.fromEntries(TEAMS.map((team, index) => {
+    const size = index ? setup.sizeB : setup.sizeA;
+    const take = category => Array.from({ length: 3 }, () => draw(game.piles[category], random));
+    return [team, {
+      positive: [take("positive")],
+      negative: [take("negative")],
+      modifier: Array.from({ length: Math.max(1, (size ?? 1) - 2) }, () => take("modifier"))
+    }];
+  }));
+  for (const team of TEAMS) {
+    const card = draw(game.piles.positive, random);
+    game.publicTracks[team].push({ ...card, slot: team + "-0", owner: team, modifiers: [] });
   }
+  setTurn(game, TEAMS[0], "positive");
   return game;
+}
+
+export function currentOffer(game) {
+  if (!game.activeRole || game.activeRole !== game.turn) return [];
+  return game.offers[game.turn]?.[game.category]?.[0] ?? [];
+}
+
+function advance(game) {
+  const { category } = game;
+  const next = TEAMS.find(team => game.offers[team][category].length);
+  if (next === game.turn) return;
+  if (next) return setTurn(game, next, category);
+  const nextCategory = CATEGORIES[CATEGORIES.indexOf(category) + 1];
+  setTurn(game, nextCategory ? TEAMS[0] : ROLES.JUDGE, nextCategory ?? "debate");
+}
+
+export function endDebate(game) {
+  if (game.activeRole !== ROLES.JUDGE || game.category !== "debate") return false;
+  game.category = "decision";
+  game.phase = PHASES.decision[0];
+  return true;
 }
 
 export function figures(game) {
@@ -50,7 +111,7 @@ export function allowedSlots(game, card) {
 
 export function playCard(game, id, destination) {
   if (game.result || !TEAMS.includes(game.activeRole)) return false;
-  const hand = game.privateHands[game.activeRole];
+  const hand = currentOffer(game);
   const card = hand.find(item => item.id === id);
   if (!card) return false;
   if (card.category === "modifier") {
@@ -62,7 +123,9 @@ export function playCard(game, id, destination) {
     if (!slot) return false;
     game.publicTracks[slot.team].push({ ...card, slot: slot.id, owner: game.activeRole, modifiers: [] });
   }
-  game.privateHands[game.activeRole] = hand.filter(item => item.id !== id);
+  game.piles[card.category].discard.push(...hand.filter(item => item.id !== id));
+  game.offers[game.turn][game.category].shift();
+  advance(game);
   return true;
 }
 
@@ -76,17 +139,25 @@ export function moveFigure(game, id, destination) {
 
 export function decide(game, savedTeam) {
   if (game.result || game.activeRole !== ROLES.JUDGE || !TEAMS.includes(savedTeam) ||
-      !TEAMS.every(team => game.publicTracks[team].length)) return false;
+      game.category !== "decision") return false;
   game.result = savedTeam;
-  game.phase = "Konec demonstračního kola";
+  game.category = "result";
+  game.phase = PHASES.result[0];
+  for (const { slot, owner, modifiers, ...card } of figures(game)) {
+    game.piles[card.category].discard.push(card);
+    game.piles.modifier.discard.push(...modifiers);
+  }
   return true;
 }
 
-export function renderableFigure(figure) {
+export function modelAppearance(figure) {
   const model = ["robot", "scientist", "firefighter"].includes(figure.model) ? figure.model : "person";
   const hue = MODELS.indexOf(figure.model) * 47 % 360;
   return {
-    ...figure, model, color: "hsl(" + hue + ", 42%, 54%)", accent: 0xf0dbaf,
-    position: SLOTS.find(slot => slot.id === figure.slot).position
+    model, color: "hsl(" + hue + ", 42%, 54%)", accent: 0xf0dbaf
   };
+}
+
+export function renderableFigure(figure) {
+  return { ...figure, ...modelAppearance(figure), position: SLOTS.find(slot => slot.id === figure.slot).position };
 }

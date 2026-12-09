@@ -237,6 +237,21 @@ export function createWorld(container, cards, onSelect, interaction) {
   observer.observe(container);
   return {
     scene, camera, renderer, labelRenderer, controls, characters, animateNature,
+    preview(appearance, canvas) {
+      const portrait = new THREE.Scene();
+      const model = createCharacter({ ...appearance, position: [0, 0, 0] });
+      model.scale.setScalar(1);
+      portrait.add(model, new THREE.HemisphereLight(0xfff3df, 0x687953, 2.8));
+      const lens = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .1, 20);
+      lens.position.set(.9, 1.8, 5);
+      lens.lookAt(0, 1.45, 0);
+      const size = renderer.getSize(new THREE.Vector2());
+      renderer.setSize(canvas.width, canvas.height, false);
+      renderer.render(portrait, lens);
+      canvas.getContext("2d").drawImage(renderer.domElement, 0, 0, canvas.width, canvas.height);
+      renderer.setSize(size.x, size.y, false);
+      model.traverse(item => item.geometry?.dispose());
+    },
     resetCamera() { controls.reset(); },
     render() { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); },
     dispose() {

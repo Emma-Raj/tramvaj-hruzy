@@ -26,3 +26,9 @@
 6. **Napojení karet** – až po schválení vzhledu a výkonu.
 7. **Další modely a zvuky** – až po schválení prototypu.
 8. **Integrace a testování** – postupné napojení na veřejnou herní plochu bez narušení hot-seat soukromí.
+
+## Po integraci 3D plochy
+
+- **C1** — rozdávání, soukromé nabídky, fáze, debata a rozhodnutí jednoho kola.
+- **C2** — po schválení C1 přidat profily hráčů, rotaci, skóre, ukládání a výsledky celé partie. Pevné týmy a bonusy budou volitelné varianty.
+- **D** — detailnější Clay Cartoon postavy, přibližně 20 modelů, odpovídající ilustrace, animovaný příchod figurek, plastelínové menu a další obrazovky, zvuky a efekty.

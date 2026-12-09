@@ -1,5 +1,9 @@
 # Průběh vývoje
 
+## C1 · První celé kolo
+
+Tři zamíchané balíčky, soukromé trojice, náhodné počáteční postavy, modifikátory podle velikosti týmu, odhazování, debata a rozhodnutí. Nabídky používají náhledy stávajících modelů. Načítání původního JSONu ověřuje aktuálnost cache, má časový limit a umožňuje opakování. Dalším schvalovaným krokem je C2.
+
 ## Milník B · Integrace
 
 Hlavní stránka po založení hry a potvrzení profilu otevírá veřejnou Clay Cartoon plochu. Dodaný balíček se kontroluje při načtení. Potvrzené karty, pozice a modifikátory jsou součástí rozehraného kola v paměti. Při předání zůstávají soukromé karty skryté.

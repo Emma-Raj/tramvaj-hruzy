@@ -31,6 +31,6 @@ export function getRoleView(game) {
     setup: { ...game.setup }, scores: { ...game.scores },
     publicTracks: { [ROLES.TEAM_A]: [...game.publicTracks[ROLES.TEAM_A]], [ROLES.TEAM_B]: [...game.publicTracks[ROLES.TEAM_B]] }
   };
-  if (game.activeRole !== ROLES.JUDGE) view.privateHand = [...game.privateHands[game.activeRole]];
+  if (game.activeRole !== ROLES.JUDGE) view.privateHand = [...(game.offers ? game.offers[game.activeRole]?.[game.category]?.[0] ?? [] : game.privateHands[game.activeRole])];
   return view;
 }

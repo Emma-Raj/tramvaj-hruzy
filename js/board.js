@@ -1,7 +1,7 @@
-import { renderableFigure, SLOTS } from "./demo.js";
+import { renderableFigure, modelAppearance, SLOTS } from "./demo.js";
 import { animateCharacters } from "./3d/animations.js";
 
-export function mountBoard(container, cards, select, move, destinations) {
+export function mountBoard(container, cards, select, move, destinations, previews = []) {
   let world;
   let frame;
   let stopped = false;
@@ -11,6 +11,16 @@ export function mountBoard(container, cards, select, move, destinations) {
     world = createWorld(container, cards.map(renderableFigure), select, {
       slots: SLOTS, move, destinations
     });
+    for (const { card, canvas } of previews) {
+      if (card.model) world.preview(modelAppearance(card), canvas);
+      else {
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#79549a";
+        ctx.font = "44px serif";
+        ctx.textAlign = "center";
+        ctx.fillText("✦", 50, 60);
+      }
+    }
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now();
     function render(now) {
