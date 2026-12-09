@@ -106,7 +106,7 @@ function addTram(scene) {
   scene.add(tram);
 }
 
-export function createWorld(container, cards, onSelect) {
+export function createWorld(container, cards, onSelect, interaction) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x8ed8f8);
   scene.fog = new THREE.Fog(0x8ed8f8, 20, 37);
@@ -173,15 +173,57 @@ export function createWorld(container, cards, onSelect) {
   });
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  let downPosition = null;
-  renderer.domElement.addEventListener("pointerdown", (event) => { downPosition = [event.clientX, event.clientY]; });
-  renderer.domElement.addEventListener("pointerup", (event) => {
-    if (!downPosition || Math.hypot(event.clientX - downPosition[0], event.clientY - downPosition[1]) > 7) return;
+  const canvas = renderer.domElement;
+  let gesture;
+  const markers = (interaction?.slots ?? []).map(slot => {
+    const marker = new THREE.Mesh(new THREE.RingGeometry(.69, .79, 24), new THREE.MeshBasicMaterial({ color: 0xffe58c, side: THREE.DoubleSide }));
+    marker.rotation.x = -Math.PI / 2;
+    marker.position.set(slot.position[0], .17, slot.position[2]);
+    marker.visible = false;
+    scene.add(marker);
+    return { slot, marker };
+  });
+  const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.15);
+  const point = new THREE.Vector3();
+  function aim(event) {
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(pointer, camera);
-    const hit = raycaster.intersectObjects(characters, true).find((item) => item.object.userData.characterRoot);
-    if (hit) onSelect(hit.object.userData.characterRoot.userData.card);
+  }
+  function clearGesture() {
+    gesture = null;
+    controls.enabled = true;
+    for (const { marker } of markers) marker.visible = false;
+  }
+  canvas.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    aim(event);
+    const hit = raycaster.intersectObjects(characters, true).find(item => item.object.userData.characterRoot);
+    const card = hit?.object.userData.characterRoot.userData.card;
+    if (!card) return;
+    const targets = event.pointerType === "mouse" ? interaction?.destinations(card.id) ?? [] : [];
+    gesture = { card, targets, x: event.clientX, y: event.clientY };
+    if (targets.length) {
+      controls.enabled = false;
+      canvas.setPointerCapture(event.pointerId);
+      for (const { slot, marker } of markers) marker.visible = targets.includes(slot.id);
+    }
+  }, true);
+  canvas.addEventListener("pointercancel", clearGesture);
+  canvas.addEventListener("lostpointercapture", clearGesture);
+  canvas.addEventListener("pointerup", event => {
+    if (!event.isPrimary || !gesture) return;
+    const { card, targets, x, y } = gesture;
+    clearGesture();
+    if (Math.hypot(event.clientX - x, event.clientY - y) <= 7) {
+      onSelect(card);
+      return;
+    }
+    aim(event);
+    if (!raycaster.ray.intersectPlane(ground, point)) return;
+    const target = markers.find(({ slot }) => targets.includes(slot.id) &&
+      Math.hypot(point.x - slot.position[0], point.z - slot.position[2]) < 1);
+    if (target) interaction.move(card.id, target.slot.id);
   });
   function resize() {
     const width = container.clientWidth;
@@ -197,6 +239,20 @@ export function createWorld(container, cards, onSelect) {
     scene, camera, renderer, labelRenderer, controls, characters, animateNature,
     resetCamera() { controls.reset(); },
     render() { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); },
-    dispose() { observer.disconnect(); controls.dispose(); renderer.dispose(); }
+    dispose() {
+      observer.disconnect();
+      controls.dispose();
+      const geometries = new Set();
+      const materials = new Set();
+      scene.traverse(item => {
+        if (item.geometry) geometries.add(item.geometry);
+        if (item.material) materials.add(item.material);
+      });
+      for (const geometry of geometries) geometry.dispose();
+      for (const material of materials) material.dispose();
+      sun.shadow.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+    }
   };
 }

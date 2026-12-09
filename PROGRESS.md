@@ -1,5 +1,13 @@
 # Průběh vývoje
 
+## Milník B · Integrace
+
+Hlavní stránka po založení hry a potvrzení profilu otevírá veřejnou Clay Cartoon plochu. Dodaný balíček se kontroluje při načtení. Potvrzené karty, pozice a modifikátory jsou součástí rozehraného kola v paměti. Při předání zůstávají soukromé karty skryté.
+
+Demonstrační pravidla dávají každému týmu po jedné kartě každého běžného typu. Nevinná postava patří k vlastní koleji a vinná k soupeřově. Majitel může měnit volné pozice na povoleném stanovišti. Rozhodčí může uzavřít ukázku, jakmile jsou obsazené obě koleje. Nezpracované modelové identifikátory využívají univerzální barevnou postavu.
+
+Milník C zahrnuje úplné rozdávání a fáze kola, individuální hráče, rotaci rozhodčího, bodování, ukládání partie, samostatné modely a případné bonusové události.
+
 ## Milník A · Clay Cartoon
 
 Samostatný prototyp dostal zaoblenou tramvaj, rozdvojku se stanovišti, tři upravené postavy a procedurální přírodu s animovanými květinami a ptáky. Kamera zachovává otáčení, zoom i návrat k výchozímu pohledu. Vizuální schválení otevře milník B.

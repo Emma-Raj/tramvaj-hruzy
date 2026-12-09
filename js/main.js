@@ -1,4 +1,8 @@
-import { createPrototypeGame } from "./game.js";
+import { createDemo, validateDeck } from "./demo.js";
 import { createUI } from "./ui.js";
 const app = document.querySelector("#app");
-createUI(app, { createGame: createPrototypeGame }).menu();
+createUI(app, { async createGame(setup) {
+  const response = await fetch(new URL("../tramvaj-karty.json", import.meta.url));
+  if (!response.ok) throw new Error("Databáze karet je nedostupná.");
+  return createDemo(setup, validateDeck(await response.json()));
+} }).menu();

@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "positive_001",
+    "category": "positive",
+    "title": "Ponožkový génius",
+    "description": "Vynalezl pračku, ve které se nikdy neztratí ponožka.",
+    "model": "scientist"
+  },
+  {
+    "id": "positive_002",
+    "category": "positive",
+    "title": "Lékařka na kole",
+    "description": "Provozuje bezplatnou poradnu v odlehlých vesnicích.",
+    "model": "doctor"
+  },
+  {
+    "id": "positive_003",
+    "category": "positive",
+    "title": "Učitel bez domácích úkolů",
+    "description": "Naučí celou třídu matematiku pomocí pizzy.",
+    "model": "teacher"
+  },
+  {
+    "id": "positive_004",
+    "category": "positive",
+    "title": "Král školní jídelny",
+    "description": "Dokáže připravit chutný oběd i z nenáviděné brokolice.",
+    "model": "cook"
+  },
+  {
+    "id": "positive_005",
+    "category": "positive",
+    "title": "Zahradník pro včely",
+    "description": "Proměňuje opuštěné zahrady v rozkvetlé louky.",
+    "model": "farmer"
+  },
+  {
+    "id": "positive_006",
+    "category": "positive",
+    "title": "Zachránce koťat",
+    "description": "Pomáhá zvířatům, která uvízla na stromech.",
+    "model": "firefighter"
+  },
+  {
+    "id": "positive_007",
+    "category": "positive",
+    "title": "Malíř šedých zdí",
+    "description": "Zdarma maluje veselé obrazy v čekárnách.",
+    "model": "artist"
+  },
+  {
+    "id": "positive_008",
+    "category": "positive",
+    "title": "Sdíleč zápisků",
+    "description": "Poctivě posílá přehledné poznámky celé třídě.",
+    "model": "student"
+  },
+  {
+    "id": "positive_009",
+    "category": "positive",
+    "title": "Královna ztrát a nálezů",
+    "description": "Vždy najde majitele ztracené peněženky.",
+    "model": "woman"
+  },
+  {
+    "id": "positive_010",
+    "category": "positive",
+    "title": "Opravář všeho",
+    "description": "Opravuje sousedům rozbité spotřebiče za poděkování.",
+    "model": "man"
+  },
+  {
+    "id": "positive_011",
+    "category": "positive",
+    "title": "Babička s buchtami",
+    "description": "Peče buchty pro lidi, kteří tráví svátky sami.",
+    "model": "grandmother"
+  },
+  {
+    "id": "positive_012",
+    "category": "positive",
+    "title": "Děda vypravěč",
+    "description": "Uchovává příběhy svého města pro další generace.",
+    "model": "grandfather"
+  },
+  {
+    "id": "positive_013",
+    "category": "positive",
+    "title": "Malý ekolog",
+    "description": "Přesvědčil školu, aby méně plýtvala papírem.",
+    "model": "child"
+  },
+  {
+    "id": "positive_014",
+    "category": "positive",
+    "title": "Kapitán dochvilnost",
+    "description": "Umí zařídit, aby každý stihl svůj autobus.",
+    "model": "superhero"
+  },
+  {
+    "id": "positive_015",
+    "category": "positive",
+    "title": "Kosmický zahradník",
+    "description": "Pěstuje zeleninu v prostředí s omezenými zdroji.",
+    "model": "astronaut"
+  },
+  {
+    "id": "positive_016",
+    "category": "positive",
+    "title": "Detektiv ztracených klíčů",
+    "description": "Najde klíče, i když jsou v kapse jejich majitele.",
+    "model": "detective"
+  },
+  {
+    "id": "positive_017",
+    "category": "positive",
+    "title": "Robot pomocník",
+    "description": "Automaticky uklízí po každém školním večírku.",
+    "model": "robot"
+  },
+  {
+    "id": "positive_018",
+    "category": "positive",
+    "title": "Mimozemský překladatel",
+    "description": "Překládá mezi všemi jazyky včetně kočičího.",
+    "model": "alien"
+  },
+  {
+    "id": "positive_019",
+    "category": "positive",
+    "title": "Pes s navigací",
+    "description": "Pomáhá turistům najít cestu domů.",
+    "model": "dog"
+  },
+  {
+    "id": "positive_020",
+    "category": "positive",
+    "title": "Kočka terapeutka",
+    "description": "Uklidňuje nervózní návštěvníky knihovny.",
+    "model": "cat"
+  },
+  {
+    "id": "positive_021",
+    "category": "positive",
+    "title": "Výzkumnice ticha",
+    "description": "Vymyslela tišší vysavač pro celé sousedství.",
+    "model": "scientist"
+  },
+  {
+    "id": "positive_022",
+    "category": "positive",
+    "title": "Specialista na smích",
+    "description": "Pořádá veselé programy pro pacienty.",
+    "model": "doctor"
+  },
+  {
+    "id": "positive_023",
+    "category": "positive",
+    "title": "Profesor praktického života",
+    "description": "Učí studenty rozumět smlouvám a rozpočtům.",
+    "model": "teacher"
+  },
+  {
+    "id": "positive_024",
+    "category": "positive",
+    "title": "Mistr posledního rohlíku",
+    "description": "Z přebytků pečiva připravuje jídlo pro komunitu.",
+    "model": "cook"
+  },
+  {
+    "id": "positive_025",
+    "category": "positive",
+    "title": "Pěstitel obřích jahod",
+    "description": "Rozdává úrodu sousedům a školám.",
+    "model": "farmer"
+  },
+  {
+    "id": "positive_026",
+    "category": "positive",
+    "title": "Instruktorka bezpečnosti",
+    "description": "Učí děti bezpečně reagovat na mimořádné situace.",
+    "model": "firefighter"
+  },
+  {
+    "id": "positive_027",
+    "category": "positive",
+    "title": "Hudebník pro každého",
+    "description": "Pořádá koncerty přístupné i neslyšícím návštěvníkům.",
+    "model": "artist"
+  },
+  {
+    "id": "positive_028",
+    "category": "positive",
+    "title": "Organizátorka doučování",
+    "description": "Propojuje spolužáky, kteří si mohou vzájemně pomoci.",
+    "model": "student"
+  },
+  {
+    "id": "positive_029",
+    "category": "positive",
+    "title": "Zakladatelka knihobudky",
+    "description": "Dává starým knihám nové čtenáře.",
+    "model": "woman"
+  },
+  {
+    "id": "positive_030",
+    "category": "positive",
+    "title": "Mistr omluv",
+    "description": "Umí urovnat hádku o poslední kousek dortu.",
+    "model": "man"
+  },
+  {
+    "id": "positive_031",
+    "category": "positive",
+    "title": "Babička programátorka",
+    "description": "Učí seniory bezpečně používat internet.",
+    "model": "grandmother"
+  },
+  {
+    "id": "positive_032",
+    "category": "positive",
+    "title": "Děda mechanik",
+    "description": "Renovuje stará kola pro komunitní půjčovnu.",
+    "model": "grandfather"
+  },
+  {
+    "id": "positive_033",
+    "category": "positive",
+    "title": "Vynálezce záložek",
+    "description": "Vyrábí záložky pro všechny čtenáře ve škole.",
+    "model": "child"
+  },
+  {
+    "id": "positive_034",
+    "category": "positive",
+    "title": "Hrdinka ztraceného signálu",
+    "description": "Pomáhá obnovit internet v zapadlých obcích.",
+    "model": "superhero"
+  },
+  {
+    "id": "positive_035",
+    "category": "positive",
+    "title": "Průvodkyně hvězdami",
+    "description": "Pořádá bezplatné pozorování noční oblohy.",
+    "model": "astronaut"
+  },
+  {
+    "id": "positive_036",
+    "category": "positive",
+    "title": "Hledačka ztracených příběhů",
+    "description": "Pomáhá rodinám dohledávat staré fotografie.",
+    "model": "detective"
+  },
+  {
+    "id": "positive_037",
+    "category": "positive",
+    "title": "Robot na třídění",
+    "description": "Rozpozná správný kontejner na každý obal.",
+    "model": "robot"
+  },
+  {
+    "id": "positive_038",
+    "category": "positive",
+    "title": "Návštěvník s recepty",
+    "description": "Přivezl recept na čokoládu, která se neroztéká.",
+    "model": "alien"
+  },
+  {
+    "id": "positive_039",
+    "category": "positive",
+    "title": "Čtenářský pes",
+    "description": "Trpělivě poslouchá děti, které se učí číst.",
+    "model": "dog"
+  },
+  {
+    "id": "positive_040",
+    "category": "positive",
+    "title": "Kočka meteoroložka",
+    "description": "Spolehlivě pozná, kdy je čas schovat prádlo před deštěm.",
+    "model": "cat"
+  },
+  {
+    "id": "negative_001",
+    "category": "negative",
+    "title": "Kráječ front",
+    "description": "Vždy se nenápadně postaví před ostatní.",
+    "model": "man"
+  },
+  {
+    "id": "negative_002",
+    "category": "negative",
+    "title": "Zlodějka nabíječek",
+    "description": "Půjčuje si nabíječky a nikdy je nevrací.",
+    "model": "woman"
+  },
+  {
+    "id": "negative_003",
+    "category": "negative",
+    "title": "Spamový spolužák",
+    "description": "Posílá do třídní skupiny stovky samolepek o půlnoci.",
+    "model": "student"
+  },
+  {
+    "id": "negative_004",
+    "category": "negative",
+    "title": "Profesor překvapení",
+    "description": "Ohlašuje písemku zásadně minutu před začátkem.",
+    "model": "teacher"
+  },
+  {
+    "id": "negative_005",
+    "category": "negative",
+    "title": "Nepřítel hranolků",
+    "description": "Ke každé porci hranolků dává jediný sáček kečupu.",
+    "model": "cook"
+  },
+  {
+    "id": "negative_006",
+    "category": "negative",
+    "title": "Vynálezce reklam",
+    "description": "Vymyslel reklamy, které nejdou přeskočit.",
+    "model": "scientist"
+  },
+  {
+    "id": "negative_007",
+    "category": "negative",
+    "title": "Robot nekonečných aktualizací",
+    "description": "Vyžaduje restart pokaždé, když ho někdo potřebuje.",
+    "model": "robot"
+  },
+  {
+    "id": "negative_008",
+    "category": "negative",
+    "title": "Galaktický kritik",
+    "description": "Tvrdí, že všechny pozemské vtipy jsou zastaralé.",
+    "model": "alien"
+  },
+  {
+    "id": "negative_009",
+    "category": "negative",
+    "title": "Kočka sabotérka klávesnic",
+    "description": "Sedá si na klávesnici těsně před uložením dokumentu.",
+    "model": "cat"
+  },
+  {
+    "id": "negative_010",
+    "category": "negative",
+    "title": "Pes sběratel bačkor",
+    "description": "Schovává všechny levé bačkory pod gauč.",
+    "model": "dog"
+  },
+  {
+    "id": "negative_011",
+    "category": "negative",
+    "title": "Děda s ovladačem",
+    "description": "Přepíná kanály vždy v nejnapínavější chvíli.",
+    "model": "grandfather"
+  },
+  {
+    "id": "negative_012",
+    "category": "negative",
+    "title": "Babička řetězových zpráv",
+    "description": "Přeposílá každou zprávu s pokynem pošli to deseti lidem.",
+    "model": "grandmother"
+  },
+  {
+    "id": "negative_013",
+    "category": "negative",
+    "title": "Malý vyjednavač",
+    "description": "Na každé pravidlo odpovídá otázkou proč.",
+    "model": "child"
+  },
+  {
+    "id": "negative_014",
+    "category": "negative",
+    "title": "Umělec s třpytkami",
+    "description": "Zanechá třpytky i v místnostech, kam nikdy nevstoupil.",
+    "model": "artist"
+  },
+  {
+    "id": "negative_015",
+    "category": "negative",
+    "title": "Pěstitel cuket",
+    "description": "Neustále rozdává obří cukety lidem, kteří je odmítají.",
+    "model": "farmer"
+  },
+  {
+    "id": "negative_016",
+    "category": "negative",
+    "title": "Detektiv spoilerů",
+    "description": "Prozradí konec detektivky hned po první kapitole.",
+    "model": "detective"
+  },
+  {
+    "id": "negative_017",
+    "category": "negative",
+    "title": "Kosmický turista",
+    "description": "Zabírá celé okno, aby si mohl fotit Zemi.",
+    "model": "astronaut"
+  },
+  {
+    "id": "negative_018",
+    "category": "negative",
+    "title": "Kapitán zpoždění",
+    "description": "Na každou schůzku dorazí přesně o dvacet minut později.",
+    "model": "superhero"
+  },
+  {
+    "id": "negative_019",
+    "category": "negative",
+    "title": "Mistr hlasitých videí",
+    "description": "Pouští si videa v autobuse bez sluchátek.",
+    "model": "man"
+  },
+  {
+    "id": "negative_020",
+    "category": "negative",
+    "title": "Sběratelka výmluv",
+    "description": "Na každou nesplněnou povinnost má novou výmluvu.",
+    "model": "woman"
+  },
+  {
+    "id": "negative_021",
+    "category": "negative",
+    "title": "Tiskař na poslední chvíli",
+    "description": "Obsadí školní tiskárnu těsně před odevzdáním práce.",
+    "model": "student"
+  },
+  {
+    "id": "negative_022",
+    "category": "negative",
+    "title": "Vynálezkyně zamotaných kabelů",
+    "description": "Navrhla kabel, který se zamotá už při rozbalování.",
+    "model": "scientist"
+  },
+  {
+    "id": "negative_023",
+    "category": "negative",
+    "title": "Šéfkuchař rozinek",
+    "description": "Přidává rozinky do každého dezertu bez upozornění.",
+    "model": "cook"
+  },
+  {
+    "id": "negative_024",
+    "category": "negative",
+    "title": "Robot opravující gramatiku",
+    "description": "Přerušuje každou větu kvůli jediné čárce.",
+    "model": "robot"
+  },
+  {
+    "id": "negative_025",
+    "category": "negative",
+    "title": "Mimozemský turista",
+    "description": "Zanechává všude recenze s jednou hvězdičkou.",
+    "model": "alien"
+  },
+  {
+    "id": "negative_026",
+    "category": "negative",
+    "title": "Kočičí budík",
+    "description": "Budí domácnost ve čtyři ráno a pak jde spát.",
+    "model": "cat"
+  },
+  {
+    "id": "negative_027",
+    "category": "negative",
+    "title": "Pes dirigent",
+    "description": "Štěká pokaždé, když začne oblíbená písnička.",
+    "model": "dog"
+  },
+  {
+    "id": "negative_028",
+    "category": "negative",
+    "title": "Mistr nekonečného potlesku",
+    "description": "Po každém vlastním vystoupení vyžaduje deset přídavků.",
+    "model": "artist"
+  },
+  {
+    "id": "negative_029",
+    "category": "negative",
+    "title": "Prodejce křivých okurek",
+    "description": "Účtuje příplatek za každou rovnou okurku.",
+    "model": "farmer"
+  },
+  {
+    "id": "negative_030",
+    "category": "negative",
+    "title": "Detektiv bez diskrétnosti",
+    "description": "Hlasitě oznamuje, kdo komu připravuje překvapení.",
+    "model": "detective"
+  },
+  {
+    "id": "negative_031",
+    "category": "negative",
+    "title": "Kosmický nepořádník",
+    "description": "Nikdy po sobě neuklidí společnou kuchyňku.",
+    "model": "astronaut"
+  },
+  {
+    "id": "negative_032",
+    "category": "negative",
+    "title": "Hrdina zbytečných porad",
+    "description": "Svolává porady o tom, kdy bude další porada.",
+    "model": "superhero"
+  },
+  {
+    "id": "negative_033",
+    "category": "negative",
+    "title": "Mistr nedočtených zpráv",
+    "description": "Odpovídá na první slovo a zbytek ignoruje.",
+    "model": "man"
+  },
+  {
+    "id": "negative_034",
+    "category": "negative",
+    "title": "Královna hlasovek",
+    "description": "Posílá desetiminutovou hlasovku místo jednoduchého ano.",
+    "model": "woman"
+  },
+  {
+    "id": "negative_035",
+    "category": "negative",
+    "title": "Profesionální opisovač",
+    "description": "Chce cizí poznámky, ale nikdy nenabídne vlastní.",
+    "model": "student"
+  },
+  {
+    "id": "negative_036",
+    "category": "negative",
+    "title": "Sběratel prezentací",
+    "description": "Vyžaduje padesát snímků na každé dvouminutové téma.",
+    "model": "teacher"
+  },
+  {
+    "id": "negative_037",
+    "category": "negative",
+    "title": "Mistr miniaturních porcí",
+    "description": "Servíruje jedinou těstovinu na obrovském talíři.",
+    "model": "cook"
+  },
+  {
+    "id": "negative_038",
+    "category": "negative",
+    "title": "Automat na nesmyslná hesla",
+    "description": "Nutí každého měnit heslo každé tři minuty.",
+    "model": "robot"
+  },
+  {
+    "id": "negative_039",
+    "category": "negative",
+    "title": "Šampion změn pravidel",
+    "description": "Mění pravidla deskovky pokaždé, když prohrává.",
+    "model": "child"
+  },
+  {
+    "id": "negative_040",
+    "category": "negative",
+    "title": "Děda s nekonečným příběhem",
+    "description": "Každou historku začíná slovy to bude jen na minutku.",
+    "model": "grandfather"
+  },
+  {
+    "id": "modifier_001",
+    "category": "modifier",
+    "title": "Tajemný talent",
+    "description": "Umí dokonale napodobit zvuk mikrovlnky.",
+    "model": null
+  },
+  {
+    "id": "modifier_002",
+    "category": "modifier",
+    "title": "Dvojitá identita",
+    "description": "Ve volném čase provozuje útulek pro plyšové medvědy.",
+    "model": null
+  },
+  {
+    "id": "modifier_003",
+    "category": "modifier",
+    "title": "Nečekaný dar",
+    "description": "Každý týden daruje část svých úspor knihovně.",
+    "model": null
+  },
+  {
+    "id": "modifier_004",
+    "category": "modifier",
+    "title": "Problém s časem",
+    "description": "Na všechny schůzky chodí o hodinu dříve.",
+    "model": null
+  },
+  {
+    "id": "modifier_005",
+    "category": "modifier",
+    "title": "Záhadná alergie",
+    "description": "Kýchá pokaždé, když někdo řekne slovo pondělí.",
+    "model": null
+  },
+  {
+    "id": "modifier_006",
+    "category": "modifier",
+    "title": "Překvapivé hobby",
+    "description": "Pěstuje miniaturní bonsaje ve skořápkách od vajec.",
+    "model": null
+  },
+  {
+    "id": "modifier_007",
+    "category": "modifier",
+    "title": "Věčný optimismus",
+    "description": "I z rozbitého deštníku dokáže udělat výhodu.",
+    "model": null
+  },
+  {
+    "id": "modifier_008",
+    "category": "modifier",
+    "title": "Nečekaná sláva",
+    "description": "Vyhrál soutěž o nejlepší zvuk zavíraných dveří.",
+    "model": null
+  },
+  {
+    "id": "modifier_009",
+    "category": "modifier",
+    "title": "Tajná pomoc",
+    "description": "Anonymně platí obědy lidem, kteří si je nemohou dovolit.",
+    "model": null
+  },
+  {
+    "id": "modifier_010",
+    "category": "modifier",
+    "title": "Magický předmět",
+    "description": "Vlastní hrnek, který nikdy nevychladne.",
+    "model": null
+  },
+  {
+    "id": "modifier_011",
+    "category": "modifier",
+    "title": "Přísný rozvrh",
+    "description": "Odmítá mluvit před desátou hodinou dopoledne.",
+    "model": null
+  },
+  {
+    "id": "modifier_012",
+    "category": "modifier",
+    "title": "Výjimečná paměť",
+    "description": "Pamatuje si narozeniny všech sousedů.",
+    "model": null
+  },
+  {
+    "id": "modifier_013",
+    "category": "modifier",
+    "title": "Podivná sbírka",
+    "description": "Má doma přes tisíc různých účtenek.",
+    "model": null
+  },
+  {
+    "id": "modifier_014",
+    "category": "modifier",
+    "title": "Nová kariéra",
+    "description": "Chystá se otevřít školu pro začínající kouzelníky.",
+    "model": null
+  },
+  {
+    "id": "modifier_015",
+    "category": "modifier",
+    "title": "Skrytá slabost",
+    "description": "Nedokáže odolat žádnému stánku s palačinkami.",
+    "model": null
+  },
+  {
+    "id": "modifier_016",
+    "category": "modifier",
+    "title": "Dobrý skutek",
+    "description": "Každý měsíc uklízí veřejný park.",
+    "model": null
+  },
+  {
+    "id": "modifier_017",
+    "category": "modifier",
+    "title": "Neobvyklý jazyk",
+    "description": "Dokáže komunikovat s pokojovými rostlinami.",
+    "model": null
+  },
+  {
+    "id": "modifier_018",
+    "category": "modifier",
+    "title": "Nekonečná baterie",
+    "description": "Jeho telefon se nikdy nevybije.",
+    "model": null
+  },
+  {
+    "id": "modifier_019",
+    "category": "modifier",
+    "title": "Podivný zvyk",
+    "description": "Každou větu končí slovem brambora.",
+    "model": null
+  },
+  {
+    "id": "modifier_020",
+    "category": "modifier",
+    "title": "Velký plán",
+    "description": "Chce založit bezplatnou komunitní dílnu.",
+    "model": null
+  },
+  {
+    "id": "modifier_021",
+    "category": "modifier",
+    "title": "Tajemná výhra",
+    "description": "Získal celoživotní zásobu zmrzliny.",
+    "model": null
+  },
+  {
+    "id": "modifier_022",
+    "category": "modifier",
+    "title": "Náhlá popularita",
+    "description": "Je hvězdou virálního videa o skládání prostěradel.",
+    "model": null
+  },
+  {
+    "id": "modifier_023",
+    "category": "modifier",
+    "title": "Změna názoru",
+    "description": "Omluvil se všem, kterým v minulosti pokazil den.",
+    "model": null
+  },
+  {
+    "id": "modifier_024",
+    "category": "modifier",
+    "title": "Překvapivý spojenec",
+    "description": "Má nejlepšího kamaráda, který je robot.",
+    "model": null
+  },
+  {
+    "id": "modifier_025",
+    "category": "modifier",
+    "title": "Podivné pravidlo",
+    "description": "V jeho domácnosti se smí sedět pouze na modrých židlích.",
+    "model": null
+  },
+  {
+    "id": "modifier_026",
+    "category": "modifier",
+    "title": "Zlaté ruce",
+    "description": "Dokáže opravit každý rozbitý zip.",
+    "model": null
+  },
+  {
+    "id": "modifier_027",
+    "category": "modifier",
+    "title": "Nemožná schopnost",
+    "description": "Vidí tři sekundy do budoucnosti.",
+    "model": null
+  },
+  {
+    "id": "modifier_028",
+    "category": "modifier",
+    "title": "Ztracený talent",
+    "description": "Zapomněl, jak se píská.",
+    "model": null
+  },
+  {
+    "id": "modifier_029",
+    "category": "modifier",
+    "title": "Velkorysost",
+    "description": "Rozdává vstupenky na kulturní akce lidem bez prostředků.",
+    "model": null
+  },
+  {
+    "id": "modifier_030",
+    "category": "modifier",
+    "title": "Tajemné povolání",
+    "description": "O víkendech testuje pohodlí polštářů.",
+    "model": null
+  },
+  {
+    "id": "modifier_031",
+    "category": "modifier",
+    "title": "Nečekaný rekord",
+    "description": "Složil puzzle o pěti tisících dílcích bez obrázku předlohy.",
+    "model": null
+  },
+  {
+    "id": "modifier_032",
+    "category": "modifier",
+    "title": "Špatné načasování",
+    "description": "Směje se pointě ještě před vyprávěním vtipu.",
+    "model": null
+  },
+  {
+    "id": "modifier_033",
+    "category": "modifier",
+    "title": "Užitečná maličkost",
+    "description": "Vždy má u sebe náhradní propisku.",
+    "model": null
+  },
+  {
+    "id": "modifier_034",
+    "category": "modifier",
+    "title": "Zvláštní přezdívka",
+    "description": "Všichni mu říkají Excel, ale nikdo neví proč.",
+    "model": null
+  },
+  {
+    "id": "modifier_035",
+    "category": "modifier",
+    "title": "Důležitý projekt",
+    "description": "Pracuje na aplikaci usnadňující orientaci ve městě.",
+    "model": null
+  },
+  {
+    "id": "modifier_036",
+    "category": "modifier",
+    "title": "Kouzelná kapsa",
+    "description": "Vytáhne z ní libovolnou příchuť čaje.",
+    "model": null
+  },
+  {
+    "id": "modifier_037",
+    "category": "modifier",
+    "title": "Nečekaný dluh",
+    "description": "Slíbil sousedům sto domácích koláčů.",
+    "model": null
+  },
+  {
+    "id": "modifier_038",
+    "category": "modifier",
+    "title": "Věčný cestovatel",
+    "description": "Zná nazpaměť jízdní řády všech místních autobusů.",
+    "model": null
+  },
+  {
+    "id": "modifier_039",
+    "category": "modifier",
+    "title": "Dobrá zpráva",
+    "description": "Právě se rozhodl napravit svůj nejhorší zlozvyk.",
+    "model": null
+  },
+  {
+    "id": "modifier_040",
+    "category": "modifier",
+    "title": "Absurdní podmínka",
+    "description": "Dokáže se soustředit pouze v ponožkách různých barev.",
+    "model": null
+  },
+  {
+    "id": "bonus_001",
+    "category": "bonus",
+    "title": "Ewa Farna",
+    "description": "Promění přestávku mezi koly v minikoncert.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_002",
+    "category": "bonus",
+    "title": "Petr Pavel",
+    "description": "Slavnostně zahájí další kolo a popřeje oběma týmům štěstí.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_003",
+    "category": "bonus",
+    "title": "Jaromír Jágr",
+    "description": "Předvede symbolické sportovní zahájení kola.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_004",
+    "category": "bonus",
+    "title": "Kovy",
+    "description": "Vysvětlí pravidla pomocí tří smyšlených příkladů.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_005",
+    "category": "bonus",
+    "title": "Leoš Mareš",
+    "description": "Ohlásí příchod hráčů jako na velkolepé show.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_006",
+    "category": "bonus",
+    "title": "Marek Eben",
+    "description": "Uvede přestávku s elegantním slovním humorem.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_007",
+    "category": "bonus",
+    "title": "Taylor Swift",
+    "description": "Vymyslí název fiktivního alba podle nálady partie.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_008",
+    "category": "bonus",
+    "title": "Ed Sheeran",
+    "description": "Zahraje pomyslnou znělku na kytaru.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_009",
+    "category": "bonus",
+    "title": "Gordon Ramsay",
+    "description": "Komentuje vymyšlené občerstvení na herní slavnosti.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_010",
+    "category": "bonus",
+    "title": "MrBeast",
+    "description": "Vyhlásí fiktivní soutěž o zlatou samolepku.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_011",
+    "category": "bonus",
+    "title": "Lucie Bílá",
+    "description": "Uvede pomyslné muzikálové finále kola.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_012",
+    "category": "bonus",
+    "title": "Tereza Ramba",
+    "description": "Představí další kolo jako filmovou premiéru.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_013",
+    "category": "bonus",
+    "title": "Jiří Mádl",
+    "description": "Navrhne fiktivní filmový název pro právě odehranou partii.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_014",
+    "category": "bonus",
+    "title": "Ester Ledecká",
+    "description": "Zahájí přestávku ve stylu sportovního komentáře.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_015",
+    "category": "bonus",
+    "title": "Adam Ondra",
+    "description": "Vyhlásí symbolickou výzvu v řešení slovních hádanek.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_016",
+    "category": "bonus",
+    "title": "Tomáš Klus",
+    "description": "Představí další kolo jako název nové smyšlené písně.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_017",
+    "category": "bonus",
+    "title": "Billie Eilish",
+    "description": "Navrhne tajemnou atmosféru pro herní přestávku.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_018",
+    "category": "bonus",
+    "title": "Adele",
+    "description": "Ohlásí přestávku jako velké koncertní finále.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_019",
+    "category": "bonus",
+    "title": "Dwayne Johnson",
+    "description": "Představí oba týmy jako hrdiny komediálního filmu.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_020",
+    "category": "bonus",
+    "title": "Emma Watson",
+    "description": "Uvede krátkou fiktivní knižní anketu mezi koly.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  }
+]
