@@ -46,11 +46,24 @@ function group(parent,x,y,z) {
   return part;
 }
 const ink = 0x362b34, ivory = 0xf6e6cb, jade = 0x347d76;
-function person(scientist) {
+// Costume palette, hairstyle and accessory are shared by the board and portraits.
+const outfits = {
+  teacher: [0x647951,0x714037,"waves"], cook: [ivory,0x533527,"short"],
+  farmer: [0x5c806c,0x9a5d34,"braids"], firefighter: [0x374957,0x56352c,"short"],
+  artist: [0x5d7691,0x533246,"waves"], student: [0xb55348,0x412d32,"curls"],
+  woman: [0x92688c,0x55352c,"braids"], man: [0x547982,0x925434,"waves"],
+  grandmother: [0xa06582,0xdbd3c4,"bun"], grandfather: [0x77815e,0xcac5af,"short"],
+  child: [0xe4aa51,0x824832,"curls"], superhero: [0x547496,0x403240,"waves"],
+  astronaut: [0xf3ddad,0x5b463e,"short"], detective: [0xab865e,0x483939,"short"]
+};
+
+function person(key) {
+  const scientist = key === "scientist";
+  const outfit = outfits[key];
   const root = new T.Group();
-  const skin = scientist ? 0xb87958 : 0xe9aa83;
-  const hair = scientist ? 0x53333a : 0x514438;
-  const coat = scientist ? 0xe1b56c : ivory;
+  const skin = ["student","teacher","astronaut","woman"].includes(key) ? 0xb77d5f : scientist ? 0xb87958 : 0xe9aa83;
+  const hair = outfit ? outfit[1] : scientist ? 0x53333a : 0x514438;
+  const coat = outfit ? outfit[0] : scientist ? 0xe1b56c : ivory;
   const head = group(root,0,2.25,0);
   bead(head,skin,0,0,0,.4,.46,.36);
   bead(head,skin,0,-.045,.344,.084,.093,.092);
@@ -86,7 +99,8 @@ function person(scientist) {
     bead(root,ivory,.13*side,1.56,.248,.085,.202,.047,-.42*side);
   }
   root.userData.legs=legs;
-  if (scientist) {
+  if (outfit) dress(root, head, key, outfit);
+  else if (scientist) {
     bead(root,0x57abb2,.49,1.075,.23,.162,.178,.14);
     bead(root,0x91ccc2,.49,1.27,.23,.075,.14,.072);
     bead(root,ivory,.49,1.39,.23,.091,.035,.085);
@@ -97,8 +111,88 @@ function person(scientist) {
   }
   return root;
 }
-function puppy() {
-  const root=new T.Group(), honey=0xc58a50, cocoa=0x875738;
+function dress(root, head, key, [coat,hair,style]) {
+  const gold = 0xedb952, red = 0xb84d43;
+  const hat = (color, height, brim) => {
+    bead(head,color,0,.34,.02,brim,.065,brim*.86);
+    bead(head,color,0,.42,-.01,.39,height,.33);
+  };
+  if (style === "braids") for (const side of [-1,1]) {
+    for (let i=0;i<4;i++) bead(head,hair,side*(.35+.02*Math.sin(i)),.19-i*.13,-.04,.105,.115,.12);
+    bead(head,gold,side*.35,-.29,-.04,.095,.044,.10);
+  }
+  if (style === "bun") bead(head,hair,0,.35,-.26,.28,.24,.25);
+  if (style === "curls" || style === "waves") for(let i=0;i<7;i++) {
+    const a=i*.49;
+    bead(head,hair,.34*Math.cos(a),.31+.075*Math.sin(a),.24*Math.sin(a),.13,.14,.13);
+  }
+  const scarf = color => {
+    bead(root,color,0,1.76,.035,.28,.10,.245);
+    bead(root,color,.16,1.54,.257,.081,.22,.055,.24);
+  };
+  switch (key) {
+    case "teacher":
+      book(root,0x995443); scarf(gold); break;
+    case "cook":
+      hat(ivory,.19,.38);
+      for(const x of [-.23,0,.23]) bead(head,ivory,x,.58,0,.20,.21,.23);
+      scarf(red);
+      for(const x of [-.13,.13]) for(const y of [1.32,1.11]) bead(root,ink,x,y,.285,.031,.031,.025);
+      break;
+    case "farmer":
+      hat(0xc39652,.16,.60); bead(root,0x476879,0,1.32,.25,.29,.26,.09);
+      for(const s of [-1,1]) bead(root,0x476879,s*.22,1.57,.20,.052,.21,.065,-s*.2);
+      break;
+    case "firefighter":
+      hat(0xcc5140,.25,.50); bead(head,gold,0,.47,.304,.11,.11,.043);
+      bead(root,gold,0,1.19,0,.44,.066,.31); break;
+    case "artist":
+      bead(head,red,-.09,.43,.01,.48,.16,.37,.22);
+      bead(root,0xc49262,-.48,1.04,.26,.22,.14,.07);
+      for(const [x,c] of [[-.58,red],[-.47,gold],[-.37,jade]]) bead(root,c,x,1.08,.32,.045,.045,.024);
+      cord(root,ink,.025,[[.46,.96,.17],[.50,1.24,.20],[.55,1.49,.22]]); break;
+    case "student":
+      bead(root,jade,0,1.36,-.28,.39,.42,.20);
+      for(const s of [-1,1]) cord(root,jade,.048,[[s*.34,1.27,.20],[s*.30,1.68,.22],[s*.31,1.71,-.19]]);
+      book(root,0x536d8f); break;
+    case "woman": scarf(0xe4a45f); bead(root,coat,0,1.01,0,.49,.33,.32); break;
+    case "man":
+      for(const x of [-.19,0,.19]) bead(root,0x78969b,x,1.28,.279,.018,.30,.018);
+      bead(head,hair,0,-.106,.344,.13,.042,.044); break;
+    case "grandmother":
+      for(let i=0;i<7;i++) bead(root,ivory,(i-3)*.061,1.64+.013*(i-3)**2,.25,.037,.04,.034);
+      bead(root,coat,0,.97,0,.48,.27,.32); break;
+    case "grandfather":
+      hat(0x706447,.095,.43);
+      cord(root,0x775338,.038,[[.45,.99,.14],[.60,1.06,.18],[.67,.88,.18],[.66,.08,.19]]);
+      bead(head,hair,0,-.10,.35,.15,.046,.048); break;
+    case "child":
+      root.scale.setScalar(.78); head.scale.setScalar(1.13);
+      hat(0x658caf,.13,.41); bead(head,0x658caf,0,.29,.29,.30,.045,.25);
+      bead(root,red,0,1.35,.30,.13,.13,.035); break;
+    case "superhero":
+      bead(root,red,0,1.18,-.21,.56,.67,.15);
+      for(const side of [-1,1]) bead(head,red,side*.15,.06,.322,.16,.081,.023,side*.18);
+      bead(root,gold,0,1.39,.291,.13,.18,.04,-.35); break;
+    case "astronaut":
+      bead(head,ivory,0,.07,-.12,.52,.55,.42);
+      piece(head,new T.TorusGeometry(.44,.07,8,32),ivory,0,.02,.15);
+      bead(root,0x566976,0,1.4,.285,.23,.15,.066);
+      for(const [x,c] of [[-.11,red],[0,gold],[.11,jade]]) bead(root,c,x,1.43,.347,.032,.032,.02);
+      bead(root,ivory,0,1.33,-.32,.39,.38,.20); break;
+    case "detective":
+      hat(0x7d6248,.19,.51); scarf(0x854d40);
+      piece(root,new T.TorusGeometry(.16,.035,8,24),gold,.47,1.34,.22);
+      cord(root,ink,.035,[[.49,1.17,.22],[.52,1.06,.20],[.54,.97,.19]]); break;
+  }
+}
+function book(root,color) {
+  const cover = piece(root,new T.BoxGeometry(.30,.39,.095),color,-.39,1.12,.231);
+  cover.rotation.z=.21;
+  bead(root,ivory,-.39,1.16,.286,.087,.026,.008,.21);
+}
+function pet(cat = false) {
+  const root=new T.Group(), honey=cat ? 0xb5a6a0 : 0xc58a50, cocoa=cat ? 0x726573 : 0x875738;
   bead(root,honey,0,.75,-.10,.44,.47,.68);
   const legs=[];
   for(const x of [-.29,.29]) for(const z of [-.46,.33]) {
@@ -112,22 +206,49 @@ function puppy() {
   head.rotation.z=-.09;
   bead(head,honey,0,0,0,.45,.44,.39);
   for(const s of [-1,1]) {
-    bead(head,cocoa,s*.397,-.02,-.024,.19,.36,.19,s*.26);
+    if (cat) {
+      const ear=piece(head,new T.ConeGeometry(.19,.42,3),cocoa,s*.28,.39,0);
+      ear.rotation.z=-s*.19;
+      for(const y of [-.12,-.17]) cord(head,ink,.009,[[s*.14,y,.42],[s*.34,y+.02,.41],[s*.52,y+.05,.38]]);
+    } else bead(head,cocoa,s*.397,-.02,-.024,.19,.36,.19,s*.26);
     bead(head,ink,s*.163,.062,.36,.047,.052,.034);
     bead(head,ivory,s*.11,-.098,.39,.148,.125,.148);
   }
   bead(head,ink,0,-.023,.515,.102,.069,.069);
-  bead(head,0xcf827b,.064,-.208,.405,.057,.085,.045,-.2);
+  if (!cat) bead(head,0xcf827b,.064,-.208,.405,.057,.085,.045,-.2);
   bead(root,jade,0,1.05,.30,.396,.095,.34);
   bead(root,0xf5c15d,0,.96,.62,.074,.084,.032);
   const tail=group(root,0,.84,-.63);
-  cord(tail,honey,.104,[[0,0,0],[.12,.16,-.19],[.17,.41,-.26]]);
-  bead(tail,ivory,.17,.41,-.26,.105,.12,.105);
+  if (cat) cord(tail,cocoa,.081,[[0,0,0],[.28,.38,-.16],[.31,.84,-.23],[.16,1,-.20]]);
+  else cord(tail,honey,.104,[[0,0,0],[.12,.16,-.19],[.17,.41,-.26]]);
+  if (!cat) bead(tail,ivory,.17,.41,-.26,.105,.12,.105);
   root.userData.tail=tail;
   return root;
 }
-export function sampleModel(key) {
-  if (key === "dog") return puppy();
-  if (key === "scientist" || key === "doctor") return person(key === "scientist");
+function visitor() {
+  const root = new T.Group(), green = 0x91b69d;
+  bead(root,0x776b9d,0,1.06,0,.38,.52,.27);
+  bead(root,green,0,1.97,0,.54,.50,.40);
+  const legs=[];
+  for(const s of [-1,1]) {
+    bead(root,ink,s*.22,2.03,.335,.106,.145,.041,-s*.30);
+    bead(root,ivory,s*.22+.024,2.09,.379,.026,.033,.014);
+    cord(root,green,.04,[[s*.22,2.34,0],[s*.28,2.53,0],[s*.38,2.64,.01]]);
+    bead(root,0xe6a16c,s*.38,2.64,.01,.088,.088,.088);
+    bead(root,green,s*.36,1.18,0,.10,.32,.11,s*.15);
+    const leg=group(root,s*.16,.71,0);
+    legs.push(leg);
+    bead(leg,green,0,-.27,0,.105,.30,.12);
+    bead(leg,0x615979,0,-.57,.055,.14,.11,.19);
+  }
+  bead(root,ivory,0,1.53,0,.33,.092,.25);
+  cord(root,ink,.016,[[-.073,1.82,.38],[0,1.80,.39],[.073,1.82,.38]]);
+  root.userData.legs=legs;
+  return root;
+}
+export function sculptModel(key) {
+  if (key === "dog" || key === "cat") return pet(key === "cat");
+  if (key === "alien") return visitor();
+  if (key === "scientist" || key === "doctor" || outfits[key]) return person(key);
   return null;
 }

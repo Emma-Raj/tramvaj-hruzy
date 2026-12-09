@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createDemo, validateDeck, playCard, moveFigure, decide, figures, draw, endDebate, modelAppearance, renderableFigure } from "../js/demo.js";
+import { createDemo, validateDeck, playCard, decide, figures, draw, endDebate, modelAppearance, renderableFigure } from "../js/demo.js";
 import { getRoleView, requestRole, revealPendingRole, ROLES } from "../js/game.js";
 
 const deck = JSON.parse(readFileSync(new URL("../tramvaj-karty.json", import.meta.url), "utf8"));
@@ -31,10 +31,15 @@ test("celé kolo se třemi kartami na nabídku a s dalšími modifikátory", () 
       const other = role === TEAM_A ? TEAM_B : TEAM_A;
       assert.equal(playCard(game, "neexistující", other + "-2"), false);
       assert.equal(playCard(game, card.id, "neplatný cíl"), false);
-      const target = card.category === "positive" ? role + "-1" :
-        card.category === "negative" ? other + "-2" : figures(game)[0].id;
+      const target = card.category === "modifier" ? figures(game)[0].id : undefined;
       if (card.category === "positive") assert.equal(playCard(game, card.id, other + "-1"), false);
       assert.equal(playCard(game, card.id, target), true);
+      if (card.category !== "modifier") {
+        const track = card.category === "positive" ? role : other;
+        assert.ok(game.publicTracks[track].some(figure => figure.id === card.id));
+        const slots = figures(game).map(figure => figure.slot);
+        assert.equal(new Set(slots).size, slots.length);
+      }
       assert.equal(playCard(game, card.id, target), false);
     }
   }
@@ -60,7 +65,7 @@ test("prázdný dobírací balíček znovu zamíchá odhozené karty", () => {
 });
 
 test("figurky D2 mají stejný model v náhledu karty i na stanovišti", () => {
-  for (const model of ["doctor", "scientist", "dog"]) {
+  for (const model of new Set(deck.map(card => card.model).filter(Boolean))) {
     const card = deck.find(entry => entry.model === model);
     assert.equal(modelAppearance(card).model, model);
     assert.equal(renderableFigure({ ...card, slot: "team-a-0" }).model, model);

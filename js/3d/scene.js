@@ -130,7 +130,7 @@ function addTram(scene) {
 export function createWorld(container, cards, onSelect, interaction) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x8ed8f8);
-  scene.fog = new THREE.Fog(0x8ed8f8, 20, 37);
+  scene.fog = new THREE.Fog(0x8ed8f8, 26, 44);
   const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, .1, 80);
   const defaultCamera = new THREE.Vector3(5, 14, 20);
   camera.position.copy(defaultCamera);
@@ -170,7 +170,7 @@ export function createWorld(container, cards, onSelect, interaction) {
   addTram(scene);
   const animateNature = addNature(scene);
   for (const [team, z, color] of [["A", -6.3, 0x6199a9], ["B", 6.3, 0xc47a67]]) {
-    const station = new THREE.Mesh(new RoundedBoxGeometry(8, .26, 2.8, 3, .12), standard(color));
+    const station = new THREE.Mesh(new RoundedBoxGeometry(10, .26, 2.8, 3, .12), standard(color));
     station.position.set(4.5, .02, z);
     station.receiveShadow = true;
     scene.add(station);
@@ -178,9 +178,10 @@ export function createWorld(container, cards, onSelect, interaction) {
     sign.className = "character-label";
     sign.textContent = "Tým " + team;
     const label = new CSS2DObject(sign);
-    label.position.set(8.65, .9, z);
+    label.position.set(9.9, .9, z);
     scene.add(label);
   }
+  const figureLabels = [];
   const characters = cards.map((card) => {
     const character = createCharacter(card);
     const labelElement = document.createElement("div");
@@ -189,6 +190,7 @@ export function createWorld(container, cards, onSelect, interaction) {
     const label = new CSS2DObject(labelElement);
     label.position.set(0, 3.05, 0);
     character.add(label);
+    figureLabels.push(label);
     scene.add(character);
     return character;
   });
@@ -196,16 +198,6 @@ export function createWorld(container, cards, onSelect, interaction) {
   const pointer = new THREE.Vector2();
   const canvas = renderer.domElement;
   let gesture;
-  const markers = (interaction?.slots ?? []).map(slot => {
-    const marker = new THREE.Mesh(new THREE.RingGeometry(.69, .79, 24), new THREE.MeshBasicMaterial({ color: 0xffe58c, side: THREE.DoubleSide }));
-    marker.rotation.x = -Math.PI / 2;
-    marker.position.set(slot.position[0], .17, slot.position[2]);
-    marker.visible = false;
-    scene.add(marker);
-    return { slot, marker };
-  });
-  const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.15);
-  const point = new THREE.Vector3();
   function aim(event) {
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
@@ -229,42 +221,43 @@ export function createWorld(container, cards, onSelect, interaction) {
     });
     canvas.addEventListener("pointerleave", () => { tooltip.hidden = true; });
   }
-  function clearGesture() {
-    gesture = null;
-    controls.enabled = true;
-    for (const { marker } of markers) marker.visible = false;
-  }
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0) return;
-    aim(event);
-    const hit = raycaster.intersectObjects(characters, true).find(item => item.object.userData.characterRoot);
-    const card = hit?.object.userData.characterRoot.userData.card;
-    if (!card) return;
-    const targets = event.pointerType === "mouse" ? interaction?.destinations(card.id) ?? [] : [];
-    gesture = { card, targets, x: event.clientX, y: event.clientY };
-    if (targets.length) {
-      controls.enabled = false;
-      canvas.setPointerCapture(event.pointerId);
-      for (const { slot, marker } of markers) marker.visible = targets.includes(slot.id);
-    }
-  }, true);
-  canvas.addEventListener("pointercancel", clearGesture);
-  canvas.addEventListener("lostpointercapture", clearGesture);
-  canvas.addEventListener("pointerup", event => {
-    if (!event.isPrimary || !gesture) return;
-    const { card, targets, x, y } = gesture;
-    clearGesture();
-    if (Math.hypot(event.clientX - x, event.clientY - y) <= 7) {
-      onSelect(card);
-      return;
-    }
-    aim(event);
-    if (!raycaster.ray.intersectPlane(ground, point)) return;
-    const target = markers.find(({ slot }) => targets.includes(slot.id) &&
-      Math.hypot(point.x - slot.position[0], point.z - slot.position[2]) < 1);
-    if (target) interaction.move(card.id, target.slot.id);
+    gesture = { x: event.clientX, y: event.clientY };
   });
+  canvas.addEventListener("pointercancel", () => { gesture = null; });
+  canvas.addEventListener("pointerup", event => {
+    const start = gesture;
+    gesture = null;
+    if (!event.isPrimary || !start || Math.hypot(event.clientX-start.x,event.clientY-start.y)>7) return;
+    aim(event);
+    const hit = raycaster.intersectObjects(characters,true).find(item => item.object.userData.characterRoot);
+    if (hit) onSelect(hit.object.userData.characterRoot.userData.card);
+  });
+  // Keep names readable even when rotation projects two tracks onto each other.
+  const projected = new THREE.Vector3();
+  function arrangeLabels() {
+    const placed = [];
+    const width = container.clientWidth, height = container.clientHeight;
+    for (const label of figureLabels) {
+      label.getWorldPosition(projected).project(camera);
+      const element = label.element;
+      const w = element.offsetWidth, h = element.offsetHeight;
+      const anchor = (projected.x + 1) * width / 2;
+      const x = Math.max(0, Math.min(width-w, anchor-w/2));
+      const top = (1-projected.y)*height/2-h/2;
+      let y = top;
+      for (const rect of [...placed].sort((a,b) => b.y-a.y)) {
+        if (x < rect.x+rect.w+3 && x+w+3 > rect.x && y < rect.y+rect.h+3 && y+h+3 > rect.y) y=rect.y-h-3;
+      }
+      element.style.translate = `${Math.round(x+w/2-anchor)}px ${Math.round(y-top)}px`;
+      placed.push({x,y,w,h});
+    }
+  }
+  let layoutDue = true;
+  controls.addEventListener("change", () => { layoutDue = true; });
   function resize() {
+    layoutDue = true;
     const width = container.clientWidth;
     const height = container.clientHeight;
     camera.aspect = width / height;
@@ -286,9 +279,9 @@ export function createWorld(container, cards, onSelect, interaction) {
       model.scale.setScalar(1);
       portrait.add(model, new THREE.HemisphereLight(0xfff3df, 0x687953, 2.8));
       const lens = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .1, 20);
-      const dog = appearance.model === "dog";
-      lens.position.set(dog ? 1.95 : 1.15, dog ? 1.5 : 1.75, dog ? 3.2 : 4.65);
-      lens.lookAt(0, dog ? .95 : 1.38, 0);
+      const dog = ["dog", "cat"].includes(appearance.model);
+      lens.position.set(dog ? 1.95 : 1.15, dog ? 1.5 : 1.75, dog ? 3.2 : 5.12);
+      lens.lookAt(0, dog ? .95 : 1.46, 0);
       const size = renderer.getSize(new THREE.Vector2());
       renderer.setSize(canvas.width, canvas.height, false);
       renderer.render(portrait, lens);
@@ -297,7 +290,13 @@ export function createWorld(container, cards, onSelect, interaction) {
       model.traverse(item => item.geometry?.dispose());
     },
     resetCamera() { controls.reset(); },
-    render() { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); },
+    render(still = false) {
+      controls.update();
+      if (still && !layoutDue) return;
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+      if (layoutDue) { arrangeLabels(); layoutDue = false; }
+    },
     dispose() {
       observer.disconnect();
       controls.dispose();

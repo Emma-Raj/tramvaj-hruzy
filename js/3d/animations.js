@@ -1,9 +1,10 @@
 const ENTRANCE_DURATION = .72;
 
-export function animateCharacters(characters, elapsed, reducedMotion = false) {
+export function animateCharacters(characters, elapsed, reducedMotion = false, arriving) {
   characters.forEach((character, index) => {
-    const delay = index * .2;
-    const progress = reducedMotion ? 1 : Math.min(1, Math.max(0, (elapsed - delay) / ENTRANCE_DURATION));
+    const delay = arriving === undefined ? index * .2 : 0;
+    const stationary = arriving !== undefined && arriving !== character.userData.card.id;
+    const progress = reducedMotion || stationary ? 1 : Math.min(1, Math.max(0, (elapsed - delay) / ENTRANCE_DURATION));
     const eased = 1 - Math.pow(1 - progress, 3);
     character.scale.setScalar(Math.max(.001, eased));
     const breath = reducedMotion || progress < 1 ? 0 : Math.sin(elapsed * 2.2 + index) * .013;

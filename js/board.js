@@ -1,16 +1,14 @@
-import { renderableFigure, modelAppearance, SLOTS } from "./demo.js";
+import { renderableFigure, modelAppearance } from "./demo.js";
 import { animateCharacters } from "./3d/animations.js";
 
-export function mountBoard(container, cards, select, move, destinations, previews = []) {
+export function mountBoard(container, cards, select, previews, arriving, reduced) {
   let world;
   let frame;
   let stopped = false;
   const status = container.querySelector("p");
   import("./3d/scene.js").then(({ createWorld }) => {
     if (stopped) return;
-    world = createWorld(container, cards.map(renderableFigure), select, {
-      slots: SLOTS, move, destinations
-    });
+    world = createWorld(container, cards.map(renderableFigure), select, true);
     for (const { card, canvas } of previews) {
       if (card.model) world.preview(modelAppearance(card), canvas);
       else {
@@ -21,14 +19,17 @@ export function mountBoard(container, cards, select, move, destinations, preview
         ctx.fillText("✦", canvas.width / 2, canvas.height * .68);
       }
     }
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const start = performance.now();
+    let lastFrame = -Infinity;
     function render(now) {
-      const elapsed = (now - start) / 1000;
-      animateCharacters(world.characters, elapsed, reduced);
-      if (!reduced) world.animateNature(elapsed);
-      world.render();
       frame = requestAnimationFrame(render);
+      if (now - lastFrame < 1000 / 30 - 1) return;
+      lastFrame = now;
+      const elapsed = (now - start) / 1000;
+      animateCharacters(world.characters, elapsed, reduced, arriving);
+      if (!reduced) world.animateNature(elapsed);
+      world.render(reduced);
     }
     render(start);
     status.hidden = true;

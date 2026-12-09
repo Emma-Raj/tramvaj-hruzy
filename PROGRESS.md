@@ -67,3 +67,11 @@ Automatické testy, syntaxe modulů, dostupnost CDN a chování při chybě byly
 V hlavní hře se lékař, vědkyně a pes zobrazují na stanovištích i na rozdaných kartách. Přibyly pohyblivé nohy, psí ocas, detaily tramvaje a porost na okraji louky. Databáze 140 karet i pravidla zůstávají kompatibilní s uloženými partiemi.
 
 Regresní sada pokrývá také přiřazení všech tří modelů na kartě a na stanovišti. Skutečné vykreslení jsme ověřili v Chromiu se softwarovým WebGL 2 přes obnovení partie, převzetí obrazovky a otevření balíčku. [Srovnávací snímky](docs/d2/README.md) ukazují obě verze ve stejné testovací pozici. Plynulost na školním počítači zbývá posoudit při vizuálním schválení.
+
+## D2 · Dokončení
+
+Hráč vybere kartu a potvrdí ji. Figurka zamíří na první volné místo na správném stanovišti. Souřadnice jsou odvozené od původních interních identifikátorů, takže rozehrané partie fungují dále. U modifikátoru se vybírá konkrétní veřejná postava. Po předání se při nejbližším zobrazení plochy přehraje příchod nové figurky.
+
+Dokončeno dvacet modelů, vlastní úvodní ilustrace, sjednocení obrazovek, volba omezeného pohybu a přehled trestných bodů s trofejí. Statistiky ukazují poslední uloženou partii. Výsledky respektují rozdíl mezi zachráněnou kolejí kola a konečným vítězem podle minima trestných bodů.
+
+Ověření zahrnuje automatické testy herní logiky, vykreslení všech dvaceti náhledů ve WebGL 2 a jedno celé kolo pevných týmů přes hlavní aplikaci v Chromiu. Při střídání byla zkontrolována předávací obrazovka, po vyhodnocení skóre a obnova výsledku po načtení stránky. Výkon na konkrétním školním počítači zbývá vyzkoušet. Následuje vizuální schválení před D3.

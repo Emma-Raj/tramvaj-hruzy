@@ -2,8 +2,8 @@ import { createPrototypeGame, ROLES } from "./game.js";
 
 export const TEAMS = [ROLES.TEAM_A, ROLES.TEAM_B];
 export const SLOTS = TEAMS.flatMap((team, index) =>
-  [1.9, 4.25, 6.6].map((x, slot) => ({
-    id: team + "-" + slot, team, label: ["Vlevo", "Uprostřed", "Vpravo"][slot],
+  [.9, 4.5, 8.1].map((x, slot) => ({
+    id: team + "-" + slot, team,
     position: [x, .15, index ? 6.3 : -6.3]
   }))
 );
@@ -127,7 +127,8 @@ export function playCard(game, id, destination) {
     if (!figure) return false;
     figure.modifiers.push(card);
   } else {
-    const slot = allowedSlots(game, card).find(item => item.id === destination);
+    const free = allowedSlots(game, card);
+    const slot = destination == null ? free[0] : free.find(item => item.id === destination);
     if (!slot) return false;
     game.publicTracks[slot.team].push({ ...card, slot: slot.id, owner: game.activeRole, modifiers: [] });
   }
@@ -168,7 +169,7 @@ export function finishRound(game, savedTeam) {
 }
 
 export function modelAppearance(figure) {
-  const model = ["doctor", "dog", "robot", "scientist", "firefighter"].includes(figure.model) ? figure.model : "person";
+  const model = MODELS.includes(figure.model) ? figure.model : "person";
   const hue = MODELS.indexOf(figure.model) * 47 % 360;
   return {
     model, color: "hsl(" + hue + ", 42%, 54%)", accent: 0xf0dbaf

@@ -6,3 +6,9 @@ Snímky pocházejí z hlavní hry v Chromiu s WebGL 2. Pro srovnání jsme v obo
 | --- | --- | --- |
 | Rozdané karty | ![Původní náhledy](pred-karty.webp) | ![Nové náhledy](po-karty.webp) |
 | Herní plocha | ![Původní figurky a krajina](pred-plocha.webp) | ![Nové figurky a krajina](po-plocha.webp) |
+
+## Dokončení D2
+
+Všechny modely vykreslené stejnou portrétní kamerou jako náhledy v hlavní hře.
+
+![Dvacet modelů na kartách](modely.webp)

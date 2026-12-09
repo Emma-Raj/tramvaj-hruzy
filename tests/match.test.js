@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createMatch, activePlayer, nextRound, revealResult, saveMatch, loadMatch } from "../js/match.js";
-import { allowedSlots, decide, endDebate, figures, playCard, TEAMS } from "../js/demo.js";
+import { decide, endDebate, figures, playCard, TEAMS } from "../js/demo.js";
 import { getRoleView, revealPendingRole } from "../js/game.js";
 
 const deck = JSON.parse(readFileSync(new URL("../tramvaj-karty.json", import.meta.url), "utf8"));
@@ -17,7 +17,7 @@ function playThroughDebate(game) {
     assert.ok(activePlayer(game, game.pendingRole));
     Object.assign(game, revealPendingRole(game));
     const [card] = getRoleView(game).privateHand;
-    const target = card.category === "modifier" ? figures(game)[0].id : allowedSlots(game, card)[0].id;
+    const target = card.category === "modifier" ? figures(game)[0].id : undefined;
     assert.equal(playCard(game, card.id, target), true);
   }
   Object.assign(game, revealPendingRole(game));

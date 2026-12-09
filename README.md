@@ -1,24 +1,22 @@
 # Tramvaj hrůzy
 
-Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript bez externích závislostí.
+Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
 ## Aktuální stav
 
-První prototyp obsahuje hlavní menu, nastavení nové hry a bezpečné přepínání mezi obrazovkami týmu A, týmu B a rozhodčího. Samostatná stránka `prototype-3d.html` slouží k posouzení nového 3D vizuálního směru. Kompletní pravidla a herní kolo zatím implementovány nejsou.
+Hlavní hra obsahuje klasickou partii a režim pevných týmů, soukromé předávací obrazovky, průběžné ukládání a výsledky. Vyberte kartu a potvrďte ji. Hra umístí figurku podle pravidel, u modifikátoru vyberte cílovou postavu. Na kartách i na kolejích se používá stejných dvacet modelů.
 
 ## Spuštění
 
-Otevřete `index.html` v prohlížeči nebo spusťte jednoduchý lokální server:
+[Hrát na GitHub Pages](https://emma-raj.github.io/tramvaj-hruzy/)
+
+Pro místní spuštění z kořene repozitáře:
 
 ```sh
 python3 -m http.server 3000
 ```
 
-Poté otevřete `http://localhost:3000`.
-
-3D prototyp je na adrese `http://localhost:3000/prototype-3d.html`. Na GitHub Pages použijte cestu `/tramvaj-hruzy/prototype-3d.html`.
-
-3D scéna používá Three.js 0.170.0 z CDN jsDelivr. Pro její první načtení je proto potřeba internetové připojení. Původní 2D prototyp tuto závislost nemá.
+Poté otevřete `http://localhost:3000`. Scéna a portréty používají WebGL 2 a Three.js 0.170.0 z CDN jsDelivr. Při nedostupném 3D lze hrát prostřednictvím textových karet a přehledu postav.
 
 ## Testy
 

@@ -48,3 +48,9 @@ D2 rozvine modely, materiály, animace, náhledy a plastelínový vzhled všech 
 ## Tři vzory D2 v hlavní hře
 
 Lékaře rozlišuje světlý plášť a stetoskop, vědkyni drdol, obroučky a baňka. Pes má čtyřnohou siluetu, převislé uši a obojek. Modul sculpts.js skládá díly ze sdíleného nepravidelného oválu, křivek a matných materiálů s procedurálním reliéfem. Karta používá stejnou figurku s portrétním osvětlením. Drobné rostliny a kameny na okraji louky sdílejí jednu instancovanou síť.
+
+## Dokončený vzhled D2
+
+Úvodní obrazovka používá vlastní ilustraci vytvořenou pro projekt pomocí generátoru obrázků. Soubor WebP se načítá lokálně. Papírové plochy, petrolejová tlačítka, teplé terakotové akcenty a výrazné patkové titulky propojují nabídku, předávání, karty a výsledky. Trofej i zámek jsou tvořené CSS.
+
+Všech dvacet identifikátorů databáze vede ke konkrétní figurce. Lidské modely sdílejí části obličeje a těla, kostým doplňují účes, pokrývka hlavy, oděv nebo nástroj. Zvířata mají čtyři pohyblivé nohy, robot mechanické končetiny a mimozemšťan tykadla. Portréty vznikají stejnou funkcí jako figurky na kolejích. Scéna sdílí jeden WebGL renderer s náhledy a vykresluje nejvýše třicet snímků za sekundu. Při omezeném pohybu se statický záběr znovu vykreslí až při změně kamery nebo rozměrů.
