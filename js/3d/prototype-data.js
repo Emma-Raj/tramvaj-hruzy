@@ -7,7 +7,7 @@ export const PROTOTYPE_CHARACTERS = Object.freeze([
     model: "scientist",
     color: 0x7d8cff,
     accent: 0xffffff,
-    position: [-4.1, 0, 1.6]
+    position: [1.9, .15, 6.3]
   },
   {
     id: "prototype-firefighter",
@@ -17,7 +17,7 @@ export const PROTOTYPE_CHARACTERS = Object.freeze([
     model: "firefighter",
     color: 0xf05a4f,
     accent: 0xffd84a,
-    position: [0, 0, -1.6]
+    position: [4, .15, -6.3]
   },
   {
     id: "prototype-robot",
@@ -27,7 +27,7 @@ export const PROTOTYPE_CHARACTERS = Object.freeze([
     model: "robot",
     color: 0x52c9c4,
     accent: 0xff9fc2,
-    position: [4.1, 0, 1.5]
+    position: [6.6, .15, 6.3]
   }
 ]);
 

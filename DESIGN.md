@@ -1,5 +1,9 @@
 # Vizuální a UX návrh
 
+## Clay Cartoon
+
+Matná plastelínová stylizace staví na oblých siluetách, tlumené paletě a malých očích. Vědkyně a hasič sdílejí základ postavy, odlišuje je účes, oděv a výbava. Robot má oblé tělo a končetiny bez viditelných mechanických kloubů. Příjezdová kolej vede od tramvaje k rozdvojce a barevně označeným stanovištím A a B. Květiny a ptáci mají jemný pohyb, který se vypíná při systémovém omezení animací.
+
 ## Směr
 
 Původní hravá kreslená atmosféra, ale bez kopírování komerčních ilustrací. Prototyp používá teplé krémové pozadí, výrazné inkoustové obrysy, modrou pro tým A, malinovou pro tým B a žlutou pro rozhodčího.

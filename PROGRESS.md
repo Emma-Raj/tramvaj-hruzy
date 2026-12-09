@@ -1,5 +1,9 @@
 # Průběh vývoje
 
+## Milník A · Clay Cartoon
+
+Samostatný prototyp dostal zaoblenou tramvaj, rozdvojku se stanovišti, tři upravené postavy a procedurální přírodu s animovanými květinami a ptáky. Kamera zachovává otáčení, zoom i návrat k výchozímu pohledu. Vizuální schválení otevře milník B.
+
 ## Etapa 1 – základ aplikace (dokončeno 1. 12. 2026)
 
 - Vytvořena dokumentace projektu a zaznamenána ověřená pravidla i nejasnosti.

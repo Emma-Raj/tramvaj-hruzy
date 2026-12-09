@@ -14,7 +14,7 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function supportsWebGL() {
   try {
     const canvas = document.createElement("canvas");
-    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+    return Boolean(canvas.getContext("webgl2"));
   } catch {
     return false;
   }
@@ -34,7 +34,9 @@ try {
   const world = createWorld(container, PROTOTYPE_CHARACTERS, showCard);
   const clock = new (await import("three")).Clock();
   function frame() {
-    animateCharacters(world.characters, clock.getElapsedTime(), reducedMotion);
+    const elapsed = clock.getElapsedTime();
+    animateCharacters(world.characters, elapsed, reducedMotion);
+    if (!reducedMotion) world.animateNature(elapsed);
     world.render();
     requestAnimationFrame(frame);
   }

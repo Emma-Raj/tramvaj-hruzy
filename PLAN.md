@@ -1,5 +1,12 @@
 # Plán vývoje
 
+## Milníky 3D verze
+
+- **A · Clay Cartoon** — samostatná scéna se třemi postavami a rozdvojkou ke schválení.
+- **B · Integrace** — veřejná plocha, dodané karty, profily a interaktivní figurky.
+- **C · Hratelnost** — průběh partie, bodování, další modely a ukládání.
+- **D · Doladění** — zvuk, optimalizace a závěrečné testy.
+
 1. **Základ aplikace** – dokumentace, menu, založení hry, tři role, bezpečné předávání obrazovky, základní testy.
 2. **Hráči a hot-seat** – libovolný počet hráčů, individuální profily, rozdělení rolí a důsledné skrytí rukou.
 3. **Klasické kolo** – balíčky, rozdání, fáze, veřejná plocha, rozhodnutí, trestné žetony a rotace.

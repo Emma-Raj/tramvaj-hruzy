@@ -2,23 +2,33 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { createCharacter } from "./characters.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { addNature } from "./nature.js";
 
 function standard(color, options = {}) { return new THREE.MeshStandardMaterial({ color, roughness: .8, ...options }); }
 
 function addMeadow(scene) {
-  const meadow = new THREE.Mesh(new THREE.CircleGeometry(18, 64), standard(0x75c95c));
-  meadow.rotation.x = -Math.PI / 2;
+  const meadow = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), standard(0x86ab60));
+  meadow.scale.set(21, .5, 18);
+  meadow.position.y = -.51;
   meadow.receiveShadow = true;
   scene.add(meadow);
-  for (let i = 0; i < 44; i += 1) {
-    const angle = (i / 44) * Math.PI * 2 + (i % 3) * .11;
+  const foliage = new THREE.SphereGeometry(1, 14, 10);
+  const greens = [0x53784b, 0x729052, 0x3f725b].map(color => standard(color));
+  const trunkMaterial = standard(0x856448);
+  for (let i = 0; i < 32; i += 1) {
+    const angle = (i / 32) * Math.PI * 2 + (i % 3) * .11;
     const radius = 12.5 + (i % 5) * .72;
     const tree = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.16, .22, 1.4, 8), standard(0x815b3a));
+    const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(.18, 1.15, 4, 8), trunkMaterial);
     trunk.position.y = .7;
-    const crown = new THREE.Mesh(new THREE.ConeGeometry(.8 + (i % 3) * .12, 2.5, 10), standard(i % 2 ? 0x287a48 : 0x349857));
-    crown.position.y = 2.05;
-    tree.add(trunk, crown);
+    tree.add(trunk);
+    for (let j = 0; j < 3; j += 1) {
+      const crown = new THREE.Mesh(foliage, greens[(i + j) % greens.length]);
+      crown.position.set((j - 1) * .48, j === 1 ? 2.45 : 1.93, j * .12);
+      crown.scale.set(.74, 1 + (i % 4) * .14, .77);
+      tree.add(crown);
+    }
     tree.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
     tree.rotation.y = angle;
     tree.traverse((item) => { if (item.isMesh) { item.castShadow = true; item.receiveShadow = true; } });
@@ -27,18 +37,31 @@ function addMeadow(scene) {
 }
 
 function addTracks(scene) {
-  const railMaterial = standard(0x66707b, { metalness: .55, roughness: .35 });
-  const woodMaterial = standard(0x875b37);
-  for (const z of [-2.7, 2.7]) {
-    for (const x of [-.72, .72]) {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(18, .16, .16), railMaterial);
-      rail.position.set(0, .13, z + x);
-      rail.castShadow = true;
-      scene.add(rail);
+  const railMaterial = standard(0x656663);
+  const woodMaterial = standard(0xa17b59);
+  const sleeperGeometry = new RoundedBoxGeometry(.33, .16, 1.8, 2, .07);
+  const routes = [
+    [[-11, 0], [-4, 0]],
+    [[-4, 0], [-2, -.5], [1, -3.2], [4, -4], [10, -4]],
+    [[-4, 0], [-2, .5], [1, 3.2], [4, 4], [10, 4]]
+  ];
+  for (const route of routes) {
+    const path = new THREE.CatmullRomCurve3(route.map(([x, z]) => new THREE.Vector3(x, .11, z)));
+    for (const side of [-.62, .62]) {
+      const points = Array.from({ length: 41 }, (_, i) => {
+        const point = path.getPointAt(i / 40);
+        const tangent = path.getTangentAt(i / 40);
+        return point.add(new THREE.Vector3(-tangent.z * side, .12, tangent.x * side));
+      });
+      scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 64, .085, 8), railMaterial));
     }
-    for (let x = -8.5; x <= 8.5; x += .72) {
-      const sleeper = new THREE.Mesh(new THREE.BoxGeometry(.34, .12, 2.05), woodMaterial);
-      sleeper.position.set(x, .05, z);
+    const count = Math.ceil(path.getLength() / .67);
+    for (let i = 0; i < count; i += 1) {
+      const t = (i + .5) / count;
+      const tangent = path.getTangentAt(t);
+      const sleeper = new THREE.Mesh(sleeperGeometry, woodMaterial);
+      sleeper.position.copy(path.getPointAt(t));
+      sleeper.rotation.y = -Math.atan2(tangent.z, tangent.x);
       sleeper.receiveShadow = true;
       scene.add(sleeper);
     }
@@ -47,28 +70,39 @@ function addTracks(scene) {
 
 function addTram(scene) {
   const tram = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.55, 1.55), standard(0xffc83d));
+  const body = new THREE.Mesh(new RoundedBoxGeometry(3.35, 1.55, 1.56, 4, .25), standard(0xc15d4d));
   body.position.y = 1.15;
   body.castShadow = true;
   tram.add(body);
-  const roof = new THREE.Mesh(new THREE.CapsuleGeometry(.77, 1.7, 5, 14), standard(0xfff0c2));
-  roof.rotation.z = Math.PI / 2;
-  roof.scale.z = 1.02;
-  roof.position.y = 2.02;
+  const roof = new THREE.Mesh(new RoundedBoxGeometry(3.5, .35, 1.65, 4, .16), standard(0xf0dbaf));
+  roof.position.y = 1.98;
   tram.add(roof);
-  const windowMaterial = standard(0x8ee3f7, { metalness: .1, roughness: .25 });
+  const windowMaterial = standard(0x71928c);
+  const windowGeometry = new RoundedBoxGeometry(.47, .57, .09, 3, .04);
+  for (const side of [-1, 1]) {
   for (const x of [-1.05, -.35, .35, 1.05]) {
-    const window = new THREE.Mesh(new THREE.BoxGeometry(.45, .55, .05), windowMaterial);
-    window.position.set(x, 1.4, .8);
+    const window = new THREE.Mesh(windowGeometry, windowMaterial);
+    window.position.set(x, 1.4, side * .77);
     tram.add(window);
   }
   for (const x of [-1.05, 1.05]) {
     const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, .24, 18), standard(0x26334a));
     wheel.rotation.x = Math.PI / 2;
-    wheel.position.set(x, .35, .6);
+    wheel.position.set(x, .37, side * .63);
     tram.add(wheel);
   }
-  tram.position.set(-5.8, 0, -2.7);
+  }
+  for (const end of [-1, 1]) {
+    const windshield = new THREE.Mesh(new RoundedBoxGeometry(.08, .58, 1.05, 3, .035), windowMaterial);
+    windshield.position.set(end * 1.65, 1.45, 0);
+    tram.add(windshield);
+    for (const z of [-.45, .45]) {
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(.14, 12, 8), standard(0xffdfa0));
+      lamp.position.set(end * 1.66, .84, z);
+      tram.add(lamp);
+    }
+  }
+  tram.position.set(-7.3, .09, 0);
   scene.add(tram);
 }
 
@@ -77,7 +111,7 @@ export function createWorld(container, cards, onSelect) {
   scene.background = new THREE.Color(0x8ed8f8);
   scene.fog = new THREE.Fog(0x8ed8f8, 20, 37);
   const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, .1, 80);
-  const defaultCamera = new THREE.Vector3(11, 10, 15);
+  const defaultCamera = new THREE.Vector3(5, 14, 20);
   camera.position.copy(defaultCamera);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -94,29 +128,45 @@ export function createWorld(container, cards, onSelect) {
   container.append(labelRenderer.domElement);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
+  controls.enablePan = false;
   controls.dampingFactor = .06;
   controls.minDistance = 9;
   controls.maxDistance = 28;
   controls.minPolarAngle = .45;
   controls.maxPolarAngle = Math.PI / 2.08;
   controls.target.set(0, 1.1, 0);
-  scene.add(new THREE.HemisphereLight(0xdff6ff, 0x54783b, 2.2));
-  const sun = new THREE.DirectionalLight(0xfff3cf, 3.2);
+  controls.saveState();
+  scene.add(new THREE.HemisphereLight(0xfff3df, 0x687953, 1.8));
+  const sun = new THREE.DirectionalLight(0xffedcd, 2.1);
   sun.position.set(-8, 16, 10);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.normalBias = .035;
   sun.shadow.camera.left = -16; sun.shadow.camera.right = 16; sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
   scene.add(sun);
   addMeadow(scene);
   addTracks(scene);
   addTram(scene);
+  const animateNature = addNature(scene);
+  for (const [team, z, color] of [["A", -6.3, 0x6199a9], ["B", 6.3, 0xc47a67]]) {
+    const station = new THREE.Mesh(new RoundedBoxGeometry(8, .26, 2.8, 3, .12), standard(color));
+    station.position.set(4.5, .02, z);
+    station.receiveShadow = true;
+    scene.add(station);
+    const sign = document.createElement("span");
+    sign.className = "character-label";
+    sign.textContent = "Stanoviště " + team;
+    const label = new CSS2DObject(sign);
+    label.position.set(8.65, .9, z);
+    scene.add(label);
+  }
   const characters = cards.map((card) => {
     const character = createCharacter(card);
     const labelElement = document.createElement("div");
     labelElement.className = "character-label";
     labelElement.textContent = card.title;
     const label = new CSS2DObject(labelElement);
-    label.position.set(0, 3.45, 0);
+    label.position.set(0, 3.05, 0);
     character.add(label);
     scene.add(character);
     return character;
@@ -144,8 +194,8 @@ export function createWorld(container, cards, onSelect) {
   const observer = new ResizeObserver(resize);
   observer.observe(container);
   return {
-    scene, camera, renderer, labelRenderer, controls, characters,
-    resetCamera() { camera.position.copy(defaultCamera); controls.target.set(0, 1.1, 0); controls.update(); },
+    scene, camera, renderer, labelRenderer, controls, characters, animateNature,
+    resetCamera() { controls.reset(); },
     render() { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); },
     dispose() { observer.disconnect(); controls.dispose(); renderer.dispose(); }
   };

@@ -1,0 +1,60 @@
+import * as THREE from "three";
+
+export function addNature(scene) {
+  const blob = new THREE.SphereGeometry(1, 10, 8);
+  const palette = [0x597948, 0xaaa18c, 0xe7a1a1, 0xf2cc72, 0xfcf1db, 0x677c79]
+    .map(color => new THREE.MeshStandardMaterial({ color, roughness: .95 }));
+  const moving = [];
+  function shape(parent, material, position, scale) {
+    const mesh = new THREE.Mesh(blob, palette[material]);
+    mesh.position.set(...position);
+    mesh.scale.set(...scale);
+    parent.add(mesh);
+    return mesh;
+  }
+  for (let i = 0; i < 24; i += 1) {
+    const angle = i * 2.4;
+    const radius = 8.6 + (i % 5) * .85;
+    const plant = new THREE.Group();
+    plant.position.set(Math.cos(angle) * radius, -.13, Math.sin(angle) * radius);
+    if (Math.abs(plant.position.z) < 5 && Math.abs(plant.position.x) < 11.6) continue;
+    scene.add(plant);
+    shape(plant, 1, [.32, .11, 0], [.29, .17, .24]).rotation.z = .2;
+    for (const x of [-.14, 0, .14]) {
+      shape(plant, 0, [x, .21, 0], [.06, .23, .065]).rotation.z = -x * 3;
+    }
+    if (i % 2 === 0) {
+      const flower = new THREE.Group();
+      plant.add(flower);
+      shape(flower, 0, [0, .28, 0], [.04, .31, .04]);
+      for (let j = 0; j < 5; j += 1) {
+        const petal = j * Math.PI * 2 / 5;
+        shape(flower, 2 + i % 3, [.11 * Math.cos(petal), .57 + .11 * Math.sin(petal), 0], [.08, .08, .05]);
+      }
+      shape(flower, 3, [0, .57, .045], [.065, .065, .045]);
+      moving.push(flower);
+    }
+  }
+  const birds = Array.from({ length: 3 }, (_, i) => {
+    const bird = new THREE.Group();
+    shape(bird, 4, [0, 0, 0], [.14, .11, .26]);
+    const wings = [-1, 1].map(side => {
+      const wing = new THREE.Group();
+      bird.add(wing);
+      shape(wing, 5, [side * .19, 0, 0], [.23, .045, .12]);
+      return wing;
+    });
+    bird.position.set(-5 + i * 1.3, 5 + i * .35, -9 - i);
+    scene.add(bird);
+    return { bird, wings };
+  });
+  return (elapsed) => {
+    moving.forEach((flower, i) => { flower.rotation.z = Math.sin(elapsed * 1.4 + i) * .12; });
+    birds.forEach(({ bird, wings }, i) => {
+      const angle = elapsed * .27 + i * .22;
+      bird.position.set(6 * Math.sin(angle), 5 + i * .28 + .2 * Math.sin(angle * 2), -8 - 3 * Math.cos(angle));
+      bird.rotation.y = Math.atan2(6 * Math.cos(angle), 3 * Math.sin(angle));
+      wings.forEach((wing, j) => { wing.rotation.z = Math.sin(elapsed * 8 + i) * .45 * (j ? 1 : -1); });
+    });
+  };
+}
