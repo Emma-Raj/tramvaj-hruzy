@@ -99,3 +99,11 @@ Ověřeno přesných dvacet změn proti původnímu JSON, zachování ostatních
 Doplněna syntéza hudby menu, přírodních tónů, kroků a ovládacích efektů. Nastavení tří hlasitostí přetrvává mezi návštěvami. Debata má volitelný časovač, pauza uchovává jeho zbytek. Rozhodčí může potvrzením opravit trestné body. Výsledky mají historii kol a místní archiv dokončených partií s identifikátorem proti duplicitám. Ukončení přes pauzu vyžaduje potvrzení.
 
 Automatická sada ověřuje i archiv. Prohlížečové testy zahrnují WebGL film, přeskakování, obnovu výsledků, omezený pohyb a přechod kola. Samostatně ověřena persistence hlasitostí a časovače a šířka Nastavení při 390 px. Subjektivní kvalita zvuku na reproduktorech, fyzické dotykové zařízení a výkon školního počítače čekají na přejímku. RC1 čeká na schválení, rozsáhlý redesign je odložen.
+
+## Release Candidate 2
+
+Doplněny čtyři původní instrumentální skladby a syntézy potlesku a ptáků, komprimované do Ogg. Původní hlasitosti a ztlumení zůstávají propojené s přehráváním. Přibyly reakce figurek, model baby a portrét Filipa podle aktuálního textového zadání. Pět mírnějších karet nahradila dodaná dilemata, původní ID zůstala zachována.
+
+Hosté jsou novým hráčům zapnutí a losují se bez opakování do vyčerpání sady 21 osobností. Přeskočení události se ukládá. Všechna roční období používají společnou scénu, mají vlastní dekorace a zachovávají hru. Úsporná grafika omezuje dekorace a stíny.
+
+Testy zahrnují integritu 141 položek, výběr hostů bez opakování, volbu sezon a dosavadní regresní sadu. WebGL ověření zahrnuje všechny čtyři sezony, miminko a Filipův portrét. Přetrvávají praktická omezení přejímky na fyzickém telefonu, školním počítači a reproduktorech.

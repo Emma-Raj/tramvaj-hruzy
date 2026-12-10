@@ -1,6 +1,6 @@
 import { playScore, soundButton, stopScore } from "./result-sound.js";
 
-export function showFilm(root,onFinish) {
+export function showFilm(root,onFinish,season) {
   root.innerHTML='<section class="screen panel cinema"><h2>Odhalení výsledku</h2><div class="film-frame"><div class="film-scene"></div><div class="film-shade"></div></div><div class="actions"><button class="btn" data-sound></button><button class="btn btn--primary" data-skip>Přeskočit animaci</button></div></section>';
   const holder=root.querySelector(".film-scene"), shade=root.querySelector(".film-shade");
   let shot, frame, ended=false, started=false;
@@ -34,7 +34,7 @@ export function showFilm(root,onFinish) {
   const deadline=setTimeout(start,1800);
   import("./3d/finale.js").then(({tramShot})=>{
     if(ended) return;
-    shot=tramShot(holder);
+    shot=tramShot(holder,season);
   }).catch(()=>{}).finally(start);
   soundButton(root.querySelector("[data-sound]"));
   root.querySelector("[data-skip]").onclick=finish;

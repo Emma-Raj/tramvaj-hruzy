@@ -47,3 +47,7 @@ Vlastní režim pevných týmů ponechává prvního hráče jako rozhodčího. 
 ## Správa RC1
 
 Časovač debaty pouze upozorní na uplynutí času. Rozhodčí ukončuje debatu tlačítkem. Pozastavení uchová zbývající čas. Potvrzená ruční oprava trestných bodů je administrativní zásah. Historie kol uchovává vítěznou kolej a rozhodčího, aktuální pořadí vychází z aktuálních bodů.
+
+## Obsah RC2
+
+Databáze obsahuje 40 pozitivních, 40 negativních, 40 modifikačních karet a 21 fiktivních bonusových hostů. Novým hráčům se hosté zapínají. Starší explicitní volba se respektuje. Hosté se neopakují do vyčerpání sady a lze je přeskočit. Roční období má výhradně vizuální význam.

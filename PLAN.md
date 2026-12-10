@@ -57,3 +57,9 @@ Nahrazeno deset pozitivních a deset negativních karet podle schváleného zad�
 ## Release Candidate 1 · D5 a E
 
 RC1 doplňuje zvuk aplikace, správu skóre, časovač a místní archiv. Následuje ruční přejímka podle README a schválení uživatelkou.
+
+## Release Candidate 2
+
+Hudební skladby, reakce figurek, sedící miminko, 21 bonusových hostů a čtyři modulární roční období. RC2 čeká na praktické schválení.
+
+Budoucí pátý motiv může být retro plastelínové evropské městečko s historickými domy, lampami, chodníky a tramvají. Realizace naváže až na posouzení výkonu čtyř sezon.

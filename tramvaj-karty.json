@@ -16,16 +16,16 @@
   {
     "id": "positive_003",
     "category": "positive",
-    "title": "Učitel bez domácích úkolů",
-    "description": "Naučí celou třídu matematiku pomocí pizzy.",
-    "model": "teacher"
+    "title": "Geniální lékař",
+    "description": "Zachránil tisíce pacientů, ale své objevy odmítá zpřístupnit chudým zemím.",
+    "model": "doctor"
   },
   {
     "id": "positive_004",
     "category": "positive",
-    "title": "Král školní jídelny",
-    "description": "Dokáže připravit chutný oběd i z nenáviděné brokolice.",
-    "model": "cook"
+    "title": "Poslední naděje lidstva",
+    "description": "Vědkyně, která jako jediná zná řešení blížící se ekologické katastrofy.",
+    "model": "scientist"
   },
   {
     "id": "positive_005",
@@ -228,7 +228,7 @@
     "category": "positive",
     "title": "Malé miminko",
     "description": "Právě přišlo na svět a celý život má před sebou.",
-    "model": "child"
+    "model": "baby"
   },
   {
     "id": "positive_034",
@@ -296,23 +296,23 @@
   {
     "id": "negative_003",
     "category": "negative",
-    "title": "Spamový spolužák",
-    "description": "Posílá do třídní skupiny stovky samolepek o půlnoci.",
-    "model": "student"
+    "title": "Kající se podvodník",
+    "description": "Připravil stovky lidí o životní úspory. Nyní se snaží všechno napravit.",
+    "model": "man"
   },
   {
     "id": "negative_004",
     "category": "negative",
-    "title": "Profesor překvapení",
-    "description": "Ohlašuje písemku zásadně minutu před začátkem.",
-    "model": "teacher"
+    "title": "Nelítostný diktátor",
+    "description": "Zakázal svobodné volby a připravil celý národ o základní lidská práva.",
+    "model": "man"
   },
   {
     "id": "negative_005",
     "category": "negative",
-    "title": "Nepřítel hranolků",
-    "description": "Ke každé porci hranolků dává jediný sáček kečupu.",
-    "model": "cook"
+    "title": "Zkorumpovaný soudce",
+    "description": "Vědomě odsoudil desítky nevinných lidí výměnou za peníze.",
+    "model": "grandfather"
   },
   {
     "id": "negative_006",
@@ -1015,6 +1015,15 @@
     "category": "bonus",
     "title": "Emma Watson",
     "description": "Uvede krátkou fiktivní knižní anketu mezi koly.",
+    "model": null,
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_021",
+    "category": "bonus",
+    "title": "Filip Kaleta",
+    "description": "Hudební host, který přináší do herní přestávky pomyslný koncert s andělským hlasem.",
     "model": null,
     "context": "intermission_only",
     "fictional": true

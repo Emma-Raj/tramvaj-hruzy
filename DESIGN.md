@@ -78,3 +78,9 @@ Volitelní hosté se zobrazují na výsledcích mezi koly jako fiktivní koment�
 ## RC1 · Atmosféra a ovládání
 
 Tři hlasitosti oddělují hudbu, přírodu a efekty. Zvuk vzniká po uživatelském gestu. Přechody obrazovek ukončují atmosféru a výsledková hudba přebírá jedinou hudební stopu. Jemně zvýšený reliéf stávajících matných materiálů zachovává modely a kompozici. Rozsáhlé úpravy krajiny a výměna všech materiálů jsou odložené do posouzení výkonu na školním počítači.
+
+## RC2 · Sezony, modely a zvuk
+
+Konfigurace sezon obarvuje společnou geometrii a přidává podle období květiny, motýly, houby, listy nebo sníh. Úsporná kvalita snižuje pixel ratio a počet dekorací a vypíná stíny. Omezený pohyb zastavuje částice i reakce figurek. Karty a kamera používají stejné modely. Miminko je samostatná sedící postava s pohybem ručiček. Filipův portrét je stylizovaný podle dodaného popisu.
+
+Hudba používá původní předem syntetizované instrumentální skladby se stereo prostorem. Přehrává se jedna hudební stopa, v prostředí navíc ptáci a při oslavě potlesk. Reakce figur mají společné kategorie a časovou ochranu proti opakování. Zvukové prostředky mají dohromady přibližně 440 kB.

@@ -8,10 +8,10 @@ export const SLOTS = TEAMS.flatMap((team, index) =>
   }))
 );
 
-const MODELS = "scientist doctor teacher cook farmer firefighter artist student woman man grandmother grandfather child superhero astronaut detective robot alien dog cat".split(" ");
+const MODELS = "scientist doctor teacher cook farmer firefighter artist student woman man grandmother grandfather child superhero astronaut detective robot alien dog cat baby".split(" ");
 export function validateDeck(cards) {
-  const counts = { positive: 40, negative: 40, modifier: 40, bonus: 20 };
-  if (!Array.isArray(cards) || cards.length !== 140 || new Set(cards.map(card => card.id)).size !== 140 ||
+  const counts = { positive: 40, negative: 40, modifier: 40, bonus: 21 };
+  if (!Array.isArray(cards) || cards.length !== 141 || new Set(cards.map(card => card.id)).size !== 141 ||
       cards.some(card => !["id", "title", "description"].every(key => typeof card[key] === "string" && card[key].trim()) ||
         !Object.hasOwn(counts, card.category) ||
         (["modifier", "bonus"].includes(card.category) ? card.model !== null : !MODELS.includes(card.model))) ||

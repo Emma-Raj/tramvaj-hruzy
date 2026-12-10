@@ -45,6 +45,7 @@ export function revealResult(game) {
 export function nextRound(game) {
   if (game.category !== "result" || game.round >= game.match.total) return false;
   delete game.guest;
+  delete game.guestSkipped;
   delete game.debateEnd;
   delete game.debateRemaining;
   game.round++;

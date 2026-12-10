@@ -263,7 +263,50 @@ function visitor() {
   root.userData.legs=legs;
   return root;
 }
+export function createBaby() {
+  const root=new T.Group(), skin=0xe7b297, suit=0xaac7bf;
+  bead(root,suit,0,.52,0,.40,.42,.29);
+  bead(root,skin,0,1.20,.04,.45,.46,.39);
+  for(const side of [-1,1]) {
+    bead(root,skin,side*.43,1.2,.03,.075,.11,.08);
+    bead(root,ink,side*.15,1.25,.397,.035,.048,.025);
+    bead(root,0xd18d81,side*.27,1.12,.36,.078,.035,.023);
+    bead(root,suit,side*.30,.22,.21,.23,.17,.34,side*.35);
+    bead(root,skin,side*.33,.19,.47,.13,.12,.12);
+    const arm=group(root,side*.35,.70,0);
+    bead(arm,suit,side*.10,-.04,.02,.15,.21,.14,-side*.5);
+    bead(arm,skin,side*.19,.01,.05,.11,.11,.10);
+    root.userData.arms ??= [];root.userData.arms.push(arm);
+  }
+  bead(root,skin,0,1.16,.413,.062,.07,.07);
+  cord(root,0x965c55,.017,[[-.10,1.08,.40],[0,1.03,.42],[.10,1.08,.40]]);
+  cord(root,0x9c754f,.030,[[-.07,1.62,.02],[-.10,1.72,.05],[0,1.75,.05],[.06,1.68,.06]]);
+  root.traverse(p=>{if(p.isMesh)p.material=handClay(p.material.color.getHex());});
+  return root;
+}
+export function createFilip() {
+  const root=person("man");
+  const head=root.children[0];
+  // Replace existing hair and moustache with short, light brown curls.
+  head.children.filter(p=>p.isMesh && p.material.color.getHex()===0x925434).forEach(p=>head.remove(p));
+  for(let row=0;row<3;row++) for(let i=0;i<8;i++) {
+    const a=(i+row*.43)/8*Math.PI*2;
+    const x=Math.cos(a)*(.34-row*.055), y=.23+row*.085, z=Math.sin(a)*.27;
+    bead(head,0xa58458,x,y,z,.082,.086,.080);
+    if(z>0)piece(head,new T.TorusGeometry(.050,.014,7,15,Math.PI*1.8),0x97754c,x,y,z+.065);
+
+  }
+  for(const side of [-1,1]) piece(head,new T.TorusGeometry(.117,.017,8,28),jade,side*.145,.05,.365);
+  cord(head,jade,.014,[[-.032,.065,.37],[0,.077,.38],[.032,.065,.37]]);
+  cord(root,ink,.044,[[.48,1.0,.13],[.49,1.22,.20],[.49,1.40,.23]]);
+  bead(root,0x647b79,.49,1.46,.24,.098,.13,.10);
+  for(let i=0;i<3;i++) cord(root,0x99a9a0,.009,[[.42,1.42+i*.035,.30],[.49,1.43+i*.035,.33],[.56,1.42+i*.035,.30]]);
+  root.traverse(p=>{if(p.isMesh)p.material=handClay(p.material.color.getHex());});
+  return root;
+}
 export function sculptModel(key) {
+  if (key === "baby") return createBaby();
+  if (key === "filip") return createFilip();
   if (key === "dog" || key === "cat") return pet(key === "cat");
   if (key === "alien") return visitor();
   if (key === "scientist" || key === "doctor" || outfits[key]) return person(key);

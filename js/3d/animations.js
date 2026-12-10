@@ -18,6 +18,13 @@ export function animateCharacters(characters, elapsed, reducedMotion = false, ar
       });
       if (rig.tail) rig.tail.rotation.z = reducedMotion ? 0 : Math.sin(elapsed * 4) * .29;
     }
+    if(!reducedMotion) {
+      const react=Math.max(0,1-(performance.now()-(character.userData.reaction??-10000))/650);
+      const hover=character.userData.hover?1.07:1;
+      character.scale.multiplyScalar(hover);
+      character.position.y=character.userData.baseY+Math.sin(react*Math.PI)*.13;
+      rig.arms?.forEach((arm,i)=>arm.rotation.z=Math.sin(elapsed*3+i)*.20);
+    }
     character.rotation.y = reducedMotion ? 0 : Math.sin(elapsed * .75 + index * 1.7) * .06;
   });
 }

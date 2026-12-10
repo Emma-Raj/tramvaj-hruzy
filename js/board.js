@@ -1,14 +1,14 @@
 import { renderableFigure, modelAppearance } from "./demo.js";
 import { animateCharacters } from "./3d/animations.js";
 
-export function mountBoard(container, cards, select, previews, arriving, reduced) {
+export function mountBoard(container, cards, select, previews, arriving, reduced, season) {
   let world;
   let frame;
   let stopped = false;
   const status = container.querySelector("p");
   import("./3d/scene.js").then(({ createWorld }) => {
     if (stopped) return;
-    world = createWorld(container, cards.map(renderableFigure), select, true);
+    world = createWorld(container, cards.map(renderableFigure), select, true, season);
     for (const { card, canvas } of previews) {
       if (card.model) world.preview(modelAppearance(card), canvas);
       else {

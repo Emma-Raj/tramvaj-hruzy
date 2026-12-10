@@ -11,6 +11,7 @@ export function soundButton(button) {
     try { localStorage.setItem(key,String(muted)); } catch {}
     unlockSound();
     if (volume) volume.gain.setTargetAtTime(muted ? 0 : .55,context.currentTime,.015);
+    updateTracks();
     label();
   };
   label();
@@ -27,44 +28,16 @@ export function unlockSound() {
   } catch { /* Silent playback when audio is unavailable. */ }
 }
 export function stopScore() {
+  if(typeof tracks!=="undefined")tracks.forEach(a=>a.pause());
+  musicName="";
   if (phrase) { phrase.disconnect(); phrase = null; }
 }
 export function playScore(celebration) {
   stopScore();
-  if (!context) return;
   atmosphere("");
-  phrase = context.createGain();
-  phrase.gain.value=levels.music;
-  phrase.connect(volume);
-  const start = context.currentTime+.035;
-  function tone(offset,hz,length,gain,type="sine") {
-    const oscillator = context.createOscillator(), envelope = context.createGain();
-    oscillator.type=type;
-    oscillator.frequency.value=hz;
-    const t=start+offset;
-    envelope.gain.setValueAtTime(.0001,t);
-    envelope.gain.exponentialRampToValueAtTime(gain,t+.018);
-    envelope.gain.exponentialRampToValueAtTime(.0001,t+length);
-    oscillator.connect(envelope).connect(phrase);
-    oscillator.start(t);
-    oscillator.stop(t+length+.02);
-    oscillator.onended=() => { oscillator.disconnect(); envelope.disconnect(); };
-  }
-  if (celebration) {
-    [392,494,587,784,659,587,494,523,659,784,988,784].forEach((hz,i) => tone(i*.22,hz,.48,.12,"triangle"));
-    [196,247,262,196].forEach((hz,i) => tone(i*.68,hz,.82,.13));
-  } else {
-    for(const beat of [0,.31]) {
-      tone(beat,988,.82,.16);
-      tone(beat,2580,.40,.038);
-    }
-    let time=.9;
-    for(let i=0;i<16;i++) {
-      tone(time,[147,165,175,185][Math.floor(i/4)],.75,.12,"triangle");
-      tone(time+.13,[294,330,349,370][Math.floor(i/4)],.38,.05);
-      time += .66-i*.021;
-    }
-  }
+  playTrack(celebration?"victory":"suspense",false);
+  if(celebration)playTrack("applause",false);
+  else effect("bell");
 }
 
 const levelsKey="tramvajHruzy.audio";
@@ -73,6 +46,7 @@ try {Object.assign(levels,JSON.parse(localStorage.getItem(levelsKey))??{});} cat
 export function setLevel(channel,value) {
   levels[channel]=Math.max(0,Math.min(1,Number(value)));
   try {localStorage.setItem(levelsKey,JSON.stringify(levels));} catch {}
+  updateTracks();
   if(phrase) phrase.gain.setTargetAtTime(levels.music,context.currentTime,.03);
 }
 let ambientTimer,ambientBus,ambientMode="",step=0;
@@ -84,27 +58,46 @@ function note(bus,hz,length,gain,type="sine",delay=0) {
   o.connect(g).connect(bus);o.start(t);o.stop(t+length+.02);
   o.onended=()=>{o.disconnect();g.disconnect();};
 }
+let lastReaction=0;
 export function effect(kind) {
+  const reaction=["dog","robot","alien"].includes(kind);
+  if(reaction && performance.now()-lastReaction<700)return;
+  if(reaction)lastReaction=performance.now();
   unlockSound();
   if(!context)return;
   const bus=context.createGain();bus.connect(volume);
   const gain=levels.effects*.12;
-  const pitch={click:480,select:660,confirm:784,modifier:523,step:130,bell:988}[kind]??480;
+  const pitch={click:480,select:660,confirm:784,modifier:523,step:130,bell:988,dog:180,robot:880,alien:1320}[kind]??480;
   note(bus,pitch,kind==="bell"?.65:.14,gain,"triangle");
   if(kind==="confirm"||kind==="modifier")note(bus,pitch*1.5,.20,gain,"sine",.09);
+  if(reaction)note(bus,pitch*(kind==="dog"?.72:1.6),.17,gain,"sine",.12);
   setTimeout(()=>bus.disconnect(),1100);
 }
-export function atmosphere(mode) {
-  if(mode===ambientMode && ambientBus)return;
-  clearInterval(ambientTimer);ambientBus?.disconnect();ambientBus=null;ambientMode=mode;
-  if(!context||!["menu","nature"].includes(mode))return;
-  ambientBus=context.createGain();ambientBus.connect(volume);
-  function beat() {
-    if(document.hidden)return;
-    const gain=mode==="menu"?levels.music*.065:levels.environment*.04;
-    const hz=mode==="menu"?[262,330,392,330,294,349,440,349][step++%8]:[1568,2093,1760][step++%3];
-    note(ambientBus,hz,.65,gain,mode==="menu"?"triangle":"sine");
-    if(mode==="nature")note(ambientBus,hz*1.12,.15,gain,"sine",.18);
+const tracks=new Map();
+let musicName="";
+function playTrack(name,loop) {
+  if(!context)return;
+  let audio=tracks.get(name);
+  if(!audio) {
+    audio=new Audio(new URL("../assets/sounds/"+name+".ogg",import.meta.url));
+    audio.preload="none";tracks.set(name,audio);
   }
-  beat();ambientTimer=setInterval(beat,mode==="menu"?720:2300);
+  audio.loop=loop;
+  audio.volume=muted?0:Math.min(1,levels[name==="birds"?"environment":name==="applause"?"effects":"music"]*.65);
+  audio.currentTime=0;
+  audio.play().catch(()=>{});
 }
+function updateTracks() {
+  tracks.forEach((a,name)=>{a.volume=muted?0:Math.min(1,levels[name==="birds"?"environment":name==="applause"?"effects":"music"]*.65);});
+}
+export function atmosphere(mode) {
+  const name=mode==="menu"?"menu":mode==="nature"?"nature":"";
+  if(name===musicName)return;
+  tracks.forEach(a=>a.pause());musicName=name;
+  if(name)playTrack(name,true);
+  if(mode==="nature")playTrack("birds",true);
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)tracks.forEach(a=>a.pause());
+  else if(musicName){playTrack(musicName,true);if(musicName==="nature")playTrack("birds",true);}
+});

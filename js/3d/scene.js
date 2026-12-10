@@ -1,3 +1,6 @@
+import { applySeason } from "./seasons.js";
+import { visualSettings, resolveTheme } from "../themes.js";
+import { effect } from "../result-sound.js";
 import { lightClayPortrait } from "./hand-clay.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -129,7 +132,9 @@ function addTram(scene) {
   return tram;
 }
 
-export function createWorld(container, cards, onSelect, interaction) {
+export function createWorld(container, cards, onSelect, interaction, theme) {
+  const settings=visualSettings();
+  const low=settings.quality==="low";
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x8ed8f8);
   scene.fog = new THREE.Fog(0x8ed8f8, 26, 44);
@@ -137,9 +142,9 @@ export function createWorld(container, cards, onSelect, interaction) {
   const defaultCamera = new THREE.Vector3(5, 14, 20);
   camera.position.copy(defaultCamera);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, low?1:1.5));
   renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !low;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.append(renderer.domElement);
@@ -170,7 +175,10 @@ export function createWorld(container, cards, onSelect, interaction) {
   addMeadow(scene);
   addTracks(scene);
   const tram = addTram(scene);
-  const animateNature = addNature(scene);
+  const season=resolveTheme(theme??settings.season);
+  const baseNature = addNature(scene,season);
+  const seasonalNature=applySeason(scene,season,low);
+  const animateNature=time=>{baseNature(time);seasonalNature(time);};
   for (const [team, z, color] of [["A", -6.3, 0x6199a9], ["B", 6.3, 0xc47a67]]) {
     const station = new THREE.Mesh(new RoundedBoxGeometry(10, .26, 2.8, 3, .12), standard(color));
     station.position.set(4.5, .02, z);
@@ -218,10 +226,15 @@ export function createWorld(container, cards, onSelect, interaction) {
       aim(event);
       const hit = raycaster.intersectObjects(characters, true).find(item => item.object.userData.characterRoot);
       const card = hit?.object.userData.characterRoot.userData.card;
+      for(const figure of characters) {
+        const over=figure===hit?.object.userData.characterRoot;
+        if(over&&!figure.userData.hover)figure.userData.reaction=performance.now();
+        figure.userData.hover=over;
+      }
       tooltip.hidden = !card;
       if (card) tooltip.textContent = card.description;
     });
-    canvas.addEventListener("pointerleave", () => { tooltip.hidden = true; });
+    canvas.addEventListener("pointerleave", () => { tooltip.hidden = true;characters.forEach(f=>f.userData.hover=false); });
   }
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -234,7 +247,7 @@ export function createWorld(container, cards, onSelect, interaction) {
     if (!event.isPrimary || !start || Math.hypot(event.clientX-start.x,event.clientY-start.y)>7) return;
     aim(event);
     const hit = raycaster.intersectObjects(characters,true).find(item => item.object.userData.characterRoot);
-    if (hit) onSelect(hit.object.userData.characterRoot.userData.card);
+    if (hit) {const figure=hit.object.userData.characterRoot;figure.userData.reaction=performance.now();effect(figure.userData.card.model==="dog"?"dog":figure.userData.card.model==="robot"?"robot":figure.userData.card.model==="alien"?"alien":"select");onSelect(figure.userData.card);}
   });
   // Keep names readable even when rotation projects two tracks onto each other.
   const projected = new THREE.Vector3();
@@ -285,7 +298,7 @@ export function createWorld(container, cards, onSelect, interaction) {
       model.scale.setScalar(1);
       portrait.add(model);
       const lens = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .1, 20);
-      const dog = ["dog", "cat"].includes(appearance.model);
+      const dog = ["dog", "cat","baby"].includes(appearance.model);
       lens.position.set(dog ? 1.95 : 1.15, dog ? 1.5 : 1.75, dog ? 3.2 : 5.12);
       lens.lookAt(0, dog ? .95 : 1.46, 0);
       const size = renderer.getSize(new THREE.Vector2());

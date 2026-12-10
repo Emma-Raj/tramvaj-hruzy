@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-export function addNature(scene) {
+export function addNature(scene,season) {
   const blob = new THREE.SphereGeometry(1, 10, 8);
   const palette = [0x597948, 0xaaa18c, 0xe7a1a1, 0xf2cc72, 0xfcf1db, 0x677c79]
     .map(color => new THREE.MeshStandardMaterial({ color, roughness: .95 }));
@@ -12,7 +12,7 @@ export function addNature(scene) {
     parent.add(mesh);
     return mesh;
   }
-  for (let i = 0; i < 24; i += 1) {
+  for (let i = 0; i < (season==="winter"?0:24); i += 1) {
     const angle = i * 2.4;
     const radius = 8.6 + (i % 5) * .85;
     const plant = new THREE.Group();
@@ -60,7 +60,7 @@ export function addNature(scene) {
     meadow.setMatrixAt(count,transform.matrix);
     meadow.setColorAt(count++,new THREE.Color(color));
   }
-  for (let i=0;i<60;i++) {
+  for (let i=0;i<(season==="winter"?0:60);i++) {
     const a=i*2.39996, r=8+(i%7)*.98;
     const x=r*Math.cos(a), z=r*Math.sin(a);
     if (Math.abs(x)<11 && Math.abs(z)<8) continue;

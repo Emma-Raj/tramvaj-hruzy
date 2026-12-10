@@ -11,3 +11,10 @@ test("hosté jsou výhradně bonusové osobnosti a výběr nemění databázi",(
   assert.equal(JSON.stringify(cards),original);
   assert.equal(randomGuest([]),null);
 });
+
+test("hosté se v jednom cyklu neopakují",()=>{
+ const seen=[];
+ for(let i=0;i<21;i++){const guest=randomGuest(cards,()=>0,seen);assert.ok(!seen.includes(guest.id));seen.push(guest.id);}
+ assert.equal(seen.length,21);
+ assert.ok(randomGuest(cards,()=>0,seen));
+});

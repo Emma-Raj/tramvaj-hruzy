@@ -52,3 +52,11 @@ AI pomáhala s programováním, návrhem obsahu, procedurálních modelů, testo
 - [ ] Vyzkoušet zvuk a všechny hlasitosti na skutečných reproduktorech.
 - [ ] Ověřit plynulost 3D a názvy postav na školním počítači.
 - [ ] Odehrát kolo na telefonu dotykem.
+
+## Release Candidate 2
+
+RC2 přidává sedící miminko, stylizovanou bonusovou figurku Filipa Kalety, reakce figurek, pět dilemat a čtyři sezony. Databáze má 141 položek. Novým hráčům se zapnou fiktivní hosté, dosavadní nastavení zůstává platné. Hráči mohou událost přeskočit. Náhodná sezona se vybere jednou a uloží s partií.
+
+Nastavení nabízí sezony a úspornou grafiku. Změna sezony upraví i uloženou partii, kterou lze následně obnovit. Hudba využívá původní instrumentální kompozice, potlesk a příroda vlastní syntézu. Všechny nové zvukové prostředky mají CC0 a jejich zdrojový výrobní skript je přiložen. [Zvukové licence](assets/sounds/LICENCE.md) · [Vizuální přehled a přejímka RC2](docs/rc2/README.md).
+
+Zvuky a modely jsou stylizované. Subjektivní hodnocení hudby a přirozenosti syntetizovaného potlesku vyžaduje praktický poslech. Čtyři sezony používají společné prostředí, městečko zůstává budoucím motivem.

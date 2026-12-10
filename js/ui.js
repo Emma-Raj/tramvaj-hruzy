@@ -1,3 +1,4 @@
+import { THEMES, visualSettings, resolveTheme, guestsEnabled } from "./themes.js";
 import { archive, history } from "./archive.js";
 import { levels, setLevel, effect, atmosphere } from "./result-sound.js";
 import { randomGuest } from "./guests.js";
@@ -16,6 +17,7 @@ const roleInfo = (role, setup) => ({
   [ROLES.TEAM_B]: { name: setup.teamB, icon: "🔴", css: "team-b" },
   [ROLES.JUDGE]: { name: setup.judge, icon: "🎩", css: "judge" }
 })[role];
+const themeOptions=()=>Object.entries(THEMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join("");
 export function createUI(root, handlers) {
   let game = null;
   let guestCards = [];
@@ -44,6 +46,8 @@ export function createUI(root, handlers) {
   }
   function setup(saved = {}) {
     root.innerHTML = `<section class="screen panel"><h2>Nastavení nové hry</h2><p>Zadejte jména po jednom na řádek. První hráč začíná jako rozhodčí. U pevných týmů následují členové A a potom členové B.</p><form id="setup-form"><div class="form-grid"><label class="field field--wide">Herní režim<select name="mode"><option value="classic" ${saved.mode !== MODES.TEAM ? "selected" : ""}>Klasický režim</option><option value="team" ${saved.mode === MODES.TEAM ? "selected" : ""}>Týmový režim – vlastní varianta</option></select></label><label class="field fixed-option">Počet členů A<input type="number" name="sizeA" min="1" max="11" required value="${escapeHtml(saved.sizeA ?? 1)}"></label><label class="field fixed-option">Počet členů B<input type="number" name="sizeB" min="1" max="11" required value="${escapeHtml(saved.sizeB ?? 1)}"></label><label class="field">Název týmu A<input name="teamA" maxlength="24" value="${escapeHtml(saved.teamA ?? "Modré blesky")}" autocomplete="off"></label><label class="field">Název týmu B<input name="teamB" maxlength="24" value="${escapeHtml(saved.teamB ?? "Rudé výhybky")}" autocomplete="off"></label><label class="field field--wide">Jména hráčů<textarea name="names" rows="5" required>${escapeHtml(saved.names?.join("\n") ?? "Alex\nBára\nCyril")}</textarea></label><label class="field fixed-option">Počet kol pevných týmů<input name="rounds" type="number" min="1" max="20" value="${escapeHtml(saved.rounds ?? 5)}"></label></div><p class="notice">🔒 Při každém předání počítače se soukromé karty skryjí a zobrazí se až po potvrzení nové role.</p><p class="error" id="form-error" role="alert"></p><div class="actions"><button class="btn btn--primary" type="submit">Zahájit partii</button><button class="btn btn--quiet" type="button" data-action="back">Zpět</button></div></form></section>`;
+    root.querySelector(".form-grid").insertAdjacentHTML("beforeend",`<label class="field">Roční období<select name="season">${themeOptions()}</select></label>`);
+    root.querySelector("[name=season]").value=saved.season??visualSettings().season;
     const setupForm = root.querySelector("#setup-form");
     const updateMode = () => {
       for (const field of setupForm.querySelectorAll(".fixed-option")) field.hidden = setupForm.elements.mode.value !== MODES.TEAM;
@@ -63,6 +67,7 @@ export function createUI(root, handlers) {
       try {
         const newGame = await handlers.createGame(clean);
         if (!form.isConnected) return;
+        newGame.setup.season=resolveTheme(form.elements.season.value);
         game = newGame;
         saveSetup(clean);
         renderGame();
@@ -85,6 +90,13 @@ export function createUI(root, handlers) {
       root.querySelector("section").insertAdjacentHTML("beforeend",`<h3>Dokončené partie · ${history().length}</h3>${history().map(row=>`<details><summary>${escapeHtml(new Date(row.date).toLocaleDateString("cs"))} · ${row.rounds.length} kol</summary><p>${row.players.map(p=>escapeHtml(p.name)+" · "+p.points).join(" / ")}</p></details>`).join("")}`);
     }
     if (settings) {
+      root.querySelector(".volume-settings").insertAdjacentHTML("beforebegin",`<label class="field">Roční období<select name="season">${themeOptions()}</select></label><label class="field">Kvalita grafiky<select name="quality"><option value="standard">Standardní</option><option value="low">Úsporná</option></select></label>`);
+      for(const name of ["season","quality"]) {
+        const input=root.querySelector("[name="+name+"]");
+        input.value=visualSettings()[name];
+        input.onchange=()=>{localStorage.setItem("tramvajHruzy."+name,input.value);const saved=loadMatch();if(saved&&name==="season"){saved.setup.season=resolveTheme(input.value);saveMatch(saved);}};
+      }
+
       const timer=root.querySelector("[name=timer]");
       timer.value=localStorage.getItem("tramvajHruzy.timer")??0;
       timer.onchange=()=>localStorage.setItem("tramvajHruzy.timer",String(Math.max(0,Math.min(3600,Number(timer.value)||0))));
@@ -92,7 +104,7 @@ export function createUI(root, handlers) {
       root.querySelectorAll("[data-volume]").forEach(input=>input.oninput=()=>setLevel(input.dataset.volume,input.value));
 
       const guests = root.querySelector("[name=guests]");
-      try { guests.checked=localStorage.getItem("tramvajHruzy.guests")==="true"; } catch {}
+      try { guests.checked=guestsEnabled(); } catch {}
       guests.onchange=()=>{try {localStorage.setItem("tramvajHruzy.guests",String(guests.checked));} catch {}};
       const field = root.querySelector("[name=motion]");
       field.checked = reducedMotion();
@@ -147,7 +159,7 @@ export function createUI(root, handlers) {
     }
     board = mountBoard(root.querySelector(".live-board"), publicCards, select,
       (getRoleView(game).privateHand ?? []).map((card, i) => ({ card, canvas: root.querySelectorAll(".card-preview")[i] })),
-      arriving, reducedMotion());
+      arriving, reducedMotion(),game.setup.season);
     if(arriving)effect("step");
     atmosphere("nature");
     arriving = null;
@@ -241,15 +253,30 @@ export function createUI(root, handlers) {
     const cast = game.publicTracks[game.result];
     let guest = null;
     try {
-      if (!final && localStorage.getItem("tramvajHruzy.guests") === "true") {
-        game.guest ??= randomGuest(guestCards);
+      if (!final && !game.guestSkipped && guestsEnabled()) {
+        if(!game.guest) {
+          game.guestSeen ??= [];
+          if(game.guestSeen.length>=guestCards.length)game.guestSeen=[];
+          game.guest=randomGuest(guestCards,Math.random,game.guestSeen);
+          if(game.guest)game.guestSeen.push(game.guest.id);
+        }
         saveMatch(game);
         guest = game.guest;
       }
     } catch {}
 
-    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p>${guest ? `<aside class="notice"><strong>Fiktivní host · ${escapeHtml(guest.title)}</strong><p>${escapeHtml(guest.description)}</p></aside>` : ""}<details><summary>Historie kol</summary><ol>${(game.history??[]).map(row=>`<li>Kolo ${row.round} · ${escapeHtml(row.judge)} · zachráněn ${escapeHtml(roleInfo(row.winner,game.setup).name)}</li>`).join("")}</ol></details><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
+    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p>${guest ? `<aside class="notice bonus-guest"><canvas class="guest-preview" width="300" height="250" aria-hidden="true"></canvas><strong>Fiktivní host · ${escapeHtml(guest.title)}</strong><p>${escapeHtml(guest.description)}</p><button class="btn" data-skip-guest>Přeskočit událost</button></aside>` : ""}<details><summary>Historie kol</summary><ol>${(game.history??[]).map(row=>`<li>Kolo ${row.round} · ${escapeHtml(row.judge)} · zachráněn ${escapeHtml(roleInfo(row.winner,game.setup).name)}</li>`).join("")}</ol></details><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
     board = celebrate(root,cast,reducedMotion());
+    bindAction("[data-skip-guest]","click",()=>{game.guestSkipped=true;saveMatch(game);root.querySelector(".bonus-guest")?.remove();});
+    if(guest?.id==="bonus_021") {
+      const canvas=root.querySelector(".guest-preview");
+      import("./3d/scene.js").then(({createWorld})=>{
+        if(!canvas?.isConnected)return;
+        const holder=document.createElement("div");holder.style="position:absolute;width:300px;height:250px;visibility:hidden";root.append(holder);
+        const world=createWorld(holder,[],()=>{});
+        world.preview({model:"filip",color:0x9ca99c,accent:0xe9cfaa},canvas);world.dispose();holder.remove();
+      }).catch(()=>{});
+    } else root.querySelector(".guest-preview")?.remove();
     if(musical) playScore(true);
     bindAction('[data-action="next"]', "click", () => { if (nextRound(game)) renderGame(); });
     bindAction('[data-action="menu"]', "click", menu);
@@ -269,7 +296,7 @@ export function createUI(root, handlers) {
       const saved = saveMatch(game);
       unlockSound();
       if (reducedMotion()) results(saved,true);
-      else showFilm(root,()=>results(saved,true));
+      else showFilm(root,()=>results(saved,true),game.setup.season);
     });
     bindAction('[data-action="correct"]', "click", () => {
       delete game.secret;

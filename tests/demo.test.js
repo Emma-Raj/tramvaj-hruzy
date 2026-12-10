@@ -7,7 +7,7 @@ import { getRoleView, requestRole, revealPendingRole, ROLES } from "../js/game.j
 const deck = JSON.parse(readFileSync(new URL("../tramvaj-karty.json", import.meta.url), "utf8"));
 
 test("dodaný balíček má platné kategorie, modely a unikátní ID", () => {
-  assert.equal(validateDeck(deck).length, 140);
+  assert.equal(validateDeck(deck).length, 141);
   assert.throws(() => validateDeck(deck.slice(1)));
 });
 

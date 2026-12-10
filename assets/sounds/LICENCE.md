@@ -1,0 +1,8 @@
+# Původní zvuk RC2
+
+Soubory menu.ogg, nature.ogg, suspense.ogg a victory.ogg jsou původní instrumentální kompozice pro projekt, vytvořené syntézou flétnového hlasu, harfových tónů a smyčcových akordů. birds.ogg a applause.ogg jsou původní syntézy přírody a skupinového potlesku. Neobsahují cizí nahrávky, samply ani napodobeniny hlasů. AI pomohla s kompozicí a generujícím skriptem compose.py.
+
+Tyto zvukové soubory a generující skript jsou poskytovány pod CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Skript je pouze výrobní podklad, aplikace nepotřebuje Python, NumPy ani FFmpeg. Přehrává komprimované Ogg soubory.

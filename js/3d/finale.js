@@ -1,3 +1,4 @@
+import { visualSettings } from "../themes.js";
 import * as T from "three";
 import { createWorld } from "./scene.js";
 import { createCharacter } from "./characters.js";
@@ -5,8 +6,8 @@ import { handClay, lightClayPortrait, thumbPressed } from "./hand-clay.js";
 import { modelAppearance } from "../demo.js";
 
 // Stay on the common approach, before either branch. The shot cannot disclose the vote.
-export function tramShot(holder) {
-  const world = createWorld(holder,[],()=>{});
+export function tramShot(holder,season) {
+  const world = createWorld(holder,[],()=>{},undefined,season);
   world.controls.enabled = false;
   world.labelRenderer.domElement.hidden = true;
   world.renderer.setPixelRatio(1);
@@ -39,7 +40,7 @@ function trophy(scene) {
 }
 export function danceStage(holder,cards,still) {
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,visualSettings().quality==="low"?1:1.5));
   holder.append(renderer.domElement);
   const scene=new T.Scene();
   lightClayPortrait(scene);

@@ -1,4 +1,6 @@
-export function randomGuest(cards, random = Math.random) {
+export function randomGuest(cards, random = Math.random, seen = []) {
   const guests = cards.filter(card => card.category === "bonus");
-  return guests.length ? guests[Math.floor(random() * guests.length)] : null;
+  const fresh = guests.filter(card => !seen.includes(card.id));
+  const pool = fresh.length ? fresh : guests;
+  return pool.length ? pool[Math.floor(random() * pool.length)] : null;
 }
