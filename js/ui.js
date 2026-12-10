@@ -3,6 +3,8 @@ import { MODES, validateSetup } from "./players.js";
 import { loadSetup, saveSetup } from "./storage.js";
 import { decide, endDebate, PHASES, figures, playCard, SLOTS, TEAMS } from "./demo.js";
 import { activePlayer, loadMatch, nextRound, revealResult, saveMatch } from "./match.js";
+import { showFilm, celebrate } from "./finale.js";
+import { unlockSound, playScore, soundButton } from "./result-sound.js";
 import { mountBoard } from "./board.js";
 import { reducedMotion, saveMotion } from "./settings.js";
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
@@ -184,12 +186,15 @@ export function createUI(root, handlers) {
     return `<ol class="standings" aria-label="Trestné body">${standings(match).map(row =>
       `<li><span>${escapeHtml(row.name)}</span><strong>${row.points}</strong></li>`).join("")}</ol>`;
   }
-  function results(saved) {
+  function results(saved, musical = false) {
     const final = game.round === game.match.total;
     const ranking = standings(game);
     const winners = ranking.filter(row => row.points === ranking[0].points).map(row => escapeHtml(row.name)).join(", ");
     const team = escapeHtml(roleInfo(game.result, game.setup).name);
-    root.innerHTML = `<section class="screen panel podium"><div class="cup" aria-hidden="true"><i></i></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-action="menu">Do menu</button></div></section>`;
+    const cast = game.publicTracks[game.result];
+    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
+    board = celebrate(root,cast,reducedMotion());
+    if(musical) playScore(true);
     bindAction('[data-action="next"]', "click", () => { if (nextRound(game)) renderGame(); });
     bindAction('[data-action="menu"]', "click", menu);
     root.focus();
@@ -201,8 +206,15 @@ export function createUI(root, handlers) {
     bindAction('[data-action="menu"]', "click", menu);
   }
   function revealScreen() {
-    root.innerHTML = '<section class="screen panel handoff"><h2>Předejte počítač oběma týmům</h2><p>Až budou oba týmy připravené, společně odhalte výsledek.</p><button class="btn btn--primary" data-action="result">Odhalit výsledek</button><button class="btn" data-action="correct">Vrátit volbu rozhodčímu</button><button class="btn" data-action="menu">Do menu</button></section>';
-    bindAction('[data-action="result"]', "click", () => { if (revealResult(game)) renderGame(); });
+    root.innerHTML = '<section class="screen panel handoff"><h2>Předejte počítač oběma týmům</h2><p>Až budou oba týmy připravené, společně odhalte výsledek.</p><button class="btn btn--primary" data-action="result">Odhalit výsledek</button><button class="btn" data-sound></button><button class="btn" data-action="correct">Vrátit volbu rozhodčímu</button><button class="btn" data-action="menu">Do menu</button></section>';
+    soundButton(root.querySelector("[data-sound]"));
+    bindAction('[data-action="result"]', "click", () => {
+      if (!revealResult(game)) return;
+      const saved = saveMatch(game);
+      unlockSound();
+      if (reducedMotion()) results(saved,true);
+      else showFilm(root,()=>results(saved,true));
+    });
     bindAction('[data-action="correct"]', "click", () => {
       delete game.secret;
       game.category = "decision";

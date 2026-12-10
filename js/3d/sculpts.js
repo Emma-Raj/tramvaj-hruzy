@@ -1,4 +1,5 @@
 import * as T from "three";
+import { handClay } from "./hand-clay.js";
 
 // Reuse a gently uneven surface and a fine stamped-clay grain across all parts.
 const oval = new T.SphereGeometry(1, 24, 18);
@@ -243,6 +244,22 @@ function visitor() {
   }
   bead(root,ivory,0,1.53,0,.33,.092,.25);
   cord(root,ink,.016,[[-.073,1.82,.38],[0,1.80,.39],[.073,1.82,.38]]);
+  // Travel suit with a Saturn collar, twin air flasks and a star-map badge.
+  const orbit = piece(root,new T.TorusGeometry(.39,.052,10,40),0xe2b788,0,1.48,0);
+  orbit.rotation.set(1.23,.18,-.16);
+  for (const side of [-1,1]) {
+    bead(root,0xb7bdcb,side*.19,1.18,-.26,.14,.36,.15);
+    bead(root,0xd7b68b,side*.19,1.43,-.26,.15,.06,.15);
+    bead(root,green,side*.46,2.18,0,.24,.093,.13,side*.39);
+    bead(root,0xbac8bb,side*.49,2.19,.084,.11,.041,.046,side*.39);
+    for(let i=0;i<3;i++) bead(root,0xcac89d,side*(.21+i*.054),1.88+.02*i,.35-i*.025,.020,.016,.012);
+  }
+  bead(root,0xc8a997,.10,1.19,.24,.143,.16,.047,-.15);
+  cord(root,ivory,.012,[[.02,1.22,.291],[.10,1.17,.30],[.17,1.26,.285]]);
+  bead(root,0xc38986,0,2.54,-.055,.27,.12,.19,.24);
+  root.traverse(part => {
+    if (part.isMesh) part.material=handClay(part.material.color.getHex());
+  });
   root.userData.legs=legs;
   return root;
 }

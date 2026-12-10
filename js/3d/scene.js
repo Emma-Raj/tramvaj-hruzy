@@ -126,6 +126,7 @@ function addTram(scene) {
   tram.add(bell);
   tram.position.set(-7.3, .09, 0);
   scene.add(tram);
+  return tram;
 }
 
 export function createWorld(container, cards, onSelect, interaction) {
@@ -168,7 +169,7 @@ export function createWorld(container, cards, onSelect, interaction) {
   scene.add(sun);
   addMeadow(scene);
   addTracks(scene);
-  addTram(scene);
+  const tram = addTram(scene);
   const animateNature = addNature(scene);
   for (const [team, z, color] of [["A", -6.3, 0x6199a9], ["B", 6.3, 0xc47a67]]) {
     const station = new THREE.Mesh(new RoundedBoxGeometry(10, .26, 2.8, 3, .12), standard(color));
@@ -269,11 +270,11 @@ export function createWorld(container, cards, onSelect, interaction) {
   const observer = new ResizeObserver(resize);
   observer.observe(container);
   return {
-    scene, camera, renderer, labelRenderer, controls, characters, animateNature,
+    scene, camera, tram, renderer, labelRenderer, controls, characters, animateNature,
     preview(appearance, canvas) {
       const portrait = new THREE.Scene();
       portrait.background = new THREE.Color(0xe4ddca);
-      if (appearance.model === "robot") {
+      if (["robot","alien"].includes(appearance.model)) {
         lightClayPortrait(portrait);
       } else {
         const softbox = new THREE.DirectionalLight(0xffefd7, 2);

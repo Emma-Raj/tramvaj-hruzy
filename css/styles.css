@@ -179,3 +179,19 @@ h2 { font-size:clamp(1.7rem,4vw,2.9rem); letter-spacing:-.04em; line-height:1.04
   .menu { width:100%; }
   .live-board .character-label { max-width:88px;font-size:.67rem; }
 }
+
+.cinema { text-align:center; }
+.cinema .actions { justify-content:center; }
+.film-frame { position:relative; overflow:hidden; border-radius:17px; background:#302e32 url("../assets/krajina.webp") center / cover; }
+.film-scene { height:clamp(230px,42vw,420px);pointer-events:none; }
+.film-scene canvas,.dance-stage canvas { display:block;width:100%;height:100%; }
+.film-shade { position:absolute;inset:0;background:#292333;opacity:0;pointer-events:none; }
+.podium { position:relative;isolation:isolate;overflow:hidden; }
+.podium h2 { overflow-wrap:anywhere; }
+.dance-stage { position:relative;height:clamp(155px,26vw,235px);margin:0 auto;width:100%; }
+.dance-stage .cup { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%); }
+.dance-stage.ready .cup { display:none; }
+.cast-names { color:#565040;font-size:.92rem; }
+.confetti { position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1; }
+.confetti i { position:absolute;top:-1rem;width:7px;height:12px;border-radius:4px;animation:confetti-fall 4s linear infinite; }
+@keyframes confetti-fall { to {top:102%; transform:translateX(20px) rotate(310deg);} }

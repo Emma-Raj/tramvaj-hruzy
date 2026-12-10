@@ -79,3 +79,9 @@ Ověření zahrnuje automatické testy herní logiky, vykreslení všech dvaceti
 ## Výtvarná zkouška po D2 · retro robot
 
 Model `robot` má nové tělo, kloubové nohy, žebrované rukávy a ladicí panel. Všechny robotí karty používají stejný model v portrétu i na koleji. V Chromiu se softwarovým WebGL 2 jsme ověřili vykreslení portrétu a figurky v obnovené testovací partii. Srovnání původního a nového robota je v [obrazové příloze](docs/d2/retro-robot.md). Další použití techniky čeká na schválení.
+
+## D3 · Filmové výsledky
+
+Dokončena návaznost mezi potvrzenou tajnou volbou, neutrálním předáním, devítisekundovým záběrem tramvaje a výsledky. Společný klik nejprve uloží vyhodnocené kolo se skóre. Film už do herního stavu nezapisuje. Při obnovení uložené partie se otevřou výsledky. Oslava použije skutečné postavy zachráněné koleje, jejich názvy a aktuální pořadí hráčů či týmů.
+
+Regresní sada zahrnuje opakované odhalení, obnovení po odhalení a přechod do dalšího kola. V Chromiu jsme prověřili tajnost předání, přehrání, přeskočení, obnovení během filmu a omezení pohybu. Obě skladby jsme navíc vykreslili do zvukového bufferu a ověřili nulový signál při ztlumení. Snímky pro vizuální schválení jsou v [příloze D3](docs/d3/README.md).

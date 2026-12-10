@@ -66,3 +66,20 @@ test("pevné týmy odehrají zadaný počet kol a obnoví balíčky", () => {
   }
   assert.equal(game.scores[TEAMS[1]], 20);
 });
+
+test("obnovení po odhalení vrátí právě jednu sadu bodů a správné figurky", () => {
+  const store = storage();
+  const game = createMatch({names:["A","B","C"],mode:"team",sizeA:1,sizeB:1,rounds:2},deck);
+  playThroughDebate(game);
+  const team = TEAMS[1];
+  const cast = game.publicTracks[team].map(card => card.id);
+  decide(game,team);
+  assert.equal(revealResult(game),true);
+  saveMatch(game,store);
+  const restored = loadMatch(store);
+  assert.equal(revealResult(restored),false);
+  assert.deepEqual(restored.scores,{[TEAMS[0]]:1,[team]:0});
+  assert.deepEqual(restored.publicTracks[restored.result].map(card => card.id),cast);
+  assert.equal(nextRound(restored),true);
+  assert.equal(restored.round,2);
+});

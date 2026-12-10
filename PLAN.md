@@ -45,3 +45,7 @@ Tři vzorové modely D2, jejich kartičky a první úpravy krajiny čekají na v
 ## D2 dokončeno k posouzení
 
 Automatické umísťování, dvacet figur, náhledy, obal hry i obrazovka s trofejí jsou součástí hlavní aplikace. D3 čeká na schválení této verze.
+
+## D3 · Připraveno ke schválení
+
+Společné odhalení výsledku nyní přehrává film a oslavu. Schvalování zahrnuje také nový portrét mimozemšťana, čitelnost vítězných figurek a zvuk obou částí sekvence.

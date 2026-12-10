@@ -62,3 +62,11 @@ Robot vychází z tvaru stolního rádia. Šalvějový plášť, krémový obli�
 Modul `hand-clay.js` generuje za běhu dvě dlaždice 192 × 192 ze společného periodického vzoru. Jedna mění jas pigmentu, druhá směr odrazu světla na drobných rýhách. Materiály podle barvy sdílejí obě mapy. Při vzdálení kamery se používají menší úrovně textury, aby jemné proužky neblikaly. Větší otlaky mění samotný obrys zaoblených dílů.
 
 Portrét robota má teplé boční světlo, chladné protisvětlo a rozptýlené vyplnění stínů. Na kolejích materiál reaguje na dosavadní denní osvětlení. O použití textur a světel u dalších figur rozhodne vizuální posouzení robota.
+
+## D3 · Výhybka a vítězné pódium
+
+Po tajné volbě rozhodčího oba týmy společně spustí odhalení. Kamera devět sekund sleduje tramvaj na společném příjezdu k výhybce. Dvě cinknutí, zrychlující puls a stmívání vedou k odhalení zachráněné koleje. Během záběru jsou k dispozici pouze ovládání zvuku a přeskočení.
+
+Na pódiu stojí modelovaná trofej vedle postav zahraných na zachráněnou kolej. Figurky přešlapují za krátké původní vítězné melodie. V posledním kole titulek zobrazuje celkové vítěze podle trestných bodů, zatímco popisek označuje zachráněnou kolej posledního kola. Při omezeném pohybu hra přejde rovnou ke statickému pódiu. Hudbu a zvonek vytváří místní syntéza Web Audio. Volbu ztlumení si prohlížeč pamatuje.
+
+Mimozemšťan používá stejnou procedurální strukturu plastelíny jako retro robot. Má prstencový límec, dvojici nádrží a odznak s hvězdnou mapou. Kartička používá stejný model s portrétním nasvícením.
