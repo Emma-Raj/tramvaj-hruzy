@@ -60,3 +60,11 @@ RC2 přidává sedící miminko, stylizovanou bonusovou figurku Filipa Kalety, r
 Nastavení nabízí sezony a úspornou grafiku. Změna sezony upraví i uloženou partii, kterou lze následně obnovit. Hudba využívá původní instrumentální kompozice, potlesk a příroda vlastní syntézu. Všechny nové zvukové prostředky mají CC0 a jejich zdrojový výrobní skript je přiložen. [Zvukové licence](assets/sounds/LICENCE.md) · [Vizuální přehled a přejímka RC2](docs/rc2/README.md).
 
 Zvuky a modely jsou stylizované. Subjektivní hodnocení hudby a přirozenosti syntetizovaného potlesku vyžaduje praktický poslech. Čtyři sezony používají společné prostředí, městečko zůstává budoucím motivem.
+
+## Release Candidate 3
+
+Kolekce v hlavním menu nabízí vyhledávání podle názvu i popisu a filtr kategorií. Každá stránka přidá až 18 kartiček. Portréty vznikly ze stávajících modelů, takže Kolekce funguje i bez WebGL.
+
+Roční období lze přepnout v pravém horním rohu herní plochy. Volba se ukládá do partie i Nastavení a při přepnutí zůstane kamera ve stejné poloze. V podporovaných prohlížečích lze plochu otevřít na celou obrazovku. Odhalení trvá přibližně 13 sekund a lze je přeskočit.
+
+[Hrát RC3 na GitHub Pages](https://emma-raj.github.io/tramvaj-hruzy/)

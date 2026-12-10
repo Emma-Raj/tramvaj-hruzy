@@ -107,3 +107,9 @@ Doplněny čtyři původní instrumentální skladby a syntézy potlesku a pták
 Hosté jsou novým hráčům zapnutí a losují se bez opakování do vyčerpání sady 21 osobností. Přeskočení události se ukládá. Všechna roční období používají společnou scénu, mají vlastní dekorace a zachovávají hru. Úsporná grafika omezuje dekorace a stíny.
 
 Testy zahrnují integritu 141 položek, výběr hostů bez opakování, volbu sezon a dosavadní regresní sadu. WebGL ověření zahrnuje všechny čtyři sezony, miminko a Filipův portrét. Přetrvávají praktická omezení přejímky na fyzickém telefonu, školním počítači a reproduktorech.
+
+## Release Candidate 3
+
+Přidány společné plastelínové styly ovládání, podrobnější tramvaj, prodloužené filmové odhalení, přepínání ročních období bez obnovy scény a Kolekce všech 141 kartiček. Kolekce používá 22 předem vykreslených náhledů sdílených modelů. Bonusoví hosté mají vlastní filtr. Plochu lze v podporovaných prohlížečích otevřít na celou obrazovku.
+
+Kontrola zahrnuje automatickou regresní sadu a prohlížečové scénáře výsledků, hledání v Kolekci, mobilní šířku, změnu všech sezon v jedné scéně a obnovení partie. Rychlost vykreslování na konkrétním školním zařízení zbývá posoudit.

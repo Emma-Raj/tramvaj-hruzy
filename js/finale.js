@@ -1,8 +1,9 @@
 import { playScore, soundButton, stopScore } from "./result-sound.js";
 
 export function showFilm(root,onFinish,season) {
-  root.innerHTML='<section class="screen panel cinema"><h2>Odhalení výsledku</h2><div class="film-frame"><div class="film-scene"></div><div class="film-shade"></div></div><div class="actions"><button class="btn" data-sound></button><button class="btn btn--primary" data-skip>Přeskočit animaci</button></div></section>';
+  root.innerHTML='<section class="screen panel cinema"><h2>Odhalení výsledku</h2><div class="film-frame"><div class="film-scene"></div><div class="film-shade"></div><p class="film-question" hidden>KDO BYL ZACHRÁNĚN?</p></div><div class="actions"><button class="btn" data-sound></button><button class="btn btn--primary" data-skip>Přeskočit animaci</button></div></section>';
   const holder=root.querySelector(".film-scene"), shade=root.querySelector(".film-shade");
+  const question=root.querySelector(".film-question");
   let shot, frame, ended=false, started=false;
   function finish() {
     if(ended) return;
@@ -19,12 +20,18 @@ export function showFilm(root,onFinish,season) {
     playScore(false);
     const startTime=performance.now();
     let last=-Infinity;
+    let silent=false;
     function tick(now) {
-      const t=Math.min(1,(now-startTime)/9000);
-      if(t>=1) return finish();
+      const seconds=(now-startTime)/1000;
+      if(seconds>=13) return finish();
       if(now-last>=40) {
-        shot?.draw(t);
-        shade.style.opacity=Math.max(0,(t-.65)/.35)**1.4;
+        if(seconds<10) shot?.draw(Math.min(1,seconds/9.7));
+        const fade=Math.max(0,Math.min(1,(seconds-7.4)/2.5));
+        shade.style.opacity=fade;
+        const red=Math.max(0,1-Math.max(0,(seconds-8.75)/1.15));
+        shade.style.backgroundColor=`rgb(${Math.round(109*red)},${Math.round(24*red)},${Math.round(39*red)})`;
+        if(seconds>=9.9 && !silent) { stopScore(); silent=true; }
+        if(seconds>=10.55) question.hidden=false;
         last=now;
       }
       frame=requestAnimationFrame(tick);

@@ -1,3 +1,4 @@
+import { showCollection } from "./collection.js";
 import { THEMES, visualSettings, resolveTheme, guestsEnabled } from "./themes.js";
 import { archive, history } from "./archive.js";
 import { levels, setLevel, effect, atmosphere } from "./result-sound.js";
@@ -38,10 +39,11 @@ export function createUI(root, handlers) {
     game = null;
     atmosphere("menu");
     arriving = null;
-    root.innerHTML = `<section class="screen cover"><div class="cover-art"><img src="assets/krajina.webp" alt="Červená tramvaj projíždí loukou kolem vědkyně a psa."></div><div class="cover-panel"><h1>Tramvaj<br><em>hrůzy</em></h1><p class="subtitle">Dvě koleje. Jedno rozhodnutí.</p><nav class="menu" aria-label="Hlavní nabídka"><button class="btn btn--primary" data-action="new">Nová hra</button><button class="btn" data-action="continue" ${loadMatch() ? "" : "disabled"}>Pokračovat ve hře</button><div class="menu-links"><button data-action="rules">Pravidla hry</button><button data-action="settings">Nastavení</button><button data-action="stats">Statistiky</button></div></nav></div></section>`;
+    root.innerHTML = `<section class="screen cover"><div class="cover-art"><img src="assets/krajina.webp" alt="Červená tramvaj projíždí loukou kolem vědkyně a psa."></div><div class="cover-panel"><h1>Tramvaj<br><em>hrůzy</em></h1><p class="subtitle">Dvě koleje. Jedno rozhodnutí.</p><nav class="menu" aria-label="Hlavní nabídka"><button class="btn btn--primary" data-action="new">Nová hra</button><button class="btn" data-action="continue" ${loadMatch() ? "" : "disabled"}>Pokračovat ve hře</button><div class="menu-links"><button data-action="rules">Pravidla hry</button><button data-action="settings">Nastavení</button><button data-action="stats">Statistiky</button><button data-action="collection">Kolekce</button></div></nav></div></section>`;
     bindAction('[data-action="new"]', "click", () => { if (!loadMatch() || confirm("Založit novou partii místo uložené?")) setup(loadSetup() ?? {}); });
     bindAction('[data-action="continue"]', "click", () => { game = loadMatch(); if (game) renderGame(); });
     bindAction('[data-action="rules"]', "click", () => rules(menu));
+    bindAction('[data-action="collection"]', "click", () => { atmosphere(""); showCollection(root,menu); });
     ["settings", "stats"].forEach((action) => bindAction(`[data-action="${action}"]`, "click", () => preferences(action)));
   }
   function setup(saved = {}) {
@@ -159,10 +161,50 @@ export function createUI(root, handlers) {
     }
     board = mountBoard(root.querySelector(".live-board"), publicCards, select,
       (getRoleView(game).privateHand ?? []).map((card, i) => ({ card, canvas: root.querySelectorAll(".card-preview")[i] })),
-      arriving, reducedMotion(),game.setup.season);
+      arriving, reducedMotion(),game.setup.season ?? (game.setup.season = resolveTheme(visualSettings().season)));
     if(arriving)effect("step");
     atmosphere("nature");
     arriving = null;
+    const viewport=root.querySelector(".live-board");
+    const toolbar=document.createElement("div");
+    toolbar.className="board-tools";
+    toolbar.setAttribute("role","group");
+    toolbar.setAttribute("aria-label","Roční období");
+    const icons={spring:"✿",summer:"☀",autumn:"❧",winter:"❄"};
+    const active=resolveTheme(game.setup.season??visualSettings().season);
+    for (const [season,icon] of Object.entries(icons)) {
+      const button=document.createElement("button");
+      button.className="btn season-button";
+      button.textContent=icon;
+      button.title=THEMES[season];
+      button.setAttribute("aria-label",THEMES[season]);
+      button.setAttribute("aria-pressed",String(season===active));
+      button.onclick=()=>{
+        game.setup.season=season;
+        try { localStorage.setItem("tramvajHruzy.season",season); } catch {}
+        saveMatch(game);
+        board.setSeason(season);
+        for (const item of toolbar.children) item.setAttribute("aria-pressed",String(item===button));
+      };
+      toolbar.append(button);
+    }
+    viewport.append(toolbar);
+    const audio=document.createElement("button");
+    audio.className="btn";
+    audio.dataset.sound="";
+    soundButton(audio);
+    viewport.insertAdjacentElement("afterend",audio);
+    if (document.fullscreenEnabled && viewport.requestFullscreen) {
+      const fullscreen=document.createElement("button");
+      fullscreen.className="btn";
+      fullscreen.dataset.action="fullscreen";
+      fullscreen.textContent="Celá obrazovka";
+      fullscreen.onclick=()=>{
+        if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+        else viewport.requestFullscreen().catch(()=>{});
+      };
+      viewport.insertAdjacentElement("afterend",fullscreen);
+    }
     bindAction('[data-action="camera"]', "click", () => board.reset());
     for (const card of publicCards) {
       const row = document.createElement("div");

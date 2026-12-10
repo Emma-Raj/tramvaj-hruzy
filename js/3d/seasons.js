@@ -6,7 +6,7 @@ const palettes={
  autumn:{grass:0xaaa477,leaf:[0xb27a53,0xc39c59,0xa65d49],sky:0xe2cec0,flower:0xc98e74},
  winter:{grass:0xe1e7df,leaf:[0xb9c9c4,0xd7e0d9,0xcbd6d1],sky:0xc8d7e1,flower:0xd9e1df}
 };
-export function applySeason(scene,season,low) {
+export function applySeason(scene,season,low,decorations=scene) {
  const p=palettes[season]??palettes.spring;
  scene.background=new T.Color(p.sky);
  if(scene.fog)scene.fog.color.setHex(p.sky);
@@ -19,7 +19,7 @@ export function applySeason(scene,season,low) {
   if(leaves.has(hex))obj.material=handClay(p.leaf[leaves.get(hex)]);
 
  });
- const group=new T.Group();scene.add(group);
+ const group=new T.Group();decorations.add(group);
  const sphere=new T.SphereGeometry(1,10,7);
  function bead(color,x,y,z,w,h,d) {const m=new T.Mesh(sphere,handClay(color));m.position.set(x,y,z);m.scale.set(w,h,d);group.add(m);return m;}
  const stems=[];

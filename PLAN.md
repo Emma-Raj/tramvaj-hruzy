@@ -63,3 +63,7 @@ RC1 doplňuje zvuk aplikace, správu skóre, časovač a místní archiv. Násle
 Hudební skladby, reakce figurek, sedící miminko, 21 bonusových hostů a čtyři modulární roční období. RC2 čeká na praktické schválení.
 
 Budoucí pátý motiv může být retro plastelínové evropské městečko s historickými domy, lampami, chodníky a tramvají. Realizace naváže až na posouzení výkonu čtyř sezon.
+
+## Release Candidate 3
+
+Vizuální doladění ovládání a tramvaje, třináctisekundové odhalení, přepínání sezony přímo na ploše a Kolekce. RC3 je určený k přejímce. Plastelínové městečko zůstává v plánu jako budoucí motiv.

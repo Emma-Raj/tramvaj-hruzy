@@ -83,6 +83,7 @@ function playTrack(name,loop) {
     audio.preload="none";tracks.set(name,audio);
   }
   audio.loop=loop;
+  audio.playbackRate=name==="suspense" ? .92 : 1;
   audio.volume=muted?0:Math.min(1,levels[name==="birds"?"environment":name==="applause"?"effects":"music"]*.65);
   audio.currentTime=0;
   audio.play().catch(()=>{});

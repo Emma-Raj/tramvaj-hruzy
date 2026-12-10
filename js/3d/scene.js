@@ -1,7 +1,7 @@
 import { applySeason } from "./seasons.js";
 import { visualSettings, resolveTheme } from "../themes.js";
 import { effect } from "../result-sound.js";
-import { lightClayPortrait } from "./hand-clay.js";
+import { handClay, thumbPressed, lightClayPortrait } from "./hand-clay.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
@@ -74,50 +74,55 @@ function addTracks(scene) {
 
 function addTram(scene) {
   const tram = new THREE.Group();
-  const body = new THREE.Mesh(new RoundedBoxGeometry(3.35, 1.55, 1.56, 4, .25), standard(0xc15d4d));
-  body.position.y = 1.15;
-  body.castShadow = true;
-  tram.add(body);
-  const roof = new THREE.Mesh(new RoundedBoxGeometry(3.5, .35, 1.65, 4, .16), standard(0xf0dbaf));
-  roof.position.y = 1.98;
-  tram.add(roof);
-  const windowMaterial = standard(0x71928c);
-  const windowGeometry = new RoundedBoxGeometry(.47, .57, .09, 3, .04);
-  for (const side of [-1, 1]) {
-  for (const x of [-1.05, -.35, .35, 1.05]) {
-    const window = new THREE.Mesh(windowGeometry, windowMaterial);
-    window.position.set(x, 1.4, side * .77);
-    tram.add(window);
-  }
-  for (const x of [-1.05, 1.05]) {
-    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, .24, 18), standard(0x26334a));
-    wheel.rotation.x = Math.PI / 2;
-    wheel.position.set(x, .37, side * .63);
-    tram.add(wheel);
-  }
-  }
-  for (const end of [-1, 1]) {
-    const windshield = new THREE.Mesh(new RoundedBoxGeometry(.08, .58, 1.05, 3, .035), windowMaterial);
-    windshield.position.set(end * 1.65, 1.45, 0);
-    tram.add(windshield);
-    for (const z of [-.45, .45]) {
-      const lamp = new THREE.Mesh(new THREE.SphereGeometry(.14, 12, 8), standard(0xffdfa0));
-      lamp.position.set(end * 1.66, .84, z);
-      tram.add(lamp);
-    }
-  }
-  const brass = standard(0xb78949);
-  const enamel = standard(0xf1d3a1);
+  const box = (color,w,h,d,r,x,y,z) => {
+    const mesh = new THREE.Mesh(thumbPressed(new RoundedBoxGeometry(w,h,d,3,r)),handClay(color));
+    mesh.position.set(x,y,z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    tram.add(mesh);
+    return mesh;
+  };
+  box(0xc15d4d,3.35,1.55,1.56,.23,0,1.15,0);
+  box(0xf0dbaf,3.50,.34,1.65,.16,0,1.98,0);
+  box(0xcfb58e,3.18,.08,1.53,.036,0,1.81,0);
+  box(0x5d6863,2.77,.23,1.30,.09,0,.47,0);
+  const brass = handClay(0xb78949);
+  const wheelGeometry = new THREE.CylinderGeometry(.31,.31,.23,20);
   for (const side of [-1,1]) {
-    const trim = new THREE.Mesh(new RoundedBoxGeometry(3.13,.09,.08,2,.03), enamel);
-    trim.position.set(0,.99,side*.781);
-    tram.add(trim);
-    for (const x of [-.03,.54]) {
-      const handle = new THREE.Mesh(new THREE.CapsuleGeometry(.034,.32,4,8), brass);
-      handle.position.set(x,1.08,side*.82);
-      tram.add(handle);
+    const z=side*.79;
+    for (const x of [-1.12,-.54,.48,1.07]) {
+      box(0xe4c194,.50,.61,.09,.078,x,1.42,z);
+      box(0x71928c,.41,.51,.067,.067,x,1.42,z+side*.046);
+      box(0x9eb4a3,.25,.034,.029,.012,x-.034,1.58,z+side*.081);
+    }
+    box(0x93483e,.46,1.19,.065,.044,-.035,1.11,z);
+    box(0xcc6c58,.38,1.10,.058,.040,-.035,1.11,z+side*.034);
+    box(0x789790,.23,.47,.045,.043,-.035,1.40,z+side*.069);
+    box(0xdcb277,.047,.18,.044,.020,.10,1.08,z+side*.075);
+    box(0xf1d3a1,3.07,.064,.08,.029,0,.91,z);
+    box(0xe8cda3,.45,.10,.19,.04,-.035,.52,z);
+    for (const x of [-1.06,1.06]) {
+      const wheel = new THREE.Mesh(wheelGeometry,handClay(0x39464d));
+      wheel.rotation.x=Math.PI/2;
+      wheel.position.set(x,.34,side*.67);
+      tram.add(wheel);
+      box(0x929e8e,.24,.24,.09,.044,x,.34,z);
+      box(0xd3a971,.092,.092,.05,.024,x,.34,z+side*.065);
     }
   }
+  for (const end of [-1,1]) {
+    const x=end*1.65;
+    box(0xedcf9e,.10,.64,1.13,.047,x,1.43,0);
+    for (const z of [-.25,.25]) {
+      box(0x71928c,.070,.48,.45,.034,x+end*.059,1.44,z);
+      box(0xb78949,.13,.28,.28,.060,x,.81,z*1.72);
+      box(0xffdfa0,.084,.19,.19,.040,x+end*.072,.81,z*1.72);
+    }
+    box(0xe5c69c,.16,.12,1.25,.050,x,.58,0);
+    box(0xf1ddb5,.073,.105,.29,.034,x+end*.04,1.76,0);
+  }
+  box(0x988367,1.56,.09,.51,.040,0,2.17,0);
+  for (const x of [-.59,.61]) box(0xb9a082,.23,.11,.44,.038,x,2.22,0);
   const wire = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-.69,2.13,0), new THREE.Vector3(.13,2.73,0),
     new THREE.Vector3(.74,2.18,0)
@@ -175,10 +180,34 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   addMeadow(scene);
   addTracks(scene);
   const tram = addTram(scene);
-  const season=resolveTheme(theme??settings.season);
-  const baseNature = addNature(scene,season);
-  const seasonalNature=applySeason(scene,season,low);
-  const animateNature=time=>{baseNature(time);seasonalNature(time);};
+  const landscapes = [];
+  scene.traverse(object => {
+    if (object.isMesh) landscapes.push([object, object.material]);
+  });
+  const decorations = new THREE.Group();
+  scene.add(decorations);
+  let animateNature;
+  function setSeason(value) {
+    for (const [object, original] of landscapes) {
+      if (original.color.getHex() === 0x86ab60 && object.material !== original) object.material.dispose();
+      object.material = original;
+    }
+    const geometries = new Set();
+    const materials = new Set();
+    decorations.traverse(item => {
+      if (item.geometry) geometries.add(item.geometry);
+      if (item.material && !item.material.bumpMap) materials.add(item.material);
+    });
+    for (const geometry of geometries) geometry.dispose();
+    for (const material of materials) material.dispose();
+    decorations.clear();
+    const season = resolveTheme(value);
+    const baseNature = addNature(decorations, season);
+    const seasonalNature = applySeason(scene, season, low, decorations);
+    animateNature = time => { baseNature(time); seasonalNature(time); };
+    animateNature(0);
+  }
+  setSeason(theme ?? settings.season);
   for (const [team, z, color] of [["A", -6.3, 0x6199a9], ["B", 6.3, 0xc47a67]]) {
     const station = new THREE.Mesh(new RoundedBoxGeometry(10, .26, 2.8, 3, .12), standard(color));
     station.position.set(4.5, .02, z);
@@ -283,7 +312,8 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   const observer = new ResizeObserver(resize);
   observer.observe(container);
   return {
-    scene, camera, tram, renderer, labelRenderer, controls, characters, animateNature,
+    scene, camera, tram, renderer, labelRenderer, controls, characters, animateNature: time => animateNature(time),
+    setSeason(value) { setSeason(value); layoutDue = true; },
     preview(appearance, canvas) {
       const portrait = new THREE.Scene();
       portrait.background = new THREE.Color(0xe4ddca);
@@ -326,6 +356,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
         if (item.material) materials.add(item.material);
       });
       for (const geometry of geometries) geometry.dispose();
+      for (const [, original] of landscapes) materials.add(original);
       const textures = new Set();
       for (const material of materials) {
         for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);

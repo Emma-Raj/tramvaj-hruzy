@@ -84,3 +84,9 @@ Tři hlasitosti oddělují hudbu, přírodu a efekty. Zvuk vzniká po uživatels
 Konfigurace sezon obarvuje společnou geometrii a přidává podle období květiny, motýly, houby, listy nebo sníh. Úsporná kvalita snižuje pixel ratio a počet dekorací a vypíná stíny. Omezený pohyb zastavuje částice i reakce figurek. Karty a kamera používají stejné modely. Miminko je samostatná sedící postava s pohybem ručiček. Filipův portrét je stylizovaný podle dodaného popisu.
 
 Hudba používá původní předem syntetizované instrumentální skladby se stereo prostorem. Přehrává se jedna hudební stopa, v prostředí navíc ptáci a při oslavě potlesk. Reakce figur mají společné kategorie a časovou ochranu proti opakování. Zvukové prostředky mají dohromady přibližně 440 kB.
+
+## RC3 · Vizuální doladění
+
+Tlačítka používají společný CSS reliéf, teplé stíny a stav stisku. Tramvaj sdílí s robotem matný materiál s reliéfem plastelíny a lehce deformovanou geometrii. Okna, rámy, dveře, světla, náboje a střešní díly tvoří vrstvený model použitý na ploše i ve filmu.
+
+Přepínač ročních období mění výhradně materiály krajiny a výzdobu v existující scéně. Kolekce načítá malé obrázky ze stejných 3D modelů po dávkách. Karty bez 3D modelu mají symbol kategorie. Výsledkový film přechází přes tmavě červenou do černé, po krátkém tichu zobrazí otázku a otevře původní oslavu.

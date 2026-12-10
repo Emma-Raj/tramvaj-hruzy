@@ -198,3 +198,54 @@ h2 { font-size:clamp(1.7rem,4vw,2.9rem); letter-spacing:-.04em; line-height:1.04
 .bonus-guest { background:linear-gradient(140deg,#e1d6e5,#f4e3bf);border:2px solid #ba9c74;border-radius:22px;box-shadow:inset 0 2px 0 #fff8,0 4px 0 #c6b294;padding:1.25rem;margin:1rem auto;max-width:560px; }
 .guest-preview { display:block;margin:auto;max-width:100%;height:auto;border-radius:18px; }
 .volume-settings,.field { margin-bottom:.65rem; }
+
+/* RC3 · pressed clay controls and a small shared set of relief symbols. */
+.btn, .menu-links button, .role-badge, .score span, [role="timer"] {
+  border-radius: 17px 19px 16px 18px;
+  background-image: repeating-radial-gradient(ellipse at 29% 42%,#69513508 0 1px,transparent 2px 6px),linear-gradient(155deg,#fff8eb,#e9d8b8);
+  box-shadow: inset 0 2px 2px #fff9,inset 0 -2px 2px #81624722,0 3px 0 #ac9575,0 5px 8px #61482c24;
+  text-shadow: 0 1px #fff9;
+}
+.btn--primary,.dealt-deck summary {
+  background-image: repeating-radial-gradient(ellipse at 29% 42%,#ffffff0d 0 1px,transparent 2px 6px),linear-gradient(150deg,#427f70,#265448);
+  color:#fff9e9; text-shadow: 0 1px #142f29; box-shadow:inset 0 2px #a5bba0,0 3px #204438,0 5px 8px #23443324;
+}
+.btn:active,.menu-links button:active { transform:translateY(2px);box-shadow:inset 0 2px 4px #47362255; }
+.menu-links button { border:1px solid #bca889;padding:.55rem .65rem;text-decoration:none; }
+.btn::before,.menu-links button::before { margin-inline-end:.42em; font-weight:900; }
+[data-action=home]::before,[data-action=menu]::before { content:"⌂"; }
+[data-action=pause]::before { content:"Ⅱ"; }
+[data-action=rules]::before { content:"▤"; }
+[data-action=settings]::before { content:"⚙"; }
+[data-action=stats]::before { content:"▥"; }
+[data-action=collection]::before { content:"▧"; }
+[data-action=camera]::before { content:"◎"; }
+[data-action=fullscreen]::before { content:"⛶"; }
+[data-sound]::before { content:"♪"; }
+[data-action=next]::before { content:"➜"; }
+[data-play] button::before { content:"✓"; }
+.role-badge--team-a { background-image:linear-gradient(145deg,#d9ebdb,#aacebc); }
+.role-badge--team-b { background-image:linear-gradient(145deg,#f9dfcf,#e2b4a1); }
+.score span,[role="timer"] { padding:.48rem .7rem; }
+[role="timer"]::before { content:"◷ ";font-weight:bold; }
+.board-tools { position:absolute;z-index:3;top:.55rem;right:.55rem;display:flex;gap:.32rem;padding:.27rem;background:#fff2d6d9;border-radius:20px; }
+.season-button { min-width:44px;min-height:44px;padding:.18rem .45rem;font-size:1.32rem;line-height:1; }
+.season-button[aria-pressed=true] { background:#bad2ba;box-shadow:inset 0 2px 3px #35584947;outline:2px solid #385f51;outline-offset:-2px; }
+.live-board:fullscreen { width:100%;height:100%;border-radius:0; }
+.board > [data-action=fullscreen] { margin:.6rem .5rem .3rem 0; }
+.film-question { position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:1rem;color:#ffe8b7;text-shadow:0 2px #ad7753,0 5px #663c31,0 8px 18px #986d48; font:900 clamp(1.7rem,6vw,4.35rem)/1.07 Georgia,serif;letter-spacing:-.03em; }
+.collection { width:min(1120px,100%); }
+.panel.collection:not(.game-screen) { max-width:1120px; }
+.collection-header,.collection-filters { display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap; }
+.collection-filters .field:first-child { flex:1 1 235px; }
+.collection-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,185px),1fr));gap:1rem;margin-bottom:1rem; }
+.collection-card { background:#fff6e6;border:1px solid #c8b49b;border-radius:20px;padding:.7rem;box-shadow:0 3px #c5aa86,0 5px 8px #6752301f;overflow-wrap:anywhere; }
+.collection-card img,.collection-mark { width:100%;height:auto;aspect-ratio:10/9;object-fit:contain;background:#e4ddca;border-radius:13px;margin-bottom:.6rem; }
+.collection-mark { display:grid;place-items:center;color:#815c75;font-size:3rem;text-shadow:0 3px #c0a3b8; }
+.collection-card h3 { margin:.4rem 0; }
+.collection-card p { margin:0; }
+.live-board > p[role="status"]:not([hidden])::before { content:"";display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.45em;background:#b96853;animation:clay-loading .8s alternate infinite; }
+@keyframes clay-loading { to { transform:translateY(-.22em) scale(.8,1.12); } }
+@media (prefers-reduced-motion:no-preference) {
+ .game-header .role-badge { animation:clay-loading 420ms ease-out reverse; }
+}

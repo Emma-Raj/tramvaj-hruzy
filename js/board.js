@@ -37,6 +37,7 @@ export function mountBoard(container, cards, select, previews, arriving, reduced
     if (!stopped) status.textContent = "3D plochu nelze načíst. Je potřeba WebGL 2 a přístup ke knihovně Three.js. Kolo lze odehrát pomocí tlačítek níže.";
   });
   return {
+    setSeason(value) { season = value; world?.setSeason(value); },
     reset() { world?.resetCamera(); },
     dispose() {
       stopped = true;
