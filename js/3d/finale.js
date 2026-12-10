@@ -87,7 +87,10 @@ export function danceStage(holder,cards,still) {
     cancelAnimationFrame(frame);observer.disconnect();
     const geometries=new Set(), materials=new Set();
     scene.traverse(obj=>{if(obj.geometry) geometries.add(obj.geometry);if(obj.material) materials.add(obj.material);});
-    geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());
+    geometries.forEach(g=>g.dispose());
+    const textures=new Set();
+    materials.forEach(m=>{Object.values(m).forEach(v=>{if(v?.isTexture)textures.add(v);});m.dispose();});
+    textures.forEach(t=>t.dispose());
     renderer.dispose();renderer.forceContextLoss();
   }};
 }

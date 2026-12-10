@@ -43,3 +43,7 @@ Oba týmy dostanou předem trojici nevinných, vinných a modifikačních karet.
 V klasickém režimu jména určují kruhové pořadí. Po každém kole přebírá roli další osoba. Zbývající osoby se v tomto pořadí rozdělí přibližně napůl. Po společném odhalení dostane každý člen nezachráněného týmu jeden trestný bod. Konečné pořadí určuje nejnižší počet bodů. Při shodě hráči sdílejí výhru. Se třemi nebo čtyřmi hráči rozhoduje každý dvakrát.
 
 Vlastní režim pevných týmů ponechává prvního hráče jako rozhodčího. Následují členové A a poté B. Partie trvá 1–20 kol a nezachráněný tým dostává jeden týmový trestný bod za kolo.
+
+## Správa RC1
+
+Časovač debaty pouze upozorní na uplynutí času. Rozhodčí ukončuje debatu tlačítkem. Pozastavení uchová zbývající čas. Potvrzená ruční oprava trestných bodů je administrativní zásah. Historie kol uchovává vítěznou kolej a rozhodčího, aktuální pořadí vychází z aktuálních bodů.

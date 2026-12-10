@@ -53,3 +53,7 @@ Společné odhalení výsledku nyní přehrává film a oslavu. Schvalování za
 ## D4 · Obsah karet a hosté
 
 Nahrazeno deset pozitivních a deset negativních karet podle schváleného zadání. Náhodné bonusové osobnosti lze zapnout v Nastavení.
+
+## Release Candidate 1 · D5 a E
+
+RC1 doplňuje zvuk aplikace, správu skóre, časovač a místní archiv. Následuje ruční přejímka podle README a schválení uživatelkou.

@@ -5,7 +5,7 @@ export function createMatch(setup, cards) {
   const players = setup.names.map((name, id) => ({ id, name, points: 0 }));
   const match = { players, total: setup.mode === "team" ? setup.rounds : players.length * (players.length <= 4 ? 2 : 1) };
   const game = createDemo(roundSetup(setup, match, 1), cards);
-  return Object.assign(game, { match });
+  return Object.assign(game, { match, id: crypto.randomUUID(), history: [] });
 }
 
 function roundSetup(setup, match, round) {
@@ -35,6 +35,8 @@ export function revealResult(game) {
   const loser = TEAMS.find(team => team !== winner);
   game.scores[loser]++;
   for (const member of game.match.teams[loser]) game.match.players[member.id].points++;
+  game.history ??= [];
+  game.history.push({round:game.round,winner,judge:game.match.judge.name});
   finishRound(game, winner);
   game.activeRole = ROLES.JUDGE;
   return true;
@@ -43,6 +45,8 @@ export function revealResult(game) {
 export function nextRound(game) {
   if (game.category !== "result" || game.round >= game.match.total) return false;
   delete game.guest;
+  delete game.debateEnd;
+  delete game.debateRemaining;
   game.round++;
   game.setup = roundSetup(game.setup, game.match, game.round);
   dealRound(game);
@@ -58,6 +62,7 @@ export function loadMatch(storage = localStorage) {
   try {
     const game = JSON.parse(storage.getItem(KEY));
     if (!game?.match?.players?.length || !game.piles) return null;
+    game.id ??= crypto.randomUUID();
     if (game.category !== "result" && game.category !== "reveal") {
       game.pendingRole = game.activeRole ?? game.pendingRole;
       game.activeRole = null;

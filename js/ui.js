@@ -1,3 +1,5 @@
+import { archive, history } from "./archive.js";
+import { levels, setLevel, effect, atmosphere } from "./result-sound.js";
 import { randomGuest } from "./guests.js";
 import { ROLES, getRoleView, revealPendingRole } from "./game.js";
 import { MODES, validateSetup } from "./players.js";
@@ -20,7 +22,11 @@ export function createUI(root, handlers) {
   fetch(new URL("../tramvaj-karty.json",import.meta.url),{cache:"no-cache"}).then(r=>r.json()).then(cards=>{ guestCards=cards.filter(c=>c.category==="bonus"); }).catch(()=>{});
   let board;
   let arriving = null;
+  let debateTick;
+  root.addEventListener("click",event=>{if(event.target.closest("button,summary")) {effect("click");if(root.querySelector(".cover"))atmosphere("menu");}});
   function clearBoard() {
+    clearInterval(debateTick);
+    atmosphere("");
     board?.dispose();
     board = null;
   }
@@ -28,6 +34,7 @@ export function createUI(root, handlers) {
   function menu() {
     clearBoard();
     game = null;
+    atmosphere("menu");
     arriving = null;
     root.innerHTML = `<section class="screen cover"><div class="cover-art"><img src="assets/krajina.webp" alt="Červená tramvaj projíždí loukou kolem vědkyně a psa."></div><div class="cover-panel"><h1>Tramvaj<br><em>hrůzy</em></h1><p class="subtitle">Dvě koleje. Jedno rozhodnutí.</p><nav class="menu" aria-label="Hlavní nabídka"><button class="btn btn--primary" data-action="new">Nová hra</button><button class="btn" data-action="continue" ${loadMatch() ? "" : "disabled"}>Pokračovat ve hře</button><div class="menu-links"><button data-action="rules">Pravidla hry</button><button data-action="settings">Nastavení</button><button data-action="stats">Statistiky</button></div></nav></div></section>`;
     bindAction('[data-action="new"]', "click", () => { if (!loadMatch() || confirm("Založit novou partii místo uložené?")) setup(loadSetup() ?? {}); });
@@ -71,10 +78,19 @@ export function createUI(root, handlers) {
     const settings = type === "settings";
     const saved = loadMatch();
     const content = settings
-      ? '<label class="motion-option"><input type="checkbox" name="guests"> Náhodní fiktivní hosté mezi koly</label><label class="motion-option"><input type="checkbox" name="motion"> Omezit pohyb figurek a krajiny</label><p>Systémová předvolba omezeného pohybu má vždy přednost.</p><p role="status"></p>'
+      ? '<label class="field">Čas debaty v sekundách (0 = bez limitu)<input name="timer" type="number" min="0" max="3600"></label><div class="volume-settings"></div><label class="motion-option"><input type="checkbox" name="guests"> Náhodní fiktivní hosté mezi koly</label><label class="motion-option"><input type="checkbox" name="motion"> Omezit pohyb figurek a krajiny</label><p>Systémová předvolba omezeného pohybu má vždy přednost.</p><p role="status"></p>'
       : saved ? `<p>Poslední uložená partie · kolo ${saved.round} z ${saved.match.total}</p>${scoreList(saved)}` : "<p>Po zahájení první partie zde uvidíte její průběžné skóre.</p>";
     root.innerHTML = `<section class="screen panel"><h2>${settings ? "Nastavení" : "Statistiky"}</h2>${content}<button class="btn btn--quiet" data-action="back">Zpět do menu</button></section>`;
+    if (!settings) {
+      root.querySelector("section").insertAdjacentHTML("beforeend",`<h3>Dokončené partie · ${history().length}</h3>${history().map(row=>`<details><summary>${escapeHtml(new Date(row.date).toLocaleDateString("cs"))} · ${row.rounds.length} kol</summary><p>${row.players.map(p=>escapeHtml(p.name)+" · "+p.points).join(" / ")}</p></details>`).join("")}`);
+    }
     if (settings) {
+      const timer=root.querySelector("[name=timer]");
+      timer.value=localStorage.getItem("tramvajHruzy.timer")??0;
+      timer.onchange=()=>localStorage.setItem("tramvajHruzy.timer",String(Math.max(0,Math.min(3600,Number(timer.value)||0))));
+      root.querySelector(".volume-settings").innerHTML=Object.entries({music:"Hudba",environment:"Prostředí",effects:"Efekty"}).map(([key,title])=>`<label class="field">${title}<input type="range" min="0" max="1" step=".05" data-volume="${key}" value="${levels[key]}"></label>`).join("");
+      root.querySelectorAll("[data-volume]").forEach(input=>input.oninput=()=>setLevel(input.dataset.volume,input.value));
+
       const guests = root.querySelector("[name=guests]");
       try { guests.checked=localStorage.getItem("tramvajHruzy.guests")==="true"; } catch {}
       guests.onchange=()=>{try {localStorage.setItem("tramvajHruzy.guests",String(guests.checked));} catch {}};
@@ -132,6 +148,8 @@ export function createUI(root, handlers) {
     board = mountBoard(root.querySelector(".live-board"), publicCards, select,
       (getRoleView(game).privateHand ?? []).map((card, i) => ({ card, canvas: root.querySelectorAll(".card-preview")[i] })),
       arriving, reducedMotion());
+    if(arriving)effect("step");
+    atmosphere("nature");
     arriving = null;
     bindAction('[data-action="camera"]', "click", () => board.reset());
     for (const card of publicCards) {
@@ -144,6 +162,7 @@ export function createUI(root, handlers) {
     }
     const choices = root.querySelectorAll(".card-choice input");
     function selectOffer(input) {
+      effect("select");
       input.checked = true;
       for (const choice of choices) choice.closest(".card").querySelector("button").disabled = !choice.checked;
     }
@@ -160,12 +179,33 @@ export function createUI(root, handlers) {
       if (!form.closest(".card").querySelector("input").checked) return;
       const target = new FormData(form).get("destination");
       if (playCard(game, form.dataset.play, target)) {
+        effect(target ? "modifier" : "confirm");
         arriving = target ? null : form.dataset.play;
         renderGame();
       }
     }));
     if (isJudge) {
+      const admin=document.createElement("details");
+      admin.innerHTML='<summary>Správa rozhodčího</summary><p>Oprava trestných bodů</p>';
+      const rows=game.setup.mode==="team"?TEAMS.map(id=>({id,name:roleInfo(id,game.setup).name,points:game.scores[id]})):game.match.players;
+      for(const row of rows) {
+        const label=document.createElement("label");label.className="field";label.textContent=row.name;
+        const input=document.createElement("input");input.type="number";input.min="0";input.max="999";input.value=row.points;
+        input.onchange=()=>{const n=Number(input.value);if(!Number.isInteger(n)||n<0||n>999)return;if(!confirm("Potvrdit opravu skóre?")){input.value=row.points;return;}if(game.setup.mode==="team")game.scores[row.id]=n;else game.match.players[row.id].points=n;renderGame();};
+        label.append(input);admin.append(label);
+      }
+      actions.append(admin);
+
       if (game.category === "debate") {
+        const seconds=Number(localStorage.getItem("tramvajHruzy.timer"))||0;
+        if(seconds>0) {
+          game.debateEnd ??= Date.now()+seconds*1000;
+          saveMatch(game);
+          const clock=document.createElement("p");clock.setAttribute("role","timer");actions.append(clock);
+          const update=()=>{const left=Math.max(0,Math.ceil((game.debateEnd-Date.now())/1000));clock.textContent=left ? "Debata · zbývá "+left+" s" : "Čas debaty uplynul. Rozhodčí může debatu ukončit.";};
+          update();debateTick=setInterval(update,1000);
+        }
+
         const button = document.createElement("button");
         button.className = "btn btn--primary";
         button.textContent = "Ukončit debatu";
@@ -194,6 +234,7 @@ export function createUI(root, handlers) {
   }
   function results(saved, musical = false) {
     const final = game.round === game.match.total;
+    archive(game);
     const ranking = standings(game);
     const winners = ranking.filter(row => row.points === ranking[0].points).map(row => escapeHtml(row.name)).join(", ");
     const team = escapeHtml(roleInfo(game.result, game.setup).name);
@@ -207,7 +248,7 @@ export function createUI(root, handlers) {
       }
     } catch {}
 
-    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p>${guest ? `<aside class="notice"><strong>Fiktivní host · ${escapeHtml(guest.title)}</strong><p>${escapeHtml(guest.description)}</p></aside>` : ""}<h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
+    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p>${guest ? `<aside class="notice"><strong>Fiktivní host · ${escapeHtml(guest.title)}</strong><p>${escapeHtml(guest.description)}</p></aside>` : ""}<details><summary>Historie kol</summary><ol>${(game.history??[]).map(row=>`<li>Kolo ${row.round} · ${escapeHtml(row.judge)} · zachráněn ${escapeHtml(roleInfo(row.winner,game.setup).name)}</li>`).join("")}</ol></details><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
     board = celebrate(root,cast,reducedMotion());
     if(musical) playScore(true);
     bindAction('[data-action="next"]', "click", () => { if (nextRound(game)) renderGame(); });
@@ -243,8 +284,11 @@ export function createUI(root, handlers) {
   }
   function pause() {
     clearBoard();
-    root.innerHTML = '<section class="screen panel handoff"><h2>Partie je pozastavená</h2><button class="btn btn--primary" data-action="resume">Pokračovat</button><button class="btn" data-action="menu">Do menu</button></section>';
+    if(game.debateEnd) {game.debateRemaining=Math.max(0,game.debateEnd-Date.now());delete game.debateEnd;saveMatch(game);}
+    root.innerHTML = '<section class="screen panel handoff"><h2>Partie je pozastavená</h2><button class="btn btn--primary" data-action="resume">Pokračovat</button><button class="btn" data-action="menu">Do menu</button><button class="btn" data-action="end">Ukončit partii</button></section>';
+    bindAction('[data-action="end"]', "click",()=>{if(confirm("Ukončit rozehranou partii a odstranit její uložení?")) {localStorage.removeItem("tramvajHruzy.match.v1");menu();}});
     bindAction('[data-action="resume"]', "click", () => {
+      if(game.debateRemaining!=null) {game.debateEnd=Date.now()+game.debateRemaining;delete game.debateRemaining;}
       if (game.activeRole && game.category !== "result") {
         game.pendingRole = game.activeRole;
         game.activeRole = null;

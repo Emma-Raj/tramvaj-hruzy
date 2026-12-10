@@ -313,7 +313,12 @@ export function createWorld(container, cards, onSelect, interaction) {
         if (item.material) materials.add(item.material);
       });
       for (const geometry of geometries) geometry.dispose();
-      for (const material of materials) material.dispose();
+      const textures = new Set();
+      for (const material of materials) {
+        for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
+        material.dispose();
+      }
+      for (const texture of textures) texture.dispose();
       sun.shadow.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

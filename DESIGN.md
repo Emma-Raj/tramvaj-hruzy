@@ -74,3 +74,7 @@ Mimozemšťan používá stejnou procedurální strukturu plastelíny jako retro
 ## D4 · Textoví hosté
 
 Volitelní hosté se zobrazují na výsledcích mezi koly jako fiktivní komentátoři s textem ze stávající databáze. Výchozí volba je vypnutá. Nové motivy karet využívají dosavadní modely a portrétní systém.
+
+## RC1 · Atmosféra a ovládání
+
+Tři hlasitosti oddělují hudbu, přírodu a efekty. Zvuk vzniká po uživatelském gestu. Přechody obrazovek ukončují atmosféru a výsledková hudba přebírá jedinou hudební stopu. Jemně zvýšený reliéf stávajících matných materiálů zachovává modely a kompozici. Rozsáhlé úpravy krajiny a výměna všech materiálů jsou odložené do posouzení výkonu na školním počítači.

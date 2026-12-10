@@ -93,3 +93,9 @@ Aktualizováno přesně dvacet zadaných ID. Zbývajících 120 položek je shod
 Bonusové osobnosti dříve byly jen daty. Nyní lze v Nastavení zapnout náhodného fiktivního hosta mezi koly. Host je doprovodný text podle původní databáze, ukládá se s výsledkem kola a nepřidává body ani karty. Při dalším kole se uvolní pro nový výběr. Při nedostupnosti bonusových dat se zobrazí běžné výsledky.
 
 Ověřeno přesných dvacet změn proti původnímu JSON, zachování ostatních položek, integrita databáze a regresní testy celé partie. Přidán test výběru hostů včetně dostupnosti Ewy Farné a Petra Pavla.
+
+## Release Candidate 1 · D5 a E
+
+Doplněna syntéza hudby menu, přírodních tónů, kroků a ovládacích efektů. Nastavení tří hlasitostí přetrvává mezi návštěvami. Debata má volitelný časovač, pauza uchovává jeho zbytek. Rozhodčí může potvrzením opravit trestné body. Výsledky mají historii kol a místní archiv dokončených partií s identifikátorem proti duplicitám. Ukončení přes pauzu vyžaduje potvrzení.
+
+Automatická sada ověřuje i archiv. Prohlížečové testy zahrnují WebGL film, přeskakování, obnovu výsledků, omezený pohyb a přechod kola. Samostatně ověřena persistence hlasitostí a časovače a šířka Nastavení při 390 px. Subjektivní kvalita zvuku na reproduktorech, fyzické dotykové zařízení a výkon školního počítače čekají na přejímku. RC1 čeká na schválení, rozsáhlý redesign je odložen.

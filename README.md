@@ -27,3 +27,28 @@ npm test
 Projekt je statický a lze jej nasadit přes GitHub Pages přímo z hlavní větve.
 
 Podrobnosti jsou v souborech [PLAN.md](PLAN.md), [RULES.md](RULES.md), [DESIGN.md](DESIGN.md) a [PROGRESS.md](PROGRESS.md).
+
+## Release Candidate 1
+
+RC1 spojuje D5 a E a čeká na praktické schválení. Hudba menu, přírodní atmosféra, kroky, výběr karty a výsledková sekvence využívají původní syntézu Web Audio. První kliknutí povolí zvuk podle pravidel prohlížeče. V Nastavení se ukládají samostatné hlasitosti hudby, prostředí a efektů, volitelní hosté, omezený pohyb a délka debaty.
+
+Rozhodčí má při svém tahu rozbalovací správu pro potvrzenou opravu skóre. Pauza nabízí potvrzené ukončení partie. Výsledky obsahují historii kol a Statistiky místní archiv nejvýše 40 dokončených partií. Nová hra vyžaduje potvrzení při nahrazení uložené partie.
+
+### Rozdíly a omezení
+
+Karty i výtvarné modely jsou původní. Digitální hra vede tahy postupně na sdíleném zařízení. Týmový režim a fiktivní hosté jsou vlastní volitelné varianty. Hosté neovlivňují body. Prostor na stanovišti nemá vliv na výsledek. Soukromí zajišťují předávací obrazovky, nikoli ochrana proti čtení místního úložiště v nástrojích pro vývojáře.
+
+Uložené starší partie zachovávají tehdejší texty karet. Archiv obsahuje partie dokončené touto verzí. Starší kola bez historie nelze zpětně rekonstruovat. Pro 3D je potřeba WebGL 2 a dostupné CDN. Výkon závisí na zařízení. Při chybě vykreslení zůstávají textové informace a ovládání. Hudba je jednoduchá procedurální instrumentální smyčka, nikoli nahraná skladba.
+
+### AI a licence prostředků
+
+AI pomáhala s programováním, návrhem obsahu, procedurálních modelů, testováním a dokumentací. Úvodní ilustrace vznikla generováním obrázku. Hudba i efekty jsou procedurální a používají Web Audio. Three.js 0.170.0 a jeho doplňky používají licenci MIT (https://github.com/mrdoob/three.js/blob/r170/LICENSE). Typografie využívá systémové fonty. Projekt neobsahuje komerční databázi ani grafické podklady původní hry. Pravidla vycházejí z citované příručky v RULES.md.
+
+### Ruční přejímka RC1
+
+- [ ] Odehrát celou klasickou partii a ověřit rotaci a konečné pořadí.
+- [ ] Vyzkoušet pevné týmy, hosty, časovač a opravu skóre.
+- [ ] Obnovit stránku uprostřed tahu i filmu a porovnat body.
+- [ ] Vyzkoušet zvuk a všechny hlasitosti na skutečných reproduktorech.
+- [ ] Ověřit plynulost 3D a názvy postav na školním počítači.
+- [ ] Odehrát kolo na telefonu dotykem.

@@ -18,7 +18,7 @@ stamp.needsUpdate = true;
 const materials = new Map();
 function clay(color) {
   if (!materials.has(color)) materials.set(color, new T.MeshStandardMaterial({
-    color, roughness: .96, bumpMap: stamp, bumpScale: .011
+    color, roughness: .99, bumpMap: stamp, bumpScale: .016
   }));
   return materials.get(color);
 }
