@@ -49,3 +49,7 @@ Automatické umísťování, dvacet figur, náhledy, obal hry i obrazovka s trof
 ## D3 · Připraveno ke schválení
 
 Společné odhalení výsledku nyní přehrává film a oslavu. Schvalování zahrnuje také nový portrét mimozemšťana, čitelnost vítězných figurek a zvuk obou částí sekvence.
+
+## D4 · Obsah karet a hosté
+
+Nahrazeno deset pozitivních a deset negativních karet podle schváleného zadání. Náhodné bonusové osobnosti lze zapnout v Nastavení.

@@ -42,6 +42,7 @@ export function revealResult(game) {
 
 export function nextRound(game) {
   if (game.category !== "result" || game.round >= game.match.total) return false;
+  delete game.guest;
   game.round++;
   game.setup = roundSetup(game.setup, game.match, game.round);
   dealRound(game);

@@ -70,3 +70,7 @@ Po tajné volbě rozhodčího oba týmy společně spustí odhalení. Kamera dev
 Na pódiu stojí modelovaná trofej vedle postav zahraných na zachráněnou kolej. Figurky přešlapují za krátké původní vítězné melodie. V posledním kole titulek zobrazuje celkové vítěze podle trestných bodů, zatímco popisek označuje zachráněnou kolej posledního kola. Při omezeném pohybu hra přejde rovnou ke statickému pódiu. Hudbu a zvonek vytváří místní syntéza Web Audio. Volbu ztlumení si prohlížeč pamatuje.
 
 Mimozemšťan používá stejnou procedurální strukturu plastelíny jako retro robot. Má prstencový límec, dvojici nádrží a odznak s hvězdnou mapou. Kartička používá stejný model s portrétním nasvícením.
+
+## D4 · Textoví hosté
+
+Volitelní hosté se zobrazují na výsledcích mezi koly jako fiktivní komentátoři s textem ze stávající databáze. Výchozí volba je vypnutá. Nové motivy karet využívají dosavadní modely a portrétní systém.

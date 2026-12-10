@@ -85,3 +85,11 @@ Model `robot` má nové tělo, kloubové nohy, žebrované rukávy a ladicí pan
 Dokončena návaznost mezi potvrzenou tajnou volbou, neutrálním předáním, devítisekundovým záběrem tramvaje a výsledky. Společný klik nejprve uloží vyhodnocené kolo se skóre. Film už do herního stavu nezapisuje. Při obnovení uložené partie se otevřou výsledky. Oslava použije skutečné postavy zachráněné koleje, jejich názvy a aktuální pořadí hráčů či týmů.
 
 Regresní sada zahrnuje opakované odhalení, obnovení po odhalení a přechod do dalšího kola. V Chromiu jsme prověřili tajnost předání, přehrání, přeskočení, obnovení během filmu a omezení pohybu. Obě skladby jsme navíc vykreslili do zvukového bufferu a ověřili nulový signál při ztlumení. Snímky pro vizuální schválení jsou v [příloze D3](docs/d3/README.md).
+
+## D4 · Dokončeno
+
+Aktualizováno přesně dvacet zadaných ID. Zbývajících 120 položek je shodných s předchozí verzí, databáze má 140 unikátních položek. Modely byly přiřazeny existujícím profesím a siluetám, miminko používá stávající model dítěte. Rozdávání nadále používá běžně zamíchané kategorie.
+
+Bonusové osobnosti dříve byly jen daty. Nyní lze v Nastavení zapnout náhodného fiktivního hosta mezi koly. Host je doprovodný text podle původní databáze, ukládá se s výsledkem kola a nepřidává body ani karty. Při dalším kole se uvolní pro nový výběr. Při nedostupnosti bonusových dat se zobrazí běžné výsledky.
+
+Ověřeno přesných dvacet změn proti původnímu JSON, zachování ostatních položek, integrita databáze a regresní testy celé partie. Přidán test výběru hostů včetně dostupnosti Ewy Farné a Petra Pavla.

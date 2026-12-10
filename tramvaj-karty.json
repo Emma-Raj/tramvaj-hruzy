@@ -9,8 +9,8 @@
   {
     "id": "positive_002",
     "category": "positive",
-    "title": "Lékařka na kole",
-    "description": "Provozuje bezplatnou poradnu v odlehlých vesnicích.",
+    "title": "Lékařka bez hranic",
+    "description": "Zachránila stovky životů a zdarma léčí nejchudší pacienty.",
     "model": "doctor"
   },
   {
@@ -37,8 +37,8 @@
   {
     "id": "positive_006",
     "category": "positive",
-    "title": "Zachránce koťat",
-    "description": "Pomáhá zvířatům, která uvízla na stromech.",
+    "title": "Statečný hasič",
+    "description": "Během své kariéry zachránil desítky rodin.",
     "model": "firefighter"
   },
   {
@@ -72,8 +72,8 @@
   {
     "id": "positive_011",
     "category": "positive",
-    "title": "Babička s buchtami",
-    "description": "Peče buchty pro lidi, kteří tráví svátky sami.",
+    "title": "Obětavá babička",
+    "description": "Vychovala dvanáct osiřelých dětí.",
     "model": "grandmother"
   },
   {
@@ -107,8 +107,8 @@
   {
     "id": "positive_016",
     "category": "positive",
-    "title": "Detektiv ztracených klíčů",
-    "description": "Najde klíče, i když jsou v kapse jejich majitele.",
+    "title": "Spravedlivý detektiv",
+    "description": "Pomohl osvobodit desítky neprávem odsouzených lidí.",
     "model": "detective"
   },
   {
@@ -128,8 +128,8 @@
   {
     "id": "positive_019",
     "category": "positive",
-    "title": "Pes s navigací",
-    "description": "Pomáhá turistům najít cestu domů.",
+    "title": "Věrný záchranářský pes",
+    "description": "Pomohl najít desítky pohřešovaných osob.",
     "model": "dog"
   },
   {
@@ -142,8 +142,8 @@
   {
     "id": "positive_021",
     "category": "positive",
-    "title": "Výzkumnice ticha",
-    "description": "Vymyslela tišší vysavač pro celé sousedství.",
+    "title": "Geniální vědkyně",
+    "description": "Objevila lék na dosud nevyléčitelnou nemoc.",
     "model": "scientist"
   },
   {
@@ -170,8 +170,8 @@
   {
     "id": "positive_025",
     "category": "positive",
-    "title": "Pěstitel obřích jahod",
-    "description": "Rozdává úrodu sousedům a školám.",
+    "title": "Farmář s velkým srdcem",
+    "description": "Ze své úrody každý rok živí stovky hladovějících rodin.",
     "model": "farmer"
   },
   {
@@ -205,8 +205,8 @@
   {
     "id": "positive_030",
     "category": "positive",
-    "title": "Mistr omluv",
-    "description": "Umí urovnat hádku o poslední kousek dortu.",
+    "title": "Mírotvůrce",
+    "description": "Dokázal ukončit dlouholetý konflikt mezi dvěma národy.",
     "model": "man"
   },
   {
@@ -226,8 +226,8 @@
   {
     "id": "positive_033",
     "category": "positive",
-    "title": "Vynálezce záložek",
-    "description": "Vyrábí záložky pro všechny čtenáře ve škole.",
+    "title": "Malé miminko",
+    "description": "Právě přišlo na svět a celý život má před sebou.",
     "model": "child"
   },
   {
@@ -261,8 +261,8 @@
   {
     "id": "positive_038",
     "category": "positive",
-    "title": "Návštěvník s recepty",
-    "description": "Přivezl recept na čokoládu, která se neroztéká.",
+    "title": "Mimozemský génius",
+    "description": "Přináší technologii, která může vyřešit světový nedostatek pitné vody.",
     "model": "alien"
   },
   {
@@ -282,8 +282,8 @@
   {
     "id": "negative_001",
     "category": "negative",
-    "title": "Kráječ front",
-    "description": "Vždy se nenápadně postaví před ostatní.",
+    "title": "Chamtivý obchodník",
+    "description": "Vydělává na nedostatku potravin během humanitárních krizí.",
     "model": "man"
   },
   {
@@ -401,22 +401,22 @@
   {
     "id": "negative_018",
     "category": "negative",
-    "title": "Kapitán zpoždění",
-    "description": "Na každou schůzku dorazí přesně o dvacet minut později.",
-    "model": "superhero"
+    "title": "Budoucí diktátor",
+    "description": "V budoucnosti připraví miliony lidí o svobodu.",
+    "model": "man"
   },
   {
     "id": "negative_019",
     "category": "negative",
-    "title": "Mistr hlasitých videí",
-    "description": "Pouští si videa v autobuse bez sluchátek.",
+    "title": "Falešný dobrodinec",
+    "description": "Ukradl miliony určené na pomoc chudým dětem.",
     "model": "man"
   },
   {
     "id": "negative_020",
     "category": "negative",
-    "title": "Sběratelka výmluv",
-    "description": "Na každou nesplněnou povinnost má novou výmluvu.",
+    "title": "Bezohledná podnikatelka",
+    "description": "Využívá dětskou práci, aby zvýšila své zisky.",
     "model": "woman"
   },
   {
@@ -429,8 +429,8 @@
   {
     "id": "negative_022",
     "category": "negative",
-    "title": "Vynálezkyně zamotaných kabelů",
-    "description": "Navrhla kabel, který se zamotá už při rozbalování.",
+    "title": "Podvodná vědkyně",
+    "description": "Zfalšovala výsledky důležitého lékařského výzkumu.",
     "model": "scientist"
   },
   {
@@ -450,8 +450,8 @@
   {
     "id": "negative_025",
     "category": "negative",
-    "title": "Mimozemský turista",
-    "description": "Zanechává všude recenze s jednou hvězdičkou.",
+    "title": "Mimozemský dobyvatel",
+    "description": "Chce zotročit obyvatele Země.",
     "model": "alien"
   },
   {
@@ -478,15 +478,15 @@
   {
     "id": "negative_029",
     "category": "negative",
-    "title": "Prodejce křivých okurek",
-    "description": "Účtuje příplatek za každou rovnou okurku.",
+    "title": "Bezohledný farmář",
+    "description": "Dlouhodobě zanedbává a krutě zachází se svými zvířaty.",
     "model": "farmer"
   },
   {
     "id": "negative_030",
     "category": "negative",
-    "title": "Detektiv bez diskrétnosti",
-    "description": "Hlasitě oznamuje, kdo komu připravuje překvapení.",
+    "title": "Zkorumpovaný detektiv",
+    "description": "Vědomě nechává odsoudit nevinné lidi.",
     "model": "detective"
   },
   {
@@ -506,9 +506,9 @@
   {
     "id": "negative_033",
     "category": "negative",
-    "title": "Mistr nedočtených zpráv",
-    "description": "Odpovídá na první slovo a zbytek ignoruje.",
-    "model": "man"
+    "title": "Zkorumpovaný lékař",
+    "description": "Odmítá potřebné pacienty, pokud mu nezaplatí úplatek.",
+    "model": "doctor"
   },
   {
     "id": "negative_034",
@@ -541,8 +541,8 @@
   {
     "id": "negative_038",
     "category": "negative",
-    "title": "Automat na nesmyslná hesla",
-    "description": "Nutí každého měnit heslo každé tři minuty.",
+    "title": "Robot ničící budoucnost",
+    "description": "Jeho cílem je připravit lidstvo o veškerou svobodu.",
     "model": "robot"
   },
   {

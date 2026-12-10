@@ -1,3 +1,4 @@
+import { randomGuest } from "./guests.js";
 import { ROLES, getRoleView, revealPendingRole } from "./game.js";
 import { MODES, validateSetup } from "./players.js";
 import { loadSetup, saveSetup } from "./storage.js";
@@ -15,6 +16,8 @@ const roleInfo = (role, setup) => ({
 })[role];
 export function createUI(root, handlers) {
   let game = null;
+  let guestCards = [];
+  fetch(new URL("../tramvaj-karty.json",import.meta.url),{cache:"no-cache"}).then(r=>r.json()).then(cards=>{ guestCards=cards.filter(c=>c.category==="bonus"); }).catch(()=>{});
   let board;
   let arriving = null;
   function clearBoard() {
@@ -68,10 +71,13 @@ export function createUI(root, handlers) {
     const settings = type === "settings";
     const saved = loadMatch();
     const content = settings
-      ? '<label class="motion-option"><input type="checkbox" name="motion"> Omezit pohyb figurek a krajiny</label><p>Systémová předvolba omezeného pohybu má vždy přednost.</p><p role="status"></p>'
+      ? '<label class="motion-option"><input type="checkbox" name="guests"> Náhodní fiktivní hosté mezi koly</label><label class="motion-option"><input type="checkbox" name="motion"> Omezit pohyb figurek a krajiny</label><p>Systémová předvolba omezeného pohybu má vždy přednost.</p><p role="status"></p>'
       : saved ? `<p>Poslední uložená partie · kolo ${saved.round} z ${saved.match.total}</p>${scoreList(saved)}` : "<p>Po zahájení první partie zde uvidíte její průběžné skóre.</p>";
     root.innerHTML = `<section class="screen panel"><h2>${settings ? "Nastavení" : "Statistiky"}</h2>${content}<button class="btn btn--quiet" data-action="back">Zpět do menu</button></section>`;
     if (settings) {
+      const guests = root.querySelector("[name=guests]");
+      try { guests.checked=localStorage.getItem("tramvajHruzy.guests")==="true"; } catch {}
+      guests.onchange=()=>{try {localStorage.setItem("tramvajHruzy.guests",String(guests.checked));} catch {}};
       const field = root.querySelector("[name=motion]");
       field.checked = reducedMotion();
       field.onchange = () => {
@@ -192,7 +198,16 @@ export function createUI(root, handlers) {
     const winners = ranking.filter(row => row.points === ranking[0].points).map(row => escapeHtml(row.name)).join(", ");
     const team = escapeHtml(roleInfo(game.result, game.setup).name);
     const cast = game.publicTracks[game.result];
-    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
+    let guest = null;
+    try {
+      if (!final && localStorage.getItem("tramvajHruzy.guests") === "true") {
+        game.guest ??= randomGuest(guestCards);
+        saveMatch(game);
+        guest = game.guest;
+      }
+    } catch {}
+
+    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p>${guest ? `<aside class="notice"><strong>Fiktivní host · ${escapeHtml(guest.title)}</strong><p>${escapeHtml(guest.description)}</p></aside>` : ""}<h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
     board = celebrate(root,cast,reducedMotion());
     if(musical) playScore(true);
     bindAction('[data-action="next"]', "click", () => { if (nextRound(game)) renderGame(); });
