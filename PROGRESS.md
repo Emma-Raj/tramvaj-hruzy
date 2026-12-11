@@ -129,3 +129,15 @@ Kontrola zahrnovala 22 automatických testů a čtyřkolovou partii přes rozhra
 Kliknutí nebo klepnutí na model na herní ploše spustí dvojité zazvonění, krátké rozsvícení světel a zhoupnutí vozu. Zvuk používá hlasitost efektů a hlavní ztlumení. Při omezení pohybu zůstávají světla a zvuk. Tažení kamery a vícedotykové přiblížení jsou oddělené od klepnutí. Film má vlastní ovládání tramvaje.
 
 Interakci sdílejí všechna čtyři dostupná roční období. Volba náhodného prostředí vybírá jedno z nich. Samostatné páté prostředí zatím v hlavní větvi není.
+
+## Release Candidate 5 – Prague Clay City & Audio Polish
+
+1. Všech 40 modifikátorů má podle významu přidělený jeden z deseti původních reliéfů. Nabídka, Kolekce i detail figurky čtou stejné přiřazení podle ID. Funguje také pro dříve uložené karty.
+2. Změna vybrané karty přehraje krátké lupnutí. Další klepnutí na stejnou kartu zvuk neopakuje. Výsledková skladba má 13 sekund, gradaci s bubnem a podkres pod otázkou. Začíná při společném odhalení. Vítězná skladba a potlesk navazují po krátké pauze.
+3. Praha je pátým prostředím v nastavení partie, v obecném Nastavení i na herní ploše. Používá sdílené figurky, koleje a interaktivní tramvaj. Přepnutí kulisy zachová kameru i herní stav. Zvonění a holubí vrkání patří k hlasitosti prostředí.
+
+Prošlo 23 automatických testů. V Chromiu jsme ověřili všech 40 obrázků, výběr karty, aplikování modifikátoru, detail postavy, střídání všech pěti prostředí, obnovu partie a výsledkovou sekvenci včetně bodování. Emulované mobilní zobrazení pokrylo i dotykové otáčení kamery. V prohlížečovém jádře WebKit s profilem iPhonu se při výběru naplánoval právě jeden zvuk i při opakovaném klepnutí na tutéž kartu.
+
+Pro srovnatelný záběr Prahy bez figurek vykázal Three.js přibližně 209 tisíc trojúhelníků ve standardním režimu a 139 tisíc v úsporném režimu. Plynulost a poslech na fyzickém iPhonu a školním počítači zbývá posoudit na skutečném zařízení.
+
+[Skutečné snímky RC5](docs/rc5/README.md)

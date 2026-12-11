@@ -4,7 +4,8 @@ out=Path(__file__).resolve().parent;sr=24000;rng=np.random.default_rng(42)
 def save(name,a):
  a=np.tanh(a);a*=.88/max(.88,np.max(np.abs(a)))
  with wave.open('/tmp/rc2.wav','wb') as w:w.setparams((2,2,sr,0,'NONE',''));w.writeframes((a*32767).astype('<i2').tobytes())
- subprocess.run(['ffmpeg','-loglevel','error','-y','-i','/tmp/rc2.wav','-c:a','libvorbis','-q:a','3',str(out/(name+'.ogg'))],check=True)
+ codec,ext=(['-c:a','aac','-b:a','96k','-movflags','+faststart'],'.m4a') if name=='suspense' else (['-c:a','libvorbis','-q:a','3'],'.ogg')
+ subprocess.run(['ffmpeg','-loglevel','error','-y','-i','/tmp/rc2.wav',*codec,str(out/(name+ext))],check=True)
 def tone(a,start,dur,midi,gain,kind,pan=0):
  n=min(int(dur*sr),len(a)-int(start*sr))
  if n<=0:return

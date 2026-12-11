@@ -2,7 +2,15 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
-## Release Candidate 4 – Ultimate Clay Design
+## Release Candidate 5 – Prague Clay City & Audio Polish
+
+V **Nová hra → Prostředí** vyberte **Praha**. Na ploše ji zapíná také tlačítko s věží vedle čtyř sezon. Město má původní zvukovou smyčku vzdálených zvonů a holubů, hlasitost se řídí posuvníkem **Prostředí**.
+
+Všech 40 modifikátorů používá jeden z deseti původních plastelínových symbolů. Stejný symbol uvidíte v Kolekci, při rozdání i po klepnutí na upravenou figurku. Výběr karty krátce lupne, potvrzení má vlastní tón. Hudba výsledku graduje i pod plastelínovou otázkou.
+
+[Snímky Prahy a kartiček v RC5](docs/rc5/README.md)
+
+## Hratelnost
 
 Hlavní hra obsahuje klasickou partii a režim pevných týmů, soukromé předávací obrazovky, průběžné ukládání a výsledky. Vyberte kartu a potvrďte ji. Hra umístí figurku podle pravidel, u modifikátoru vyberte cílovou postavu. Na kartách i na kolejích se používá stejných 32 herních modelů. Kolekce obsahuje 40 pozitivních karet, 40 negativních, 40 modifikátorů a 11 fiktivních hostů. Každý host má vlastní portrét a krátké gesto.
 

@@ -213,6 +213,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     decorations.clear();
     const season = resolveTheme(value);
     meadow.visible=season!=="prague";
+    scene.fog.far=season==="prague" ? 61 : 44;
     if(season==="prague") {
       scene.background.setHex(0xc9dfe0);
       scene.fog.color.setHex(0xe4d8c6);

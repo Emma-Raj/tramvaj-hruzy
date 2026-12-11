@@ -29,7 +29,7 @@ function cobbles() {
 }
 
 export function addPrague(group,low) {
-  const block=thumbPressed(new RoundedBoxGeometry(1,1,1,2,.095));
+  const block=thumbPressed(new RoundedBoxGeometry(1,1,1,low?1:2,.095));
   const bead=new T.SphereGeometry(.5,12,10);
   const roof=profile([[-.54,0],[0,.60],[.54,0]]);
   const gable=profile([[-.5,0],[-.50,.14],[-.35,.17],[-.32,.37],[-.17,.40],[0,.64],[.18,.40],[.32,.37],[.36,.17],[.50,.14],[.5,0]]);

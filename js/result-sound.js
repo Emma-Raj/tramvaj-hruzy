@@ -81,13 +81,21 @@ export function effect(kind) {
 }
 const tracks=new Map();
 let musicName="";
+function mediaTrack(name) {
+  if (!tracks.has(name)) {
+    const file = name + (name==="suspense" ? ".m4a" : ".ogg");
+    const audio = new Audio();
+    audio.preload = name==="suspense" ? "auto" : "none";
+    audio.src = new URL("../assets/sounds/"+file,import.meta.url);
+    tracks.set(name,audio);
+  }
+  return tracks.get(name);
+}
+export function prepareRevealMusic() { mediaTrack("suspense"); }
 function playTrack(name,loop) {
   if(!context)return;
-  let audio=tracks.get(name);
-  if(!audio) {
-    audio=new Audio(new URL("../assets/sounds/"+name+".ogg",import.meta.url));
-    audio.preload="none";tracks.set(name,audio);
-  }
+  const audio=mediaTrack(name);
+  audio.muted=muted;
   audio.loop=loop;
   audio.playbackRate=1;
   audio.volume=muted?0:Math.min(1,levels[["birds","prague"].includes(name)?"environment":name==="applause"?"effects":"music"]*.65);
@@ -95,7 +103,7 @@ function playTrack(name,loop) {
   audio.play().catch(()=>{});
 }
 function updateTracks() {
-  tracks.forEach((a,name)=>{a.volume=muted?0:Math.min(1,levels[["birds","prague"].includes(name)?"environment":name==="applause"?"effects":"music"]*.65);});
+  tracks.forEach((a,name)=>{a.muted=muted;a.volume=muted?0:Math.min(1,levels[["birds","prague"].includes(name)?"environment":name==="applause"?"effects":"music"]*.65);});
 }
 export function atmosphere(mode) {
   const name=mode==="menu"?"menu":["nature","prague"].includes(mode)?mode:"";

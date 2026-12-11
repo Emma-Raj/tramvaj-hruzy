@@ -13,7 +13,7 @@ import { loadSetup, saveSetup } from "./storage.js";
 import { decide, endDebate, PHASES, figures, playCard, SLOTS, TEAMS } from "./demo.js";
 import { activePlayer, loadMatch, nextRound, revealResult, saveMatch } from "./match.js";
 import { showFilm, celebrate } from "./finale.js";
-import { unlockSound, playScore, soundButton } from "./result-sound.js";
+import { prepareRevealMusic, unlockSound, playScore, soundButton } from "./result-sound.js";
 import { mountBoard } from "./board.js";
 import { reducedMotion, saveMotion } from "./settings.js";
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
@@ -331,6 +331,7 @@ export function createUI(root, handlers) {
     bindAction('[data-action="menu"]', "click", menu);
   }
   function revealScreen() {
+    prepareRevealMusic();
     root.innerHTML = '<section class="screen panel handoff"><h2>Předejte počítač oběma týmům</h2><p>Až budou oba týmy připravené, společně odhalte výsledek.</p><button class="btn btn--primary" data-action="result">Odhalit výsledek</button><button class="btn" data-sound></button><button class="btn" data-action="correct">Vrátit volbu rozhodčímu</button><button class="btn" data-action="menu">Do menu</button></section>';
     soundButton(root.querySelector("[data-sound]"));
     bindAction('[data-action="result"]', "click", () => {

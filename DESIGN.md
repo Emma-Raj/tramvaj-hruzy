@@ -98,3 +98,9 @@ Jemná opakovatelná textura povrchu propojuje hlavní nabídku, dialogy a ovlá
 Ve scéně i na kartách vycházejí figurky z modulárních kostýmů a rekvizit. Mezi novými znaky profesí jsou soudcovský talár, mechanikův klíč a hudebníkova kytara. Portréty hostů používají čtyři vykreslené pózy v jediném souboru WebP na hosta. Kolekce si tento soubor vyžádá při spuštění gesta. Při omezení pohybu ponechá statický portrét.
 
 [Srovnání obrazovek, modelů a hostů](docs/rc4/README.md)
+
+## Release Candidate 5
+
+Historická Praha používá společnou kolejovou plochu. Domy skládáme z opakovaných omítek, oblouků, říms, střech, vikýřů a květinových truhlíků. Okenní díly a ozdoby stejné barvy vykresluje Three.js ve skupinách instancí. V pozadí stojí palác, katedrální věže a měděná kupole. Úsporná varianta omezuje zaoblení, vikýře, květiny, holuby a stíny.
+
+Symboly na modifikátorech jsou předem vykreslené reliéfy. Světlo a kontaktní stínování se počítají z výšky jednotlivých vrstev. Zdroj obrázků je v `assets/modifiers/sculpt.py`, přiřazení podle stabilních ID v `js/modifiers.js`. Na telefonu se načítají malé obrázky WebP.

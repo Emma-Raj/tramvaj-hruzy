@@ -71,3 +71,7 @@ Vizuální doladění ovládání a tramvaje, třináctisekundové odhalení, p�
 ## Release Candidate 4 – Ultimate Clay Design
 
 Společné plastelínové ovládání, stop-motion odhalení, kontrola přiřazení modelů a finální sada hostů jsou připravené k vizuálnímu schválení. Přejímka na školním počítači zahrnuje čitelnost ovládání, plynulost filmové sekvence a hlasitost výsledku.
+
+## Release Candidate 5 – Praha a zvuk
+
+Dokončeny tři etapy: reliéfní symboly, zvuk výběru a delší výsledková gradace, integrace Prahy. Praktická přejímka na školním počítači a na iPhonu se zaměří na plynulost při otáčení kamery a slyšitelnost efektů ve třídě.
