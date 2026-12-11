@@ -19,12 +19,12 @@ export function soundButton(button) {
 export function unlockSound() {
   try {
     if (!context) {
-      context = new AudioContext();
+      context = new (window.AudioContext || window.webkitAudioContext)();
       volume = context.createGain();
       volume.gain.value = muted ? 0 : .55;
       volume.connect(context.destination);
     }
-    if (context.state === "suspended") context.resume().catch(() => {});
+    if (["suspended","interrupted"].includes(context.state)) context.resume().catch(() => {});
   } catch { /* Silent playback when audio is unavailable. */ }
 }
 export function stopScore() {
@@ -50,10 +50,11 @@ export function setLevel(channel,value) {
   if(phrase) phrase.gain.setTargetAtTime(levels.music,context.currentTime,.03);
 }
 let ambientTimer,ambientBus,ambientMode="",step=0;
-function note(bus,hz,length,gain,type="sine",delay=0) {
+function note(bus,hz,length,gain,type="sine",delay=0,endHz=hz) {
   if(!context||!bus)return;
   const o=context.createOscillator(),g=context.createGain(),t=context.currentTime+delay;
   o.type=type;o.frequency.setValueAtTime(hz,t);
+  if(endHz!==hz)o.frequency.exponentialRampToValueAtTime(endHz,t+length);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,gain),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+length);
   o.connect(g).connect(bus);o.start(t);o.stop(t+length+.02);
   o.onended=()=>{o.disconnect();g.disconnect();};
@@ -67,6 +68,11 @@ export function effect(kind) {
   if(!context)return;
   const bus=context.createGain();bus.connect(volume);
   const gain=levels.effects*.12;
+  if(kind==="card"){
+    note(bus,540,.095,gain*.85,"sine",0,165);
+    setTimeout(()=>bus.disconnect(),160);
+    return;
+  }
   const pitch={click:480,select:660,confirm:784,modifier:523,step:130,bell:988,dog:180,robot:880,alien:1320}[kind]??480;
   note(bus,pitch,kind==="bell"?.65:.14,gain,"triangle");
   if(kind==="confirm"||kind==="modifier")note(bus,pitch*1.5,.20,gain,"sine",.09);
@@ -83,16 +89,16 @@ function playTrack(name,loop) {
     audio.preload="none";tracks.set(name,audio);
   }
   audio.loop=loop;
-  audio.playbackRate=name==="suspense" ? .92 : 1;
-  audio.volume=muted?0:Math.min(1,levels[name==="birds"?"environment":name==="applause"?"effects":"music"]*.65);
+  audio.playbackRate=1;
+  audio.volume=muted?0:Math.min(1,levels[["birds","prague"].includes(name)?"environment":name==="applause"?"effects":"music"]*.65);
   audio.currentTime=0;
   audio.play().catch(()=>{});
 }
 function updateTracks() {
-  tracks.forEach((a,name)=>{a.volume=muted?0:Math.min(1,levels[name==="birds"?"environment":name==="applause"?"effects":"music"]*.65);});
+  tracks.forEach((a,name)=>{a.volume=muted?0:Math.min(1,levels[["birds","prague"].includes(name)?"environment":name==="applause"?"effects":"music"]*.65);});
 }
 export function atmosphere(mode) {
-  const name=mode==="menu"?"menu":mode==="nature"?"nature":"";
+  const name=mode==="menu"?"menu":["nature","prague"].includes(mode)?mode:"";
   if(name===musicName)return;
   tracks.forEach(a=>a.pause());musicName=name;
   if(name)playTrack(name,true);

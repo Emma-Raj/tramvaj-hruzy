@@ -6,3 +6,4 @@ Tyto zvukové soubory a generující skript jsou poskytovány pod CC0 1.0.
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Skript je pouze výrobní podklad, aplikace nepotřebuje Python, NumPy ani FFmpeg. Přehrává komprimované Ogg soubory.
+RC5 prodlužuje původní instrumentální gradaci a přidává původní syntetickou smyčku pražských zvonů a holubů. Obě nahrávky jsou součástí tohoto vydání pod CC0.

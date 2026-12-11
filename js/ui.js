@@ -28,7 +28,7 @@ export function createUI(root, handlers) {
   let board;
   let arriving = null;
   let debateTick;
-  root.addEventListener("click",event=>{if(event.target.closest("button,summary")) {effect("click");if(root.querySelector(".cover"))atmosphere("menu");}});
+  root.addEventListener("click",event=>{if(event.target.closest("button,summary") && !event.target.closest("[data-play]")) {effect("click");if(root.querySelector(".cover"))atmosphere("menu");}});
   function clearBoard() {
     clearInterval(debateTick);
     atmosphere("");
@@ -217,8 +217,11 @@ export function createUI(root, handlers) {
       list.append(row);
     }
     const choices = root.querySelectorAll(".card-choice input");
+    let selection;
     function selectOffer(input) {
-      effect("select");
+      if(selection===input) return;
+      selection=input;
+      effect("card");
       input.checked = true;
       for (const choice of choices) choice.closest(".card").querySelector("button").disabled = !choice.checked;
     }

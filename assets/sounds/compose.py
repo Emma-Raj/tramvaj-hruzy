@@ -15,7 +15,7 @@ def tone(a,start,dur,midi,gain,kind,pan=0):
  v*=np.maximum(env,0)*gain
  a[int(start*sr):int(start*sr)+n]+=np.column_stack((v*(1-pan)*.6,v*(1+pan)*.6))
 for name in ['menu','nature','suspense','victory']:
- dur=24 if name in ['menu','nature'] else 9 if name=='suspense' else 12
+ dur=24 if name in ['menu','nature'] else 13 if name=='suspense' else 12
  a=np.zeros((sr*dur,2));beat=.5
  chords=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]]
  melody=[72,76,79,76,74,72,71,67,69,72,76,79,77,76,74,72]
@@ -26,7 +26,13 @@ for name in ['menu','nature','suspense','victory']:
  if name!='suspense':
   for i in range(int(dur/.5)):tone(a,i*.5,.68,melody[i%16]+(0 if name!='victory' else 5),.09 if name=='nature' else .19,'flute',.22)
  else:
-  for i in range(28):tone(a,.8+i*.27,.5,48+[0,1,7,1][i%4],.08+i*.002,'strings')
+  for i in range(44):tone(a,.8+i*.27,.5,48+[0,1,7,1][i%4],.08+i*.002,'strings')
+  # A muted timpani pulse gathers under the clay title before the final rest.
+  for i in range(20):
+   start=7.35+i*.255
+   t=np.arange(int(.33*sr))/sr
+   drum=np.sin(2*np.pi*(79*t+1.6*(1-np.exp(-21*t))))*np.exp(-13*t)*np.minimum(t/.014,1)
+   j=int(start*sr);a[j:j+len(t)]+=drum[:,None]*(.05+i*.005)
  # Short stereo room reflections
  for delay,g in [(int(.083*sr),.18),(int(.173*sr),.12),(int(.291*sr),.08)]:a[delay:]+=a[:-delay]*g
  a*=np.minimum(np.arange(len(a))/sr/.3,1)[:,None]*np.minimum((len(a)-np.arange(len(a)))/sr/.7,1)[:,None]
@@ -46,3 +52,17 @@ for i in range(35):
  v=np.sin(2*np.pi*(f*t+900*t*t)+.8*np.sin(t*90))*np.sin(np.pi*np.arange(n)/n)**2*.035
  j=int(start*sr);a[j:j+n]+=np.column_stack((v*.7,v))
 save('birds',a)
+
+# Bells over a square, with short pairs of pigeons' coos and room reflections.
+a=np.zeros((sr*24,2))
+for start,pitch in [(3.1,74),(4.5,70),(16,72)]:
+ for multiple,level in [(1,.09),(2.38,.03),(3.1,.015)]:
+  t=np.arange(3*sr)/sr
+  signal=np.sin(2*np.pi*(440*2**((pitch-69)/12))*multiple*t)*np.exp(-1.6*t)*np.minimum(t/.015,1)
+  j=int(start*sr);a[j:j+len(t)]+=signal[:,None]*level*np.array([.7,1])
+for start in [1.2,8.4,11.8,20.5]:
+ for offset in [0,.38]:
+  t=np.arange(int(.34*sr))/sr
+  call=np.sin(2*np.pi*(345*t-60*t*t))*.042*np.sin(np.pi*t/.34)**2
+  j=int((start+offset)*sr);a[j:j+len(t)]+=call[:,None]*np.array([1,.6])
+save('prague',a)

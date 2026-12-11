@@ -44,7 +44,7 @@ export function showFilm(root,onFinish,season) {
         const fade=Math.max(0,Math.min(1,(seconds-7.4)/2.5));
         const step=Math.round(fade*36)/36;
         shade.style.transform=`translateX(${-105+105*step}%) rotate(${-5+5*step}deg)`;
-        if(seconds>=9.9 && !silent) { stopScore(); silent=true; }
+        if(seconds>=12.76 && !silent) { stopScore(); silent=true; }
         if(seconds>=10.55) question.hidden=false;
         last=now;
       }
