@@ -1,3 +1,4 @@
+import { modifierArt } from "./modifiers.js";
 import { showCollection } from "./collection.js";
 import { THEMES, visualSettings, resolveTheme, guestsEnabled } from "./themes.js";
 import { archive, history } from "./archive.js";
@@ -133,7 +134,7 @@ export function createUI(root, handlers) {
         ? figures(game).map(figure => ({ id: figure.id, label: figure.title }))
         : [];
       const category = { positive: "Nevinná postava", negative: "Vinná postava", modifier: "Modifikátor" }[card.category];
-      return `<article class="card card--${card.category}"><label class="card-choice"><input type="radio" name="choice" aria-label="Vybrat kartu ${escapeHtml(card.title)}" value="${escapeHtml(card.id)}"><span>Vybrat kartu</span></label><canvas class="card-preview" width="240" height="216" aria-hidden="true"></canvas><span class="tag">${category}</span>
+      return `<article class="card card--${card.category}"><label class="card-choice"><input type="radio" name="choice" aria-label="Vybrat kartu ${escapeHtml(card.title)}" value="${escapeHtml(card.id)}"><span>Vybrat kartu</span></label>${card.category==="modifier" ? `<img class="card-preview" src="${modifierArt(card.id)}" width="240" height="216" alt="">` : '<canvas class="card-preview" width="240" height="216" aria-hidden="true"></canvas>'}<span class="tag">${category}</span>
         <h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
         <form data-play="${escapeHtml(card.id)}">
           ${card.category === "modifier" ? `<label>Cílová postava <select name="destination" required>
@@ -158,7 +159,7 @@ export function createUI(root, handlers) {
     const actions = root.querySelector(".round-actions");
     function select(card) {
       detail.innerHTML = `<h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
-        ${card.modifiers.map(item => `<p><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.description)}</p>`).join("")}`;
+        ${card.modifiers.map(item => `<p><img class="modifier-detail" src="${modifierArt(item.id)}" alt=""><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.description)}</p>`).join("")}`;
     }
     board = mountBoard(root.querySelector(".live-board"), publicCards, select,
       (getRoleView(game).privateHand ?? []).map((card, i) => ({ card, canvas: root.querySelectorAll(".card-preview")[i] })),

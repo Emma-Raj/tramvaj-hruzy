@@ -53,3 +53,4 @@ input[type=checkbox]{accent-color:#487464;width:1.15em;height:1.15em}
 .film-question span {white-space:nowrap}
 .film-question b {display:inline-block;color:#fff0c8;text-shadow:0 1px #eac39c,0 3px #be8963,0 5px #975b44,1px 7px 4px #59342980;animation:letter-press .42s steps(6,end) backwards;animation-delay:calc(var(--index)*42ms)}
 @keyframes letter-press {from {opacity:0;transform:translateY(.19em) rotate(-5deg) scale(.85);text-shadow:none} to {opacity:1;transform:none}}
+.modifier-detail { width:3.4rem;vertical-align:middle;border-radius:.65rem;margin-right:.65rem }

@@ -11,13 +11,7 @@ export function mountBoard(container, cards, select, previews, arriving, reduced
     world = createWorld(container, cards.map(renderableFigure), select, true, season);
     for (const { card, canvas } of previews) {
       if (card.model) world.preview(modelAppearance(card), canvas);
-      else {
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#79549a";
-        ctx.font = "96px serif";
-        ctx.textAlign = "center";
-        ctx.fillText("✦", canvas.width / 2, canvas.height * .68);
-      }
+
     }
 
     const start = performance.now();

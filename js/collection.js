@@ -1,3 +1,4 @@
+import { modifierArt } from "./modifiers.js";
 import { guestPortrait } from "./guest-card.js";
 import { loadDatabase } from "./database.js";
 
@@ -29,17 +30,11 @@ export async function showCollection(root, back) {
         tag.className="tag";
         tag.textContent=categories[card.category];
         if (card.category === "bonus") article.append(guestPortrait(model));
-        else if (model) {
+        else {
           const image=document.createElement("img");
-          image.src=new URL("../assets/portraits/"+model+".webp",import.meta.url);
+          image.src=card.category==="modifier" ? modifierArt(card.id) : new URL("../assets/portraits/"+model+".webp",import.meta.url);
           image.alt=""; image.loading="lazy"; image.decoding="async"; image.width=240; image.height=216;
           article.append(image);
-        } else {
-          const mark=document.createElement("div");
-          mark.className="collection-mark";
-          mark.setAttribute("aria-hidden","true");
-          mark.textContent=card.category==="bonus" ? "✦" : "↻";
-          article.append(mark);
         }
         article.append(tag,title,description);
         grid.append(article);
