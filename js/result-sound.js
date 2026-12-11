@@ -102,3 +102,19 @@ document.addEventListener("visibilitychange",()=>{
   if(document.hidden)tracks.forEach(a=>a.pause());
   else if(musicName){playTrack(musicName,true);if(musicName==="nature")playTrack("birds",true);}
 });
+
+// A short pair of brass strikes. The board releases its bus when leaving the scene.
+export function playTramBell() {
+  if (muted || !levels.effects) return;
+  unlockSound();
+  if (!context) return;
+  const bus = context.createGain();
+  bus.gain.value = levels.effects;
+  bus.connect(volume);
+  for (const delay of [0,.28]) {
+    note(bus,988,.42,.13,"sine",delay);
+    note(bus,2385,.22,.036,"sine",delay);
+  }
+  const timer = setTimeout(()=>bus.disconnect(),800);
+  return () => { clearTimeout(timer); bus.disconnect(); };
+}

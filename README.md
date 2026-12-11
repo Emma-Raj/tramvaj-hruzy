@@ -6,6 +6,8 @@
 
 Hlavní hra obsahuje klasickou partii a režim pevných týmů, soukromé předávací obrazovky, průběžné ukládání a výsledky. Vyberte kartu a potvrďte ji. Hra umístí figurku podle pravidel, u modifikátoru vyberte cílovou postavu. Na kartách i na kolejích se používá stejných 32 herních modelů. Kolekce obsahuje 40 pozitivních karet, 40 negativních, 40 modifikátorů a 11 fiktivních hostů. Každý host má vlastní portrét a krátké gesto.
 
+Na herní ploše klepněte na červenou tramvaj. Dvakrát zazvoní, rozsvítí světla a zhoupne se. Hlasitost upravíte v Nastavení posuvníkem **Efekty**.
+
 Ve hře alespoň na čtyři kola s povolenými hosty uvidíte v prvních třech přestávkách Ewu Farnou, Filipa Kaletu a Petra Pavla v náhodném pořadí. Další hosté přicházejí bez opakování až do vyčerpání sady. Poslední kolo končí výsledky celé partie.
 
 [Srovnávací snímky RC3 a RC4](docs/rc4/README.md)

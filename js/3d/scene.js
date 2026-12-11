@@ -1,7 +1,7 @@
 import { poseGuest } from "./guest-pose.js";
 import { applySeason } from "./seasons.js";
 import { visualSettings, resolveTheme } from "../themes.js";
-import { effect } from "../result-sound.js";
+import { effect, playTramBell } from "../result-sound.js";
 import { handClay, thumbPressed, lightClayPortrait } from "./hand-clay.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -111,13 +111,16 @@ function addTram(scene) {
       box(0xd3a971,.092,.092,.05,.024,x,.34,z+side*.065);
     }
   }
+  const lamps = handClay(0xffdfa0).clone();
+  lamps.emissive.setHex(0xffc465);
+  lamps.emissiveIntensity = 0;
   for (const end of [-1,1]) {
     const x=end*1.65;
     box(0xedcf9e,.10,.64,1.13,.047,x,1.43,0);
     for (const z of [-.25,.25]) {
       box(0x71928c,.070,.48,.45,.034,x+end*.059,1.44,z);
       box(0xb78949,.13,.28,.28,.060,x,.81,z*1.72);
-      box(0xffdfa0,.084,.19,.19,.040,x+end*.072,.81,z*1.72);
+      box(0xffdfa0,.084,.19,.19,.040,x+end*.072,.81,z*1.72).material = lamps;
     }
     box(0xe5c69c,.16,.12,1.25,.050,x,.58,0);
     box(0xf1ddb5,.073,.105,.29,.034,x+end*.04,1.76,0);
@@ -135,7 +138,7 @@ function addTram(scene) {
   tram.add(bell);
   tram.position.set(-7.3, .09, 0);
   scene.add(tram);
-  return tram;
+  return { tram, lamps };
 }
 
 export function createWorld(container, cards, onSelect, interaction, theme) {
@@ -180,7 +183,8 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   scene.add(sun);
   addMeadow(scene);
   addTracks(scene);
-  const tram = addTram(scene);
+  const { tram, lamps } = addTram(scene);
+  let rangAt = -Infinity, stopBell;
   const landscapes = [];
   scene.traverse(object => {
     if (object.isMesh) landscapes.push([object, object.material]);
@@ -234,6 +238,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     scene.add(character);
     return character;
   });
+  const targets = interaction ? [...characters, tram] : characters;
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const canvas = renderer.domElement;
@@ -254,21 +259,24 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
         return;
       }
       aim(event);
-      const hit = raycaster.intersectObjects(characters, true).find(item => item.object.userData.characterRoot);
-      const card = hit?.object.userData.characterRoot.userData.card;
+      const hit = raycaster.intersectObjects(targets, true)[0];
+      const card = hit?.object.userData.characterRoot?.userData.card;
       for(const figure of characters) {
         const over=figure===hit?.object.userData.characterRoot;
         if(over&&!figure.userData.hover)figure.userData.reaction=performance.now();
         figure.userData.hover=over;
       }
-      tooltip.hidden = !card;
-      if (card) tooltip.textContent = card.description;
+      tooltip.hidden = !hit;
+      if (hit) tooltip.textContent = card ? card.description : "Zazvonit na tramvaj";
     });
     canvas.addEventListener("pointerleave", () => { tooltip.hidden = true;characters.forEach(f=>f.userData.hover=false); });
   }
   canvas.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0) { gesture = null; return; }
     gesture = { x: event.clientX, y: event.clientY };
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (gesture && Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>7) gesture=null;
   });
   canvas.addEventListener("pointercancel", () => { gesture = null; });
   canvas.addEventListener("pointerup", event => {
@@ -276,7 +284,15 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     gesture = null;
     if (!event.isPrimary || !start || Math.hypot(event.clientX-start.x,event.clientY-start.y)>7) return;
     aim(event);
-    const hit = raycaster.intersectObjects(characters,true).find(item => item.object.userData.characterRoot);
+    const hit = raycaster.intersectObjects(targets,true)[0];
+    if (hit && !hit.object.userData.characterRoot) {
+      const now = performance.now();
+      if (now-rangAt >= 1000) {
+        rangAt = now;
+        stopBell = playTramBell();
+      }
+      return;
+    }
     if (hit) {const figure=hit.object.userData.characterRoot;figure.userData.reaction=performance.now();effect(figure.userData.card.model==="dog"?"dog":figure.userData.card.model==="robot"?"robot":figure.userData.card.model==="alien"?"alien":"select");onSelect(figure.userData.card);}
   });
   // Keep names readable even when rotation projects two tracks onto each other.
@@ -306,6 +322,10 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     const width = container.clientWidth;
     const height = container.clientHeight;
     camera.aspect = width / height;
+    if (interaction) {
+      // Keep the tram within the opening shot on tall phone screens.
+      camera.fov = THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(Math.PI*42/360)/Math.min(1,camera.aspect)));
+    }
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
     labelRenderer.setSize(width, height);
@@ -343,12 +363,20 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     resetCamera() { controls.reset(); },
     render(still = false) {
       controls.update();
-      if (still && !layoutDue) return;
+      const previousLight = lamps.emissiveIntensity;
+      if (rangAt !== -Infinity) {
+        const t = Math.min(1,(performance.now()-rangAt)/850);
+        lamps.emissiveIntensity = still && t<1 ? 1.8 : 2.4*(1-t*t);
+        tram.rotation.z = still ? 0 : .038*Math.sin(t*2*Math.PI)*(1-t);
+        if (t===1) rangAt = -Infinity;
+      }
+      if (still && !layoutDue && previousLight === lamps.emissiveIntensity) return;
       renderer.render(scene, camera);
       labelRenderer.render(scene, camera);
       if (layoutDue) { arrangeLabels(); layoutDue = false; }
     },
     dispose() {
+      stopBell?.();
       observer.disconnect();
       controls.dispose();
       const geometries = new Set();

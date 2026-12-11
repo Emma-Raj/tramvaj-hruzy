@@ -123,3 +123,9 @@ Při dokončení se sjednotilo načítání a kontrola databáze pro novou parti
 Kontrola zahrnovala 22 automatických testů a čtyřkolovou partii přes rozhraní v Chromiu. První tři přestávky zobrazily celou úvodní trojici. Obnovení zachovalo hosta i skóre. Prohlížečové scénáře pokryly film s WebGL, přeskočení, omezený pohyb, přechod do dalšího kola, mobilní šířku, Kolekci a čtyři sezony. Přiložené snímky zachycují skutečné rozhraní a portréty. Výkon na fyzickém školním počítači a poslech v učebně zůstávají k praktické přejímce.
 
 [Vizuální srovnání RC3 a RC4](docs/rc4/README.md)
+
+## Interaktivní tramvaj
+
+Kliknutí nebo klepnutí na model na herní ploše spustí dvojité zazvonění, krátké rozsvícení světel a zhoupnutí vozu. Zvuk používá hlasitost efektů a hlavní ztlumení. Při omezení pohybu zůstávají světla a zvuk. Tažení kamery a vícedotykové přiblížení jsou oddělené od klepnutí. Film má vlastní ovládání tramvaje.
+
+Interakci sdílejí všechna čtyři dostupná roční období. Volba náhodného prostředí vybírá jedno z nich. Samostatné páté prostředí zatím v hlavní větvi není.
