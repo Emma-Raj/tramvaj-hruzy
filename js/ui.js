@@ -50,7 +50,7 @@ export function createUI(root, handlers) {
   }
   function setup(saved = {}) {
     root.innerHTML = `<section class="screen panel"><h2>Nastavení nové hry</h2><p>Zadejte jména po jednom na řádek. První hráč začíná jako rozhodčí. U pevných týmů následují členové A a potom členové B.</p><form id="setup-form"><div class="form-grid"><label class="field field--wide">Herní režim<select name="mode"><option value="classic" ${saved.mode !== MODES.TEAM ? "selected" : ""}>Klasický režim</option><option value="team" ${saved.mode === MODES.TEAM ? "selected" : ""}>Týmový režim – vlastní varianta</option></select></label><label class="field fixed-option">Počet členů A<input type="number" name="sizeA" min="1" max="11" required value="${escapeHtml(saved.sizeA ?? 1)}"></label><label class="field fixed-option">Počet členů B<input type="number" name="sizeB" min="1" max="11" required value="${escapeHtml(saved.sizeB ?? 1)}"></label><label class="field">Název týmu A<input name="teamA" maxlength="24" value="${escapeHtml(saved.teamA ?? "Modré blesky")}" autocomplete="off"></label><label class="field">Název týmu B<input name="teamB" maxlength="24" value="${escapeHtml(saved.teamB ?? "Rudé výhybky")}" autocomplete="off"></label><label class="field field--wide">Jména hráčů<textarea name="names" rows="5" required>${escapeHtml(saved.names?.join("\n") ?? "Alex\nBára\nCyril")}</textarea></label><label class="field fixed-option">Počet kol pevných týmů<input name="rounds" type="number" min="1" max="20" value="${escapeHtml(saved.rounds ?? 5)}"></label></div><p class="notice">🔒 Při každém předání počítače se soukromé karty skryjí a zobrazí se až po potvrzení nové role.</p><p class="error" id="form-error" role="alert"></p><div class="actions"><button class="btn btn--primary" type="submit">Zahájit partii</button><button class="btn btn--quiet" type="button" data-action="back">Zpět</button></div></form></section>`;
-    root.querySelector(".form-grid").insertAdjacentHTML("beforeend",`<label class="field">Roční období<select name="season">${themeOptions()}</select></label>`);
+    root.querySelector(".form-grid").insertAdjacentHTML("beforeend",`<label class="field">Prostředí<select name="season">${themeOptions()}</select></label>`);
     root.querySelector("[name=season]").value=saved.season??visualSettings().season;
     const setupForm = root.querySelector("#setup-form");
     const updateMode = () => {
@@ -94,7 +94,7 @@ export function createUI(root, handlers) {
       root.querySelector("section").insertAdjacentHTML("beforeend",`<h3>Dokončené partie · ${history().length}</h3>${history().map(row=>`<details><summary>${escapeHtml(new Date(row.date).toLocaleDateString("cs"))} · ${row.rounds.length} kol</summary><p>${row.players.map(p=>escapeHtml(p.name)+" · "+p.points).join(" / ")}</p></details>`).join("")}`);
     }
     if (settings) {
-      root.querySelector(".volume-settings").insertAdjacentHTML("beforebegin",`<label class="field">Roční období<select name="season">${themeOptions()}</select></label><label class="field">Kvalita grafiky<select name="quality"><option value="standard">Standardní</option><option value="low">Úsporná</option></select></label>`);
+      root.querySelector(".volume-settings").insertAdjacentHTML("beforebegin",`<label class="field">Prostředí<select name="season">${themeOptions()}</select></label><label class="field">Kvalita grafiky<select name="quality"><option value="standard">Standardní</option><option value="low">Úsporná</option></select></label>`);
       for(const name of ["season","quality"]) {
         const input=root.querySelector("[name="+name+"]");
         input.value=visualSettings()[name];
@@ -165,14 +165,14 @@ export function createUI(root, handlers) {
       (getRoleView(game).privateHand ?? []).map((card, i) => ({ card, canvas: root.querySelectorAll(".card-preview")[i] })),
       arriving, reducedMotion(),game.setup.season ?? (game.setup.season = resolveTheme(visualSettings().season)));
     if(arriving)effect("step");
-    atmosphere("nature");
+    atmosphere(game.setup.season==="prague" ? "prague" : "nature");
     arriving = null;
     const viewport=root.querySelector(".live-board");
     const toolbar=document.createElement("div");
     toolbar.className="board-tools";
     toolbar.setAttribute("role","group");
-    toolbar.setAttribute("aria-label","Roční období");
-    const icons={spring:"✿",summer:"☀",autumn:"❧",winter:"❄"};
+    toolbar.setAttribute("aria-label","Prostředí");
+    const icons={spring:"✿",summer:"☀",autumn:"❧",winter:"❄",prague:"♜"};
     const active=resolveTheme(game.setup.season??visualSettings().season);
     for (const [season,icon] of Object.entries(icons)) {
       const button=document.createElement("button");
@@ -186,6 +186,7 @@ export function createUI(root, handlers) {
         try { localStorage.setItem("tramvajHruzy.season",season); } catch {}
         saveMatch(game);
         board.setSeason(season);
+        atmosphere(season==="prague" ? "prague" : "nature");
         for (const item of toolbar.children) item.setAttribute("aria-pressed",String(item===button));
       };
       toolbar.append(button);

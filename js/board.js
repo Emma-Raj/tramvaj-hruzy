@@ -11,7 +11,6 @@ export function mountBoard(container, cards, select, previews, arriving, reduced
     world = createWorld(container, cards.map(renderableFigure), select, true, season);
     for (const { card, canvas } of previews) {
       if (card.model) world.preview(modelAppearance(card), canvas);
-
     }
 
     const start = performance.now();

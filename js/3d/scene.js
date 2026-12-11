@@ -1,3 +1,4 @@
+import { addPrague } from "./prague.js";
 import { poseGuest } from "./guest-pose.js";
 import { applySeason } from "./seasons.js";
 import { visualSettings, resolveTheme } from "../themes.js";
@@ -148,7 +149,8 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   scene.background = new THREE.Color(0x8ed8f8);
   scene.fog = new THREE.Fog(0x8ed8f8, 26, 44);
   const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, .1, 80);
-  const defaultCamera = new THREE.Vector3(5, 14, 20);
+  const cityView=(theme ?? settings.season)==="prague";
+  const defaultCamera = cityView ? new THREE.Vector3(4,10,24) : new THREE.Vector3(5,14,20);
   camera.position.copy(defaultCamera);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, low?1:1.5));
@@ -171,7 +173,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   controls.maxDistance = 28;
   controls.minPolarAngle = .45;
   controls.maxPolarAngle = Math.PI / 2.08;
-  controls.target.set(0, 1.1, 0);
+  controls.target.set(0,cityView ? 2.45 : 1.1,0);
   controls.saveState();
   scene.add(new THREE.HemisphereLight(0xfff3df, 0x687953, 1.8));
   const sun = new THREE.DirectionalLight(0xffedcd, 2.1);
@@ -181,7 +183,9 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   sun.shadow.normalBias = .035;
   sun.shadow.camera.left = -16; sun.shadow.camera.right = 16; sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
   scene.add(sun);
-  addMeadow(scene);
+  const meadow = new THREE.Group();
+  addMeadow(meadow);
+  scene.add(meadow);
   addTracks(scene);
   const { tram, lamps } = addTram(scene);
   let rangAt = -Infinity, stopBell;
@@ -200,13 +204,23 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     const geometries = new Set();
     const materials = new Set();
     decorations.traverse(item => {
+      if(item.isInstancedMesh) item.dispose();
       if (item.geometry) geometries.add(item.geometry);
       if (item.material && !item.material.bumpMap) materials.add(item.material);
     });
     for (const geometry of geometries) geometry.dispose();
-    for (const material of materials) material.dispose();
+    for (const material of materials) { material.map?.dispose(); material.dispose(); }
     decorations.clear();
     const season = resolveTheme(value);
+    meadow.visible=season!=="prague";
+    if(season==="prague") {
+      scene.background.setHex(0xc9dfe0);
+      scene.fog.color.setHex(0xe4d8c6);
+      sun.color.setHex(0xffe5bd);
+      animateNature=addPrague(decorations,low);
+      animateNature(0);
+      return;
+    }
     const baseNature = addNature(decorations, season);
     const seasonalNature = applySeason(scene, season, low, decorations);
     animateNature = time => { baseNature(time); seasonalNature(time); };
@@ -382,6 +396,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
       const geometries = new Set();
       const materials = new Set();
       scene.traverse(item => {
+        if(item.isInstancedMesh) item.dispose();
         if (item.geometry) geometries.add(item.geometry);
         if (item.material) materials.add(item.material);
       });

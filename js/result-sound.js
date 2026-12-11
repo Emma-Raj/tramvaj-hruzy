@@ -65,7 +65,7 @@ export function effect(kind) {
   if(reaction && performance.now()-lastReaction<700)return;
   if(reaction)lastReaction=performance.now();
   unlockSound();
-  if(!context)return;
+  if(!context || muted || !levels.effects)return;
   const bus=context.createGain();bus.connect(volume);
   const gain=levels.effects*.12;
   if(kind==="card"){

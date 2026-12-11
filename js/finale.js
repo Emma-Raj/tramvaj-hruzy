@@ -23,7 +23,6 @@ export function showFilm(root,onFinish,season) {
   function finish() {
     if(ended) return;
     ended=true;
-    clearTimeout(deadline);
     cancelAnimationFrame(frame);
     shot?.dispose();
     stopScore();
@@ -52,11 +51,11 @@ export function showFilm(root,onFinish,season) {
     }
     tick(startTime);
   }
-  const deadline=setTimeout(start,1800);
+  start();
   import("./3d/finale.js").then(({tramShot})=>{
     if(ended) return;
     shot=tramShot(holder,season);
-  }).catch(()=>{}).finally(start);
+  }).catch(()=>{});
   soundButton(root.querySelector("[data-sound]"));
   root.querySelector("[data-skip]").onclick=finish;
   root.querySelector("[data-skip]").focus();
