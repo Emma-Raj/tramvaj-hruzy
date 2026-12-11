@@ -67,3 +67,7 @@ Budoucí pátý motiv může být retro plastelínové evropské městečko s hi
 ## Release Candidate 3
 
 Vizuální doladění ovládání a tramvaje, třináctisekundové odhalení, přepínání sezony přímo na ploše a Kolekce. RC3 je určený k přejímce. Plastelínové městečko zůstává v plánu jako budoucí motiv.
+
+## Release Candidate 4 – Ultimate Clay Design
+
+Společné plastelínové ovládání, stop-motion odhalení, kontrola přiřazení modelů a finální sada hostů jsou připravené k vizuálnímu schválení. Přejímka na školním počítači zahrnuje čitelnost ovládání, plynulost filmové sekvence a hlasitost výsledku.

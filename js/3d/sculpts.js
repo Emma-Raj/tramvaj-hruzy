@@ -49,6 +49,17 @@ function group(parent,x,y,z) {
 const ink = 0x362b34, ivory = 0xf6e6cb, jade = 0x347d76;
 // Costume palette, hairstyle and accessory are shared by the board and portraits.
 const outfits = {
+  gardener:[0x82976a,0x824934,"waves"], mechanic:[jade,0x634733,"short"],
+  volunteer:[0xe2aa64,0x573d37,"curls"], musician:[0x647b96,0x7d5034,"waves"],
+  librarian:[0xa47585,0x603834,"bun"], astronomer:[0x556889,0xa1764a,"braids"],
+  judge:[0x433d50,0xaaa19b,"waves"], merchant:[0x8d705d,0x5c4335,"short"],
+  diplomat:[0x697f86,0x766459,"waves"], politician:[0x52596c,0x56493f,"short"],
+  executive:[0x705568,0x56372e,"bun"],
+  ewa:[0x886394,0x54382f,"waves"], pavel:[0x47586d,0xc2bcb3,"short"],
+  jagr:[0xb45148,0x593d2e,"waves"], eben:[0x59645f,0x9a8b76,"short"],
+  taylor:[0xb892b2,0xd1ae77,"braids"], lucie:[0x443c50,0x392d33,"braids"],
+  ester:[0x599294,0x9a6847,"short"], adam:[0xb97956,0x634333,"curls"],
+  klus:[0x788b6a,0x684d39,"waves"], pope:[ivory,0xdcd3c1,"short"],
   teacher: [0x647951,0x714037,"waves"], cook: [ivory,0x533527,"short"],
   farmer: [0x5c806c,0x9a5d34,"braids"], firefighter: [0x374957,0x56352c,"short"],
   artist: [0x5d7691,0x533246,"waves"], student: [0xb55348,0x412d32,"curls"],
@@ -97,7 +108,7 @@ function person(key) {
     bead(leg,0x634b43,0,-.78,.075,.18,.13,.245);
     bead(root,coat,.424*side,1.32,.01,.14,.395,.15,.13*side);
     bead(root,skin,.48*side,.997,.07,.111,.144,.123);
-    bead(root,ivory,.13*side,1.56,.248,.085,.202,.047,-.42*side);
+    if (!outfit || ["diplomat","politician","executive","merchant","pavel","eben"].includes(key)) bead(root,ivory,.13*side,1.56,.248,.085,.202,.047,-.42*side);
   }
   root.userData.legs=legs;
   if (outfit) dress(root, head, key, outfit);
@@ -131,7 +142,71 @@ function dress(root, head, key, [coat,hair,style]) {
     bead(root,color,0,1.76,.035,.28,.10,.245);
     bead(root,color,.16,1.54,.257,.081,.22,.055,.24);
   };
+  if (["ewa","lucie","taylor","eben"].includes(key)) microphone(root);
   switch (key) {
+    case "gardener":
+      hat(0xcaac70,.14,.53); scarf(jade);
+      cord(root,jade,.022,[[.48,1,.20],[.48,1.4,.21],[.54,1.67,.22]]);
+      for(let i=0;i<6;i++) bead(root,gold,.54+.082*Math.cos(i),1.67+.082*Math.sin(i),.22,.065,.065,.04);
+      break;
+    case "mechanic":
+      hat(jade,.13,.41); bead(root,ink,.47,1.19,.18,.04,.26,.04);
+      for(const s of [-1,1]) bead(root,ink,.47+s*.058,1.46,.18,.04,.08,.04,-s*.4);
+      break;
+    case "volunteer": scarf(0xde755b); bead(root,ivory,.17,1.46,.26,.09,.09,.03); break;
+    case "musician": case "klus":
+      scarf(0xb87553);
+      bead(root,0xc99357,-.16,1.04,.36,.25,.29,.085,-.45);
+      bead(root,0xc99357,.01,1.21,.36,.18,.21,.08,-.45);
+      bead(root,ink,-.02,1.18,.43,.075,.078,.02);
+      cord(root,0x76513d,.052,[[.05,1.25,.38],[.28,1.47,.36],[.52,1.72,.35]]);
+      for(const s of [-1,1]) bead(root,ivory,.50+s*.065,1.69,.35,.04,.055,.03);
+      break;
+    case "librarian": book(root,0x86739a); scarf(jade); break;
+    case "astronomer":
+      scarf(0x93799c); cord(root,ink,.09,[[.38,1.01,.26],[.53,1.27,.26],[.64,1.49,.25]]);
+      bead(root,0xaacccd,.66,1.51,.25,.115,.07,.11,-.5); break;
+    case "judge":
+      bead(root,coat,0,1.01,0,.49,.42,.34); book(root,0x855640);
+      for(const s of [-1,1]) bead(root,ivory,s*.09,1.58,.27,.078,.16,.032,-s*.14);
+      break;
+    case "merchant": case "executive": case "politician": case "diplomat": case "pavel": case "eben":
+      bead(root,key==="pavel"?0x566789:red,0,1.46,.30,.055,.21,.032);
+      if(key==="pavel") bead(head,hair,0,-.103,.345,.13,.039,.037);
+      if(["merchant","executive"].includes(key)){
+        piece(root,new T.TorusGeometry(.09,.022,8,16),ink,-.48,.93,.12);
+        bead(root,0x785643,-.48,.72,.12,.26,.17,.10);
+      } else if(key!=="eben") bead(root,gold,.21,1.55,.24,.046,.048,.025);
+      break;
+    case "ester":
+      hat(0x709a9c,.27,.44); bead(head,ink,0,.23,.29,.37,.11,.08);
+      bead(head,0x91c4c6,0,.24,.36,.29,.074,.04);
+      bead(root,0xc77962,0,.065,.045,.93,.06,.24);
+      for(const s of [-1,1]) bead(root,ivory,s*.52,.108,.04,.06,.027,.20,-s*.20);
+      break;
+    case "jagr":
+      hat(ink,.20,.43); bead(root,ivory,0,1.24,0,.44,.085,.31);
+      cord(root,0x977448,.041,[[.48,1.38,.22],[.56,.74,.24],[.61,.17,.24],[.32,.11,.26]]);
+      for(const s of [-1,1]) bead(root,red,s*.425,1.30,.02,.15,.057,.16);
+      break;
+    case "pope":
+      hat(ivory,.21,.33); bead(root,ivory,0,.79,0,.49,.70,.34);
+      bead(root,ivory,0,1.56,0,.49,.25,.34);
+      cord(root,gold,.014,[[-.18,1.73,.19],[0,1.37,.34],[.18,1.73,.19]]);
+      bead(root,gold,0,1.32,.35,.025,.077,.022);bead(root,gold,0,1.35,.35,.056,.022,.021);
+      break;
+    case "adam":
+      bead(root,ink,0,1.01,0,.43,.07,.29);
+      for(let i=0;i<3;i++) {
+        const loop=piece(root,new T.TorusGeometry(.13,.026,8,24),gold,-.39+i*.036,1.12,.22);
+        loop.scale.y=1.55;
+      }
+      break;
+    case "ewa": case "lucie": case "taylor":
+      bead(root,coat,0,1.00,0,.48,.32,.32);
+      for(let i=0;i<9;i++) bead(root,key==="taylor"?gold:ivory,(i%3-1)*.095,1.38+Math.floor(i/3)*.10,.30,.027,.033,.025);
+      if(key==="lucie")scarf(0xb66076);
+      break;
     case "teacher":
       book(root,0x995443); scarf(gold); break;
     case "cook":
@@ -186,6 +261,11 @@ function dress(root, head, key, [coat,hair,style]) {
       piece(root,new T.TorusGeometry(.16,.035,8,24),gold,.47,1.34,.22);
       cord(root,ink,.035,[[.49,1.17,.22],[.52,1.06,.20],[.54,.97,.19]]); break;
   }
+}
+function microphone(root) {
+  cord(root,ink,.043,[[.48,1,.16],[.47,1.22,.22],[.44,1.38,.26]]);
+  bead(root,0x667779,.44,1.44,.26,.093,.13,.1);
+  for(let i=0;i<3;i++) bead(root,0xa6b2ac,.44,1.40+i*.039,.333,.077,.009,.025);
 }
 function book(root,color) {
   const cover = piece(root,new T.BoxGeometry(.30,.39,.095),color,-.39,1.12,.231);

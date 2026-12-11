@@ -32,7 +32,7 @@
     "category": "positive",
     "title": "Zahradník pro včely",
     "description": "Proměňuje opuštěné zahrady v rozkvetlé louky.",
-    "model": "farmer"
+    "model": "gardener"
   },
   {
     "id": "positive_006",
@@ -67,7 +67,7 @@
     "category": "positive",
     "title": "Opravář všeho",
     "description": "Opravuje sousedům rozbité spotřebiče za poděkování.",
-    "model": "man"
+    "model": "mechanic"
   },
   {
     "id": "positive_011",
@@ -151,7 +151,7 @@
     "category": "positive",
     "title": "Specialista na smích",
     "description": "Pořádá veselé programy pro pacienty.",
-    "model": "doctor"
+    "model": "volunteer"
   },
   {
     "id": "positive_023",
@@ -186,7 +186,7 @@
     "category": "positive",
     "title": "Hudebník pro každého",
     "description": "Pořádá koncerty přístupné i neslyšícím návštěvníkům.",
-    "model": "artist"
+    "model": "musician"
   },
   {
     "id": "positive_028",
@@ -200,14 +200,14 @@
     "category": "positive",
     "title": "Zakladatelka knihobudky",
     "description": "Dává starým knihám nové čtenáře.",
-    "model": "woman"
+    "model": "librarian"
   },
   {
     "id": "positive_030",
     "category": "positive",
     "title": "Mírotvůrce",
     "description": "Dokázal ukončit dlouholetý konflikt mezi dvěma národy.",
-    "model": "man"
+    "model": "diplomat"
   },
   {
     "id": "positive_031",
@@ -242,7 +242,7 @@
     "category": "positive",
     "title": "Průvodkyně hvězdami",
     "description": "Pořádá bezplatné pozorování noční oblohy.",
-    "model": "astronaut"
+    "model": "astronomer"
   },
   {
     "id": "positive_036",
@@ -284,7 +284,7 @@
     "category": "negative",
     "title": "Chamtivý obchodník",
     "description": "Vydělává na nedostatku potravin během humanitárních krizí.",
-    "model": "man"
+    "model": "merchant"
   },
   {
     "id": "negative_002",
@@ -305,14 +305,14 @@
     "category": "negative",
     "title": "Nelítostný diktátor",
     "description": "Zakázal svobodné volby a připravil celý národ o základní lidská práva.",
-    "model": "man"
+    "model": "politician"
   },
   {
     "id": "negative_005",
     "category": "negative",
     "title": "Zkorumpovaný soudce",
     "description": "Vědomě odsoudil desítky nevinných lidí výměnou za peníze.",
-    "model": "grandfather"
+    "model": "judge"
   },
   {
     "id": "negative_006",
@@ -403,7 +403,7 @@
     "category": "negative",
     "title": "Budoucí diktátor",
     "description": "V budoucnosti připraví miliony lidí o svobodu.",
-    "model": "man"
+    "model": "politician"
   },
   {
     "id": "negative_019",
@@ -417,7 +417,7 @@
     "category": "negative",
     "title": "Bezohledná podnikatelka",
     "description": "Využívá dětskou práci, aby zvýšila své zisky.",
-    "model": "woman"
+    "model": "executive"
   },
   {
     "id": "negative_021",
@@ -473,7 +473,7 @@
     "category": "negative",
     "title": "Mistr nekonečného potlesku",
     "description": "Po každém vlastním vystoupení vyžaduje deset přídavků.",
-    "model": "artist"
+    "model": "man"
   },
   {
     "id": "negative_029",
@@ -844,7 +844,7 @@
     "category": "bonus",
     "title": "Ewa Farna",
     "description": "Promění přestávku mezi koly v minikoncert.",
-    "model": null,
+    "model": "ewa",
     "context": "intermission_only",
     "fictional": true
   },
@@ -853,7 +853,7 @@
     "category": "bonus",
     "title": "Petr Pavel",
     "description": "Slavnostně zahájí další kolo a popřeje oběma týmům štěstí.",
-    "model": null,
+    "model": "pavel",
     "context": "intermission_only",
     "fictional": true
   },
@@ -862,25 +862,7 @@
     "category": "bonus",
     "title": "Jaromír Jágr",
     "description": "Předvede symbolické sportovní zahájení kola.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_004",
-    "category": "bonus",
-    "title": "Kovy",
-    "description": "Vysvětlí pravidla pomocí tří smyšlených příkladů.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_005",
-    "category": "bonus",
-    "title": "Leoš Mareš",
-    "description": "Ohlásí příchod hráčů jako na velkolepé show.",
-    "model": null,
+    "model": "jagr",
     "context": "intermission_only",
     "fictional": true
   },
@@ -889,7 +871,7 @@
     "category": "bonus",
     "title": "Marek Eben",
     "description": "Uvede přestávku s elegantním slovním humorem.",
-    "model": null,
+    "model": "eben",
     "context": "intermission_only",
     "fictional": true
   },
@@ -898,34 +880,7 @@
     "category": "bonus",
     "title": "Taylor Swift",
     "description": "Vymyslí název fiktivního alba podle nálady partie.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_008",
-    "category": "bonus",
-    "title": "Ed Sheeran",
-    "description": "Zahraje pomyslnou znělku na kytaru.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_009",
-    "category": "bonus",
-    "title": "Gordon Ramsay",
-    "description": "Komentuje vymyšlené občerstvení na herní slavnosti.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_010",
-    "category": "bonus",
-    "title": "MrBeast",
-    "description": "Vyhlásí fiktivní soutěž o zlatou samolepku.",
-    "model": null,
+    "model": "taylor",
     "context": "intermission_only",
     "fictional": true
   },
@@ -934,25 +889,7 @@
     "category": "bonus",
     "title": "Lucie Bílá",
     "description": "Uvede pomyslné muzikálové finále kola.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_012",
-    "category": "bonus",
-    "title": "Tereza Ramba",
-    "description": "Představí další kolo jako filmovou premiéru.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_013",
-    "category": "bonus",
-    "title": "Jiří Mádl",
-    "description": "Navrhne fiktivní filmový název pro právě odehranou partii.",
-    "model": null,
+    "model": "lucie",
     "context": "intermission_only",
     "fictional": true
   },
@@ -961,7 +898,7 @@
     "category": "bonus",
     "title": "Ester Ledecká",
     "description": "Zahájí přestávku ve stylu sportovního komentáře.",
-    "model": null,
+    "model": "ester",
     "context": "intermission_only",
     "fictional": true
   },
@@ -970,7 +907,7 @@
     "category": "bonus",
     "title": "Adam Ondra",
     "description": "Vyhlásí symbolickou výzvu v řešení slovních hádanek.",
-    "model": null,
+    "model": "adam",
     "context": "intermission_only",
     "fictional": true
   },
@@ -979,43 +916,7 @@
     "category": "bonus",
     "title": "Tomáš Klus",
     "description": "Představí další kolo jako název nové smyšlené písně.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_017",
-    "category": "bonus",
-    "title": "Billie Eilish",
-    "description": "Navrhne tajemnou atmosféru pro herní přestávku.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_018",
-    "category": "bonus",
-    "title": "Adele",
-    "description": "Ohlásí přestávku jako velké koncertní finále.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_019",
-    "category": "bonus",
-    "title": "Dwayne Johnson",
-    "description": "Představí oba týmy jako hrdiny komediálního filmu.",
-    "model": null,
-    "context": "intermission_only",
-    "fictional": true
-  },
-  {
-    "id": "bonus_020",
-    "category": "bonus",
-    "title": "Emma Watson",
-    "description": "Uvede krátkou fiktivní knižní anketu mezi koly.",
-    "model": null,
+    "model": "klus",
     "context": "intermission_only",
     "fictional": true
   },
@@ -1024,7 +925,16 @@
     "category": "bonus",
     "title": "Filip Kaleta",
     "description": "Hudební host, který přináší do herní přestávky pomyslný koncert s andělským hlasem.",
-    "model": null,
+    "model": "filip",
+    "context": "intermission_only",
+    "fictional": true
+  },
+  {
+    "id": "bonus_022",
+    "category": "bonus",
+    "title": "Papež",
+    "description": "Přátelsky zamává oběma týmům a popřeje jim klidnou debatu.",
+    "model": "pope",
     "context": "intermission_only",
     "fictional": true
   }

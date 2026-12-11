@@ -1,4 +1,5 @@
-import { validateDeck } from "./demo.js";
+import { guestPortrait } from "./guest-card.js";
+import { loadDatabase } from "./database.js";
 
 const categories = {positive:"Pozitivní",negative:"Negativní",modifier:"Modifikátory",bonus:"Bonusoví hosté"};
 const normalize = value => value.toLocaleLowerCase("cs").normalize("NFD").replace(/\p{Diacritic}/gu,"");
@@ -11,9 +12,7 @@ export async function showCollection(root, back) {
   const search=panel.querySelector("input"), category=panel.querySelector("select");
   const grid=panel.querySelector(".collection-grid"), more=panel.querySelector(".more-cards");
   try {
-    const response=await fetch(new URL("../tramvaj-karty.json",import.meta.url),{signal:AbortSignal.timeout(15000)});
-    if (!response.ok) throw Error(response.status);
-    const deck=validateDeck(await response.json());
+    const deck=await loadDatabase();
     if (!panel.isConnected) return;
     let visible=[];
     let cursor=0;
@@ -21,7 +20,7 @@ export async function showCollection(root, back) {
       for (const card of visible.slice(cursor,cursor+18)) {
         const article=document.createElement("article");
         article.className="collection-card";
-        const model=card.model ?? (card.id==="bonus_021" ? "filip" : null);
+        const model=card.model;
         const title=document.createElement("h3");
         title.textContent=card.title;
         const description=document.createElement("p");
@@ -29,7 +28,8 @@ export async function showCollection(root, back) {
         const tag=document.createElement("span");
         tag.className="tag";
         tag.textContent=categories[card.category];
-        if (model) {
+        if (card.category === "bonus") article.append(guestPortrait(model));
+        else if (model) {
           const image=document.createElement("img");
           image.src=new URL("../assets/portraits/"+model+".webp",import.meta.url);
           image.alt=""; image.loading="lazy"; image.decoding="async"; image.width=240; image.height=216;

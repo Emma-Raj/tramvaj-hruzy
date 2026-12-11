@@ -1,3 +1,4 @@
+import { poseGuest } from "./guest-pose.js";
 import { applySeason } from "./seasons.js";
 import { visualSettings, resolveTheme } from "../themes.js";
 import { effect } from "../result-sound.js";
@@ -314,7 +315,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   return {
     scene, camera, tram, renderer, labelRenderer, controls, characters, animateNature: time => animateNature(time),
     setSeason(value) { setSeason(value); layoutDue = true; },
-    preview(appearance, canvas) {
+    preview(appearance, canvas, beat) {
       const portrait = new THREE.Scene();
       portrait.background = new THREE.Color(0xe4ddca);
       if (["robot","alien"].includes(appearance.model)) {
@@ -326,6 +327,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
       }
       const model = createCharacter({ ...appearance, position: [0, 0, 0] });
       model.scale.setScalar(1);
+      if (beat !== undefined) poseGuest(model.userData.model,appearance.model,beat);
       portrait.add(model);
       const lens = new THREE.PerspectiveCamera(36, canvas.width / canvas.height, .1, 20);
       const dog = ["dog", "cat","baby"].includes(appearance.model);

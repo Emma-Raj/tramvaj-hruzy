@@ -4,6 +4,21 @@ export function showFilm(root,onFinish,season) {
   root.innerHTML='<section class="screen panel cinema"><h2>Odhalení výsledku</h2><div class="film-frame"><div class="film-scene"></div><div class="film-shade"></div><p class="film-question" hidden>KDO BYL ZACHRÁNĚN?</p></div><div class="actions"><button class="btn" data-sound></button><button class="btn btn--primary" data-skip>Přeskočit animaci</button></div></section>';
   const holder=root.querySelector(".film-scene"), shade=root.querySelector(".film-shade");
   const question=root.querySelector(".film-question");
+  const words=question.textContent.split(" ");
+  question.setAttribute("aria-label",question.textContent);
+  question.replaceChildren();
+  let index=0;
+  for (const word of words) {
+    const group=document.createElement("span");
+    group.setAttribute("aria-hidden","true");
+    for(const letter of word) {
+      const glyph=document.createElement("b");
+      glyph.textContent=letter;
+      glyph.style.setProperty("--index",index++);
+      group.append(glyph);
+    }
+    question.append(group);
+  }
   let shot, frame, ended=false, started=false;
   function finish() {
     if(ended) return;
@@ -27,9 +42,8 @@ export function showFilm(root,onFinish,season) {
       if(now-last>=40) {
         if(seconds<10) shot?.draw(Math.min(1,seconds/9.7));
         const fade=Math.max(0,Math.min(1,(seconds-7.4)/2.5));
-        shade.style.opacity=fade;
-        const red=Math.max(0,1-Math.max(0,(seconds-8.75)/1.15));
-        shade.style.backgroundColor=`rgb(${Math.round(109*red)},${Math.round(24*red)},${Math.round(39*red)})`;
+        const step=Math.round(fade*36)/36;
+        shade.style.transform=`translateX(${-105+105*step}%) rotate(${-5+5*step}deg)`;
         if(seconds>=9.9 && !silent) { stopScore(); silent=true; }
         if(seconds>=10.55) question.hidden=false;
         last=now;

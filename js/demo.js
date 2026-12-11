@@ -1,3 +1,4 @@
+import { guestModels } from "./guests.js";
 import { createPrototypeGame, ROLES } from "./game.js";
 
 export const TEAMS = [ROLES.TEAM_A, ROLES.TEAM_B];
@@ -8,13 +9,13 @@ export const SLOTS = TEAMS.flatMap((team, index) =>
   }))
 );
 
-const MODELS = "scientist doctor teacher cook farmer firefighter artist student woman man grandmother grandfather child superhero astronaut detective robot alien dog cat baby".split(" ");
+const MODELS = "scientist doctor teacher cook farmer firefighter artist student woman man grandmother grandfather child superhero astronaut detective robot alien dog cat baby gardener mechanic volunteer musician librarian diplomat astronomer merchant judge executive politician".split(" ");
 export function validateDeck(cards) {
-  const counts = { positive: 40, negative: 40, modifier: 40, bonus: 21 };
-  if (!Array.isArray(cards) || cards.length !== 141 || new Set(cards.map(card => card.id)).size !== 141 ||
+  const counts = { positive: 40, negative: 40, modifier: 40, bonus: 11 };
+  if (!Array.isArray(cards) || cards.length !== 131 || new Set(cards.map(card => card.id)).size !== 131 ||
       cards.some(card => !["id", "title", "description"].every(key => typeof card[key] === "string" && card[key].trim()) ||
         !Object.hasOwn(counts, card.category) ||
-        (["modifier", "bonus"].includes(card.category) ? card.model !== null : !MODELS.includes(card.model))) ||
+        (card.category === "bonus" ? !Object.hasOwn(guestModels,card.id) || guestModels[card.id] !== card.model : card.category === "modifier" ? card.model !== null : !MODELS.includes(card.model))) ||
       Object.entries(counts).some(([category, count]) => cards.filter(card => card.category === category).length !== count)) {
     throw new Error("Databáze karet má neplatnou strukturu.");
   }

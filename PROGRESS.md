@@ -113,3 +113,13 @@ Testy zahrnují integritu 141 položek, výběr hostů bez opakování, volbu se
 Přidány společné plastelínové styly ovládání, podrobnější tramvaj, prodloužené filmové odhalení, přepínání ročních období bez obnovy scény a Kolekce všech 141 kartiček. Kolekce používá 22 předem vykreslených náhledů sdílených modelů. Bonusoví hosté mají vlastní filtr. Plochu lze v podporovaných prohlížečích otevřít na celou obrazovku.
 
 Kontrola zahrnuje automatickou regresní sadu a prohlížečové scénáře výsledků, hledání v Kolekci, mobilní šířku, změnu všech sezon v jedné scéně a obnovení partie. Rychlost vykreslování na konkrétním školním zařízení zbývá posoudit.
+
+## Release Candidate 4 – Ultimate Clay Design
+
+V první etapě vznikl společný povrch a ikony rozhraní, potvrzovací dialog, plastelínové odhalení a rozšíření na 32 herních modelů. Databáze má 131 aktivních položek. Jedenáct hostů má vlastní figurku, portrét a krátkou animaci. Příchody respektují volbu v Nastavení.
+
+Při dokončení se sjednotilo načítání a kontrola databáze pro novou partii, Kolekci i hosty obnovené partie. Po chybě lze požadavek opakovat. Obnova převezme aktuální portrét hosta a doplní scházející záznam v historii losování. Aktivní barvy tlačítek používají společnou texturu s odpovídajícím podkladem.
+
+Kontrola zahrnovala 22 automatických testů a čtyřkolovou partii přes rozhraní v Chromiu. První tři přestávky zobrazily celou úvodní trojici. Obnovení zachovalo hosta i skóre. Prohlížečové scénáře pokryly film s WebGL, přeskočení, omezený pohyb, přechod do dalšího kola, mobilní šířku, Kolekci a čtyři sezony. Přiložené snímky zachycují skutečné rozhraní a portréty. Výkon na fyzickém školním počítači a poslech v učebně zůstávají k praktické přejímce.
+
+[Vizuální srovnání RC3 a RC4](docs/rc4/README.md)

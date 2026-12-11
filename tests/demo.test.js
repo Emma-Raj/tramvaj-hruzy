@@ -7,7 +7,7 @@ import { getRoleView, requestRole, revealPendingRole, ROLES } from "../js/game.j
 const deck = JSON.parse(readFileSync(new URL("../tramvaj-karty.json", import.meta.url), "utf8"));
 
 test("dodaný balíček má platné kategorie, modely a unikátní ID", () => {
-  assert.equal(validateDeck(deck).length, 141);
+  assert.equal(validateDeck(deck).length, 131);
   assert.throws(() => validateDeck(deck.slice(1)));
 });
 
@@ -65,9 +65,17 @@ test("prázdný dobírací balíček znovu zamíchá odhozené karty", () => {
 });
 
 test("figurky D2 mají stejný model v náhledu karty i na stanovišti", () => {
-  for (const model of new Set(deck.map(card => card.model).filter(Boolean))) {
+  for (const model of new Set(deck.filter(card => card.category !== "bonus").map(card => card.model).filter(Boolean))) {
     const card = deck.find(entry => entry.model === model);
     assert.equal(modelAppearance(card).model, model);
     assert.equal(renderableFigure({ ...card, slot: "team-a-0" }).model, model);
   }
+});
+
+test("neznámý host ani záměna hosta za herní figurku neprojde kontrolou",()=>{
+  const invalid=structuredClone(deck);
+  invalid.at(-1).id="bonus_020";
+  delete invalid.at(-1).model;
+  assert.throws(()=>validateDeck(invalid));
+  assert.throws(()=>validateDeck(deck.map(card=>card.id==="positive_001"?{...card,model:"filip"}:card)));
 });

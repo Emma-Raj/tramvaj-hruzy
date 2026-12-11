@@ -90,3 +90,11 @@ Hudba používá původní předem syntetizované instrumentální skladby se st
 Tlačítka používají společný CSS reliéf, teplé stíny a stav stisku. Tramvaj sdílí s robotem matný materiál s reliéfem plastelíny a lehce deformovanou geometrii. Okna, rámy, dveře, světla, náboje a střešní díly tvoří vrstvený model použitý na ploše i ve filmu.
 
 Přepínač ročních období mění výhradně materiály krajiny a výzdobu v existující scéně. Kolekce načítá malé obrázky ze stejných 3D modelů po dávkách. Karty bez 3D modelu mají symbol kategorie. Výsledkový film přechází přes tmavě červenou do černé, po krátkém tichu zobrazí otázku a otevře původní oslavu.
+
+## Release Candidate 4
+
+Jemná opakovatelná textura povrchu propojuje hlavní nabídku, dialogy a ovládání. Ikony používají malé SVG masky. Stisk mění výšku okraje a vnitřní stín. Výsledkový přechod rozvine přes obraz texturovaný plát terakotové barvy a vysadí otázku po písmenech v krátkých krocích.
+
+Ve scéně i na kartách vycházejí figurky z modulárních kostýmů a rekvizit. Mezi novými znaky profesí jsou soudcovský talár, mechanikův klíč a hudebníkova kytara. Portréty hostů používají čtyři vykreslené pózy v jediném souboru WebP na hosta. Kolekce si tento soubor vyžádá při spuštění gesta. Při omezení pohybu ponechá statický portrét.
+
+[Srovnání obrazovek, modelů a hostů](docs/rc4/README.md)
