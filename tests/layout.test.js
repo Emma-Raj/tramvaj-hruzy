@@ -1,0 +1,29 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { renderableFigure, SLOTS, TEAMS } from "../js/demo.js";
+import { animateCharacters } from "../js/3d/animations.js";
+
+test("stranu a pohled určuje původní ID stanoviště, včetně karty vyložené soupeřem",()=>{
+  for(const [i,team] of TEAMS.entries()){
+    const row=SLOTS.filter(slot=>slot.team===team);
+    assert.deepEqual(row.map(slot=>slot.id),[0,1,2].map(n=>team+"-"+n));
+    for(const [n,slot] of row.entries()){
+      const card=renderableFigure({id:"negative_001",model:"merchant",slot:slot.id,owner:TEAMS[1-i]});
+      const [x,,z]=card.position;
+      assert.ok(Math.cos(card.facing)*z<0);
+      if(n)assert.ok(x-row[n-1].position[0]>3);
+      const character={
+        userData:{card,baseY:card.position[1],model:{userData:{legs:[]}}},
+        position:{x,y:card.position[1],z},rotation:{},scale:{set(){},setScalar(){},multiplyScalar(){}}
+      };
+      animateCharacters([character],0,false,card.id);
+      assert.ok(Math.abs(character.position.z)>Math.abs(z));
+      for(const reduced of [false,true]){
+        animateCharacters([character],2,reduced,card.id);
+        assert.equal(character.position.x,x);
+        assert.equal(character.position.z,z);
+        assert.ok(Math.abs(character.rotation.y-card.facing)<=.06);
+      }
+    }
+  }
+});

@@ -2,6 +2,10 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
+## RC6.1 – Rozmístění figurek
+
+Figurky stojí podél vnějších stran kolejí a dívají se k protější skupině. Příslušnost ke koleji ukazují barevné konce pražců a sloupek se jménem týmu. Stejná místa používají všechny sezony i Praha. [Srovnávací snímky RC5 a RC6.1](docs/rc61/README.md)
+
 ## Release Candidate 5 – Prague Clay City & Audio Polish
 
 V **Nová hra → Prostředí** vyberte **Praha**. Na ploše ji zapíná také tlačítko s věží vedle čtyř sezon. Město má původní zvukovou smyčku vzdálených zvonů a holubů, hlasitost se řídí posuvníkem **Prostředí**.

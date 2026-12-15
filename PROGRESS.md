@@ -141,3 +141,11 @@ Prošlo 23 automatických testů. V Chromiu jsme ověřili všech 40 obrázků, 
 Pro srovnatelný záběr Prahy bez figurek vykázal Three.js přibližně 209 tisíc trojúhelníků ve standardním režimu a 139 tisíc v úsporném režimu. Plynulost a poslech na fyzickém iPhonu a školním počítači zbývá posoudit na skutečném zařízení.
 
 [Skutečné snímky RC5](docs/rc5/README.md)
+
+## RC6.1 – Character Layout
+
+Obě skupiny stojí na terénu podél vnější strany své koleje. Každé místo označuje barevný konec pražce, na konci větve stojí sloupek A nebo B. Figurka hledí k protější skupině i při omezeném pohybu. Při příchodu s chůzí vykročí od vnějšího okraje stanoviště. Popisky figurek i týmů sdílejí kontrolu překryvů s přepínačem prostředí.
+
+Rozmístění a natočení se odvozují při vykreslení z původního ID stanoviště. Pět různě rozehraných stavů RC5 se 2 až 6 figurkami jsme obnovili v hlavní hře. Všech 25 kombinací počtu figurek a prostředí prošlo kontrolou v Chromiu na šířce 390 px. Ve stavu se šesti figurkami jsme ověřili také dotykové otočení kamery a hranice všech osmi popisků. Vyložené karty, skóre, dobírací balíčky, fáze a číslo kola odpovídaly původnímu uložení. Prošlo všech 24 automatických testů.
+
+[Srovnání stejné partie v RC5 a RC6.1](docs/rc61/README.md)

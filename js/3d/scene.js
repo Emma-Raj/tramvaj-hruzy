@@ -1,3 +1,4 @@
+import { SLOTS, TEAMS } from "../demo.js";
 import { addPrague } from "./prague.js";
 import { poseGuest } from "./guest-pose.js";
 import { applySeason } from "./seasons.js";
@@ -228,19 +229,37 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     animateNature(0);
   }
   setSeason(theme ?? settings.season);
-  for (const [team, z, color] of [["A", -6.3, 0x6199a9], ["B", 6.3, 0xc47a67]]) {
-    const station = new THREE.Mesh(new RoundedBoxGeometry(10, .26, 2.8, 3, .12), standard(color));
-    station.position.set(4.5, .02, z);
-    station.receiveShadow = true;
-    scene.add(station);
+  const figureLabels = [];
+  // Painted sleeper ends and a single stop post identify each railway verge.
+  const sleeperEnd = new RoundedBoxGeometry(.21,.14,.59,2,.055);
+  const marker = new RoundedBoxGeometry(.19,.13,.20,2,.05);
+  const pole = new RoundedBoxGeometry(.14,1.05,.14,2,.035);
+  const timber = handClay(0x9a785c);
+  for (const [index,team] of TEAMS.entries()) {
+    const paint = handClay(index ? 0xc47a67 : 0x6199a9);
+    const side = index ? 1 : -1;
+    const slots = SLOTS.filter(slot => slot.team === team);
+    for (const {position:[x,,z]} of slots) {
+      const tip = new THREE.Mesh(sleeperEnd,timber);
+      tip.position.set(x,.065,z-side*.62);
+      const cap = new THREE.Mesh(marker,paint);
+      cap.position.set(0,.028,side*.19);
+      tip.add(cap);
+      scene.add(tip);
+    }
+    const [lastX,,lastZ] = slots.at(-1).position;
+    const post = new THREE.Mesh(pole,paint);
+    post.position.set(lastX+1.35,.47,lastZ);
+    scene.add(post);
     const sign = document.createElement("span");
     sign.className = "character-label";
-    sign.textContent = "Tým " + team;
+    sign.textContent = "Tým " + (index ? "B" : "A");
+    sign.style.borderColor = index ? "#ad6556" : "#508396";
     const label = new CSS2DObject(sign);
-    label.position.set(9.9, .9, z);
-    scene.add(label);
+    label.position.set(0,.64,0);
+    post.add(label);
+    figureLabels.push(label);
   }
-  const figureLabels = [];
   const characters = cards.map((card) => {
     const character = createCharacter(card);
     const labelElement = document.createElement("div");
@@ -314,6 +333,8 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   const projected = new THREE.Vector3();
   function arrangeLabels() {
     const placed = [];
+    const tools = container.querySelector(".board-tools");
+    if (tools) placed.push({x:tools.offsetLeft,y:tools.offsetTop,w:tools.offsetWidth,h:tools.offsetHeight});
     const width = container.clientWidth, height = container.clientHeight;
     for (const label of figureLabels) {
       label.getWorldPosition(projected).project(camera);
@@ -322,10 +343,12 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
       const anchor = (projected.x + 1) * width / 2;
       const x = Math.max(0, Math.min(width-w, anchor-w/2));
       const top = (1-projected.y)*height/2-h/2;
-      let y = top;
-      for (const rect of [...placed].sort((a,b) => b.y-a.y)) {
-        if (x < rect.x+rect.w+3 && x+w+3 > rect.x && y < rect.y+rect.h+3 && y+h+3 > rect.y) y=rect.y-h-3;
-      }
+      const preferred = Math.max(0,Math.min(height-h,top));
+      const neighbors = placed.filter(rect => x < rect.x+rect.w+3 && x+w+3 > rect.x);
+      const candidates = [preferred,...neighbors.flatMap(rect=>[rect.y-h-4,rect.y+rect.h+4])];
+      const y = candidates.filter(y=>y>=0 && y+h<=height)
+        .sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred))
+        .find(y=>neighbors.every(rect=>y+h+3<=rect.y || y>=rect.y+rect.h+3)) ?? preferred;
       element.style.translate = `${Math.round(x+w/2-anchor)}px ${Math.round(y-top)}px`;
       placed.push({x,y,w,h});
     }

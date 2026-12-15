@@ -9,10 +9,13 @@ export function animateCharacters(characters, elapsed, reducedMotion = false, ar
     character.scale.setScalar(Math.max(.001, eased));
     const breath = reducedMotion || progress < 1 ? 0 : Math.sin(elapsed * 2.2 + index) * .013;
     character.scale.y *= 1 + breath;
+    const facing = character.userData.card.facing;
     const rig = character.userData.model.userData;
     if (rig.legs) {
       character.scale.set(1, 1 + breath, 1);
-      character.position.z = character.userData.card.position[2] + (1 - eased) * .85;
+      const approach = (1-eased)*.85;
+      character.position.z = character.userData.card.position[2] + (facing == null ? approach : -Math.cos(facing)*approach);
+      if (facing != null) character.position.x = character.userData.card.position[0] - Math.sin(facing)*approach;
       rig.legs.forEach((leg, i) => {
         leg.rotation.x = reducedMotion ? 0 : Math.sin(progress * Math.PI * 4 + i * Math.PI) * .3 * (1-progress);
       });
@@ -25,6 +28,6 @@ export function animateCharacters(characters, elapsed, reducedMotion = false, ar
       character.position.y=character.userData.baseY+Math.sin(react*Math.PI)*.13;
       rig.arms?.forEach((arm,i)=>arm.rotation.z=Math.sin(elapsed*3+i)*.20);
     }
-    character.rotation.y = reducedMotion ? 0 : Math.sin(elapsed * .75 + index * 1.7) * .06;
+    character.rotation.y = (facing ?? 0) + (reducedMotion ? 0 : Math.sin(elapsed * .75 + index * 1.7) * .06);
   });
 }

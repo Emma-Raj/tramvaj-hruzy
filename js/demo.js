@@ -2,11 +2,17 @@ import { guestModels } from "./guests.js";
 import { createPrototypeGame, ROLES } from "./game.js";
 
 export const TEAMS = [ROLES.TEAM_A, ROLES.TEAM_B];
+// Keep the RC5 slot IDs. Both verges follow the outside of the curved tracks.
+const verge = [[1.35,4.85],[4.9,5.55],[8.45,5.55]];
 export const SLOTS = TEAMS.flatMap((team, index) =>
-  [.9, 4.5, 8.1].map((x, slot) => ({
-    id: team + "-" + slot, team,
-    position: [x, .15, index ? 6.3 : -6.3]
-  }))
+  verge.map(([x,offset], slot) => {
+    const z = index ? offset : -offset;
+    return {
+      id: team + "-" + slot, team,
+      position: [x,-.035,z],
+      facing: Math.atan2(4.9-x, -2*z)
+    };
+  })
 );
 
 const MODELS = "scientist doctor teacher cook farmer firefighter artist student woman man grandmother grandfather child superhero astronaut detective robot alien dog cat baby gardener mechanic volunteer musician librarian diplomat astronomer merchant judge executive politician".split(" ");
@@ -178,5 +184,6 @@ export function modelAppearance(figure) {
 }
 
 export function renderableFigure(figure) {
-  return { ...figure, ...modelAppearance(figure), position: SLOTS.find(slot => slot.id === figure.slot).position };
+  const { position, facing } = SLOTS.find(slot => slot.id === figure.slot);
+  return { ...figure, ...modelAppearance(figure), position, facing };
 }

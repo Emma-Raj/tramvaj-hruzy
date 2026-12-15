@@ -1,3 +1,5 @@
+import { SLOTS } from "../demo.js";
+
 export const PROTOTYPE_CHARACTERS = Object.freeze([
   {
     id: "prototype-scientist",
@@ -7,7 +9,7 @@ export const PROTOTYPE_CHARACTERS = Object.freeze([
     model: "scientist",
     color: 0x7d8cff,
     accent: 0xffffff,
-    position: [1.9, .15, 6.3]
+    slot: "team-b-0"
   },
   {
     id: "prototype-firefighter",
@@ -17,7 +19,7 @@ export const PROTOTYPE_CHARACTERS = Object.freeze([
     model: "firefighter",
     color: 0xf05a4f,
     accent: 0xffd84a,
-    position: [4, .15, -6.3]
+    slot: "team-a-1"
   },
   {
     id: "prototype-robot",
@@ -27,8 +29,11 @@ export const PROTOTYPE_CHARACTERS = Object.freeze([
     model: "robot",
     color: 0x52c9c4,
     accent: 0xff9fc2,
-    position: [6.6, .15, 6.3]
+    slot: "team-b-2"
   }
-]);
+].map(card => {
+  const { position, facing } = SLOTS.find(slot => slot.id === card.slot);
+  return { ...card, position, facing };
+}));
 
 export const PROTOTYPE_MODIFIER = "…ale dnes má narozeniny a přinesl svačinu pro všechny.";
