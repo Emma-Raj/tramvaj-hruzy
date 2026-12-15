@@ -104,3 +104,9 @@ Ve scéně i na kartách vycházejí figurky z modulárních kostýmů a rekvizi
 Historická Praha používá společnou kolejovou plochu. Domy skládáme z opakovaných omítek, oblouků, říms, střech, vikýřů a květinových truhlíků. Okenní díly a ozdoby stejné barvy vykresluje Three.js ve skupinách instancí. V pozadí stojí palác, katedrální věže a měděná kupole. Úsporná varianta omezuje zaoblení, vikýře, květiny, holuby a stíny.
 
 Symboly na modifikátorech jsou předem vykreslené reliéfy. Světlo a kontaktní stínování se počítají z výšky jednotlivých vrstev. Zdroj obrázků je v `assets/modifiers/sculpt.py`, přiřazení podle stabilních ID v `js/modifiers.js`. Na telefonu se načítají malé obrázky WebP.
+
+## RC6.1 – Kamera při předání
+
+Figurky každé větve jsou mírně natočené k výchozímu místu své týmové kamery. Delší barevně zakončené pražce navazují na kolej u každé figurky. Kamera rozhodčího stojí na straně příjezdové koleje a míří mezi týmy.
+
+Přechod trvá 1,25 sekundy. Kamera opisuje kratší oblouk kolem plynule posouvaného cíle, se zpomalením na obou koncích. Ruční gesto převezme ovládání. Při předání se veřejné plátno odpojí od obrazovky a jeho vykreslování se pozastaví. Soukromá nabídka vzniká znovu až pro potvrzenou roli. Při změně profilu se ponechá WebGL kontext, kamera i existující figurky.

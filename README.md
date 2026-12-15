@@ -2,9 +2,11 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
-## RC6.1 – Rozmístění figurek
+## RC6.1 – Rozmístění figurek a pohledy rolí
 
-Figurky stojí podél vnějších stran kolejí a dívají se k protější skupině. Příslušnost ke koleji ukazují barevné konce pražců a sloupek se jménem týmu. Stejná místa používají všechny sezony i Praha. [Srovnávací snímky RC5 a RC6.1](docs/rc61/README.md)
+Barevné konce pražců spojují figurky s jejich kolejí. Po potvrzení převzetí počítače vidí každý tým své postavy zepředu. Tramvajista má od tramvaje nadhled na obě stanoviště. Pohled můžete otáčet a přibližovat. Tlačítko **Výchozí pohled role** obnoví záběr pro aktivní roli.
+
+[Snímky všech tří pohledů](docs/rc61-camera/README.md) · [Původní srovnání rozmístění s RC5](docs/rc61/README.md)
 
 ## Release Candidate 5 – Prague Clay City & Audio Polish
 

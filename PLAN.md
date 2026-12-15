@@ -75,3 +75,7 @@ Společné plastelínové ovládání, stop-motion odhalení, kontrola přiřaze
 ## Release Candidate 5 – Praha a zvuk
 
 Dokončeny tři etapy: reliéfní symboly, zvuk výběru a delší výsledková gradace, integrace Prahy. Praktická přejímka na školním počítači a na iPhonu se zaměří na plynulost při otáčení kamery a slyšitelnost efektů ve třídě.
+
+## RC6.1 – Rozmístění figurek a pohledy rolí
+
+Předání profilu propojuje stejnou veřejnou desku se třemi kompozicemi. Oba týmy se dívají čelně na vlastní stanoviště, rozhodčí porovnává koleje z výšky od tramvaje. [Srovnávací snímky](docs/rc61-camera/README.md)

@@ -1,3 +1,4 @@
+import { roleCamera } from "./perspectives.js";
 import { SLOTS, TEAMS } from "../demo.js";
 import { addPrague } from "./prague.js";
 import { poseGuest } from "./guest-pose.js";
@@ -231,7 +232,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   setSeason(theme ?? settings.season);
   const figureLabels = [];
   // Painted sleeper ends and a single stop post identify each railway verge.
-  const sleeperEnd = new RoundedBoxGeometry(.21,.14,.59,2,.055);
+  const sleeperEnd = new RoundedBoxGeometry(.25,.14,1.00,2,.055);
   const marker = new RoundedBoxGeometry(.19,.13,.20,2,.05);
   const pole = new RoundedBoxGeometry(.14,1.05,.14,2,.035);
   const timber = handClay(0x9a785c);
@@ -241,9 +242,9 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     const slots = SLOTS.filter(slot => slot.team === team);
     for (const {position:[x,,z]} of slots) {
       const tip = new THREE.Mesh(sleeperEnd,timber);
-      tip.position.set(x,.065,z-side*.62);
+      tip.position.set(x,.065,z-side*.72);
       const cap = new THREE.Mesh(marker,paint);
-      cap.position.set(0,.028,side*.19);
+      cap.position.set(0,.028,side*.36);
       tip.add(cap);
       scene.add(tip);
     }
@@ -260,7 +261,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     post.add(label);
     figureLabels.push(label);
   }
-  const characters = cards.map((card) => {
+  function addCharacter(card) {
     const character = createCharacter(card);
     const labelElement = document.createElement("div");
     labelElement.className = "character-label";
@@ -268,10 +269,12 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     const label = new CSS2DObject(labelElement);
     label.position.set(0, 3.05, 0);
     character.add(label);
+    character.userData.label=label;
     figureLabels.push(label);
     scene.add(character);
     return character;
-  });
+  }
+  const characters = cards.map(addCharacter);
   const targets = interaction ? [...characters, tram] : characters;
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -359,15 +362,17 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     layoutDue = true;
     const width = container.clientWidth;
     const height = container.clientHeight;
+    if (!width || !height) return;
     camera.aspect = width / height;
     if (interaction) {
       // Keep the tram within the opening shot on tall phone screens.
-      camera.fov = THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(Math.PI*42/360)/Math.min(1,camera.aspect)));
+      camera.fov = THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(Math.PI*42/360)/Math.min(1,camera.aspect*.90)));
     }
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
     labelRenderer.setSize(width, height);
   }
+  const perspective=roleCamera(camera,controls);
   const observer = new ResizeObserver(resize);
   observer.observe(container);
   return {
@@ -398,8 +403,27 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
       renderer.setSize(size.x, size.y, false);
       model.traverse(item => item.geometry?.dispose());
     },
+    syncCards(cards) {
+      // Public figures only grow within a round. A new round creates a new board.
+      for(const card of cards){
+        const figure=characters.find(item=>item.userData.card.id===card.id);
+        if(figure){
+          figure.userData.card=card;
+          figure.userData.label.element.textContent=card.title+(card.modifiers?.length ? " ✦" : "");
+        } else {
+          const added=addCharacter(card);
+          characters.push(added);
+          if(interaction)targets.push(added);
+        }
+      }
+      tooltip.hidden=true;
+      characters.forEach(item=>item.userData.hover=false);
+      layoutDue=true;
+    },
+    goToRole:perspective.go,
     resetCamera() { controls.reset(); },
     render(still = false) {
+      perspective.update(performance.now());
       controls.update();
       const previousLight = lamps.emissiveIntensity;
       if (rangAt !== -Infinity) {

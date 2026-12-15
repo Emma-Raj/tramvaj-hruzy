@@ -119,8 +119,12 @@ export function createUI(root, handlers) {
     }
     bindAction('[data-action="back"]', "click", menu);
   }
-  function renderGame() {
-    clearBoard();
+  function renderGame(takeover=false) {
+    if(board?.suspend && !game.result && game.category!=="reveal"){
+      clearInterval(debateTick);
+      atmosphere("");
+      board.suspend();
+    } else clearBoard();
     const saved = saveMatch(game);
     if (game.result) return results(saved);
     if (game.category === "reveal") return revealScreen();
@@ -145,14 +149,14 @@ export function createUI(root, handlers) {
         </form></article>`;
     }).join("");
     root.innerHTML = `<section class="screen panel game-screen"><header class="game-header"><div><span class="role-badge role-badge--${info.css}">${info.icon} ${escapeHtml(activePlayer(game, view.role))}</span><h2>${isJudge ? "Rozhraní rozhodčího" : "Soukromé rozhraní týmu"}</h2><p>Kolo ${view.round} / ${game.match.total} · ${escapeHtml(view.phase)}</p></div><div class="score" ${game.setup.mode === MODES.CLASSIC ? "hidden" : ""}><span>🔵 ${escapeHtml(view.setup.teamA)}: ${view.scores[ROLES.TEAM_A]}</span><span>🔴 ${escapeHtml(view.setup.teamB)}: ${view.scores[ROLES.TEAM_B]}</span></div><p>${escapeHtml(roster)}</p>
-      ${game.setup.mode === MODES.CLASSIC ? `<details><summary>Trestné body hráčů</summary><p>${game.match.players.map(player => escapeHtml(player.name) + " · " + player.points).join(" / ")}</p></details>` : ""}</header><div class="dashboard"><section class="board"><div class="live-board"><p role="status">Načítám 3D plochu…</p></div><button class="btn" data-action="camera">Srovnat kameru</button><details class="public-figures"><summary>Přehled postav</summary></details><div class="figure-detail" aria-live="polite"></div></section><aside class="private-zone"><h3>${isJudge ? "Pokyny pro rozhodčího" : "Vaše soukromé karty"}</h3>${isJudge ? '<div class="empty">🎩<br>Rozhodčí nevidí soukromé ruce týmů. Před rozhodnutím dejte prostor oběma týmům.</div>' : `<details class="dealt-deck"><summary class="btn btn--primary">Otevřít balíček · 3 rozdané karty</summary><div class="cards">${cards}</div></details>`}<p>${PHASES[game.category][1]}</p><div class="round-actions"></div></aside></div><div class="demo-nav"><button class="btn" data-action="rules">Pravidla</button><button class="btn" data-action="pause">Pauza</button><button class="btn btn--quiet" data-action="menu">Do menu</button></div>${saved ? "" : '<p role="alert">Partii nelze uložit v tomto prohlížeči.</p>'}</section>`;
-    connectBoard(isJudge);
+      ${game.setup.mode === MODES.CLASSIC ? `<details><summary>Trestné body hráčů</summary><p>${game.match.players.map(player => escapeHtml(player.name) + " · " + player.points).join(" / ")}</p></details>` : ""}</header><div class="dashboard"><section class="board"><div class="live-board"><p role="status">Načítám 3D plochu…</p></div><button class="btn" data-action="camera">Výchozí pohled role</button><details class="public-figures"><summary>Přehled postav</summary></details><div class="figure-detail" aria-live="polite"></div></section><aside class="private-zone"><h3>${isJudge ? "Pokyny pro rozhodčího" : "Vaše soukromé karty"}</h3>${isJudge ? '<div class="empty">🎩<br>Rozhodčí nevidí soukromé ruce týmů. Před rozhodnutím dejte prostor oběma týmům.</div>' : `<details class="dealt-deck"><summary class="btn btn--primary">Otevřít balíček · 3 rozdané karty</summary><div class="cards">${cards}</div></details>`}<p>${PHASES[game.category][1]}</p><div class="round-actions"></div></aside></div><div class="demo-nav"><button class="btn" data-action="rules">Pravidla</button><button class="btn" data-action="pause">Pauza</button><button class="btn btn--quiet" data-action="menu">Do menu</button></div>${saved ? "" : '<p role="alert">Partii nelze uložit v tomto prohlížeči.</p>'}</section>`;
+    connectBoard(isJudge,takeover===true);
     bindAction('[data-action="rules"]', "click", () => rules(renderGame));
     bindAction('[data-action="pause"]', "click", pause);
     root.focus();
     bindAction('[data-action="menu"]', "click", menu);
   }
-  function connectBoard(isJudge) {
+  function connectBoard(isJudge,takeover) {
     const publicCards = figures(game);
     const detail = root.querySelector(".figure-detail");
     const list = root.querySelector(".public-figures");
@@ -161,9 +165,13 @@ export function createUI(root, handlers) {
       detail.innerHTML = `<h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
         ${card.modifiers.map(item => `<p><img class="modifier-detail" src="${modifierArt(item.id)}" alt=""><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.description)}</p>`).join("")}`;
     }
-    board = mountBoard(root.querySelector(".live-board"), publicCards, select,
-      (getRoleView(game).privateHand ?? []).map((card, i) => ({ card, canvas: root.querySelectorAll(".card-preview")[i] })),
-      arriving, reducedMotion(),game.setup.season ?? (game.setup.season = resolveTheme(visualSettings().season)));
+    const placeholder=root.querySelector(".live-board");
+    board ??= mountBoard(placeholder);
+    board.show(placeholder,{
+      cards:publicCards, select, role:game.activeRole, takeover,
+      previews:(getRoleView(game).privateHand ?? []).map((card,i)=>({card,canvas:root.querySelectorAll(".card-preview")[i]})),
+      arriving,reduced:reducedMotion(),season:game.setup.season ?? (game.setup.season=resolveTheme(visualSettings().season))
+    });
     if(arriving)effect("step");
     atmosphere(game.setup.season==="prague" ? "prague" : "nature");
     arriving = null;
@@ -327,7 +335,7 @@ export function createUI(root, handlers) {
   function handoff(view) {
     const info = { name: activePlayer(game, view.pendingRole) };
     root.innerHTML = `<section class="screen panel handoff"><div class="handoff__icon" aria-hidden="true">🔒</div><span class="tag">Soukromí chráněno</span><h2>Předejte počítač</h2><p>Na řadě je <strong>${escapeHtml(info.name)}</strong>. Předchozí soukromé karty jsou skryté.</p><p class="notice">Až bude u počítače správný tým nebo rozhodčí, potvrďte převzetí obrazovky.</p><div class="actions" style="justify-content:center"><button class="btn btn--primary" data-action="reveal">Jsem ${escapeHtml(info.name)} – zobrazit obrazovku</button><button class="btn btn--quiet" data-action="menu">Zpět do menu</button></div></section>`;
-    bindAction('[data-action="reveal"]', "click", () => { game = revealPendingRole(game); renderGame(); });
+    bindAction('[data-action="reveal"]', "click", () => { game = revealPendingRole(game); renderGame(true); });
     bindAction('[data-action="menu"]', "click", menu);
   }
   function revealScreen() {

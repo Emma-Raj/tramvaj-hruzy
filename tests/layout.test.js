@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { renderableFigure, SLOTS, TEAMS } from "../js/demo.js";
+import { BOARD_VIEWS, renderableFigure, SLOTS, TEAMS } from "../js/demo.js";
 import { animateCharacters } from "../js/3d/animations.js";
 
 test("stranu a pohled určuje původní ID stanoviště, včetně karty vyložené soupeřem",()=>{
@@ -10,7 +10,11 @@ test("stranu a pohled určuje původní ID stanoviště, včetně karty vyložen
     for(const [n,slot] of row.entries()){
       const card=renderableFigure({id:"negative_001",model:"merchant",slot:slot.id,owner:TEAMS[1-i]});
       const [x,,z]=card.position;
-      assert.ok(Math.cos(card.facing)*z<0);
+      const [eyeX,,eyeZ]=BOARD_VIEWS[team].eye;
+      const distance=Math.hypot(eyeX-x,eyeZ-z);
+      assert.ok(Math.cos(card.facing)*z>0);
+      assert.ok(Math.abs(Math.cos(card.facing)-(eyeZ-z)/distance)<1e-10);
+      assert.ok(Math.abs(Math.sin(card.facing)-(eyeX-x)/distance)<1e-10);
       if(n)assert.ok(x-row[n-1].position[0]>3);
       const character={
         userData:{card,baseY:card.position[1],model:{userData:{legs:[]}}},

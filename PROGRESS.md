@@ -149,3 +149,13 @@ Obě skupiny stojí na terénu podél vnější strany své koleje. Každé mís
 Rozmístění a natočení se odvozují při vykreslení z původního ID stanoviště. Pět různě rozehraných stavů RC5 se 2 až 6 figurkami jsme obnovili v hlavní hře. Všech 25 kombinací počtu figurek a prostředí prošlo kontrolou v Chromiu na šířce 390 px. Ve stavu se šesti figurkami jsme ověřili také dotykové otočení kamery a hranice všech osmi popisků. Vyložené karty, skóre, dobírací balíčky, fáze a číslo kola odpovídaly původnímu uložení. Prošlo všech 24 automatických testů.
 
 [Srovnání stejné partie v RC5 a RC6.1](docs/rc61/README.md)
+
+## RC6.1 – Perspektivy týmů a tramvajisty
+
+Po potvrzení převzetí se veřejná deska během 1,25 sekundy otočí k aktivnímu týmu nebo k tramvajistovi. Figurky stojí podél barevně označených pražců a čelem ke své týmové kameře. Obě větve mají společný rozhodcovský pohled od tramvaje. Ruční otočení přeruší přelet a tlačítko **Výchozí pohled role** obnoví příslušný záběr. Při omezeném pohybu je přechod okamžitý.
+
+Předávací obrazovka odpojí veřejnou plochu a skryje soukromé rozhraní. Po potvrzení se připojí stejná 3D scéna. Rozmístění i pohled vycházejí z existujících údajů o stanovišti a roli.
+
+V Chromiu jsme ověřili předání A → B → rozhodčí, skrytí plochy a soukromých karet při předávání, všech pět prostředí, ruční otočení a návrat kamery. Mobilní ověření proběhlo v emulaci s dotykem, omezeným pohybem a uloženými stavy RC5 se dvěma až šesti figurkami. Regresní sada obsahuje 24 testů.
+
+[Srovnání výchozích perspektiv stejné partie](docs/rc61-camera/README.md)
