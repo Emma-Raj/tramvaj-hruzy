@@ -11,6 +11,7 @@ export function mountBoard(container) {
     cancelAnimationFrame(frame);
     view=null;
     container.querySelector(".board-tools")?.remove();
+    container.querySelector(".figure-detail")?.remove();
     container.remove();
   }
   async function show(placeholder,next) {
@@ -24,7 +25,7 @@ export function mountBoard(container) {
       if(disposed || revision!==generation)return;
       if(!world){
         season=next.season;
-        world=createWorld(container,[],card=>view?.select(card),true,season);
+        world=createWorld(container,[],(card,pin)=>view?.select(card,pin),true,season);
       }
       if(next.season!==season){season=next.season;world.setSeason(season);}
       world.syncCards(next.cards.map(renderableFigure));

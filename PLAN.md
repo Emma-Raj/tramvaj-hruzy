@@ -79,3 +79,7 @@ Dokončeny tři etapy: reliéfní symboly, zvuk výběru a delší výsledková 
 ## RC6.1 – Rozmístění figurek a pohledy rolí
 
 Předání profilu propojuje stejnou veřejnou desku se třemi kompozicemi. Oba týmy se dívají čelně na vlastní stanoviště, rozhodčí porovnává koleje z výšky od tramvaje. [Srovnávací snímky](docs/rc61-camera/README.md)
+
+## RC6.5 – Čelnější kamera a detail figurky
+
+Upravené záběry rolí, volný prostor před kulisami, souvislé kolejové lože a připínatelný detail postav. [Porovnání pohledů před úpravou a po ní](docs/rc65/README.md)

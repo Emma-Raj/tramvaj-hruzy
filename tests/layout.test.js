@@ -31,3 +31,15 @@ test("stranu a pohled určuje původní ID stanoviště, včetně karty vyložen
     }
   }
 });
+
+test("týmové pohledy mají mírný nadhled a rozhodčí vidí střed mezi kolejemi",()=>{
+  for (const team of TEAMS) {
+    const {eye,aim}=BOARD_VIEWS[team];
+    const distance=Math.hypot(eye[0]-aim[0],eye[2]-aim[2]);
+    const pitch=Math.atan2(eye[1]-aim[1],distance)*180/Math.PI;
+    assert.ok(pitch>=10 && pitch<=22);
+    assert.ok(SLOTS.filter(slot=>slot.team===team).every(slot=>Math.sign(slot.position[2])===Math.sign(aim[2])));
+  }
+  assert.equal(BOARD_VIEWS.judge.aim[2],0);
+  assert.ok(BOARD_VIEWS.judge.eye[1]>BOARD_VIEWS[TEAMS[0]].eye[1]);
+});

@@ -4,19 +4,19 @@ import { createPrototypeGame, ROLES } from "./game.js";
 export const TEAMS = [ROLES.TEAM_A, ROLES.TEAM_B];
 // Camera and figures use the same standpoints in every environment.
 export const BOARD_VIEWS = {
-  [ROLES.TEAM_A]: { eye:[6.5,11.3,-12.4], aim:[4.6,1,-3.4] },
-  [ROLES.TEAM_B]: { eye:[2.7,11.3,12.4], aim:[4.6,1,3.4] },
-  [ROLES.JUDGE]: { eye:[-15.5,14,7], aim:[2,.9,0] }
+  [ROLES.TEAM_A]: { eye:[6.1,4.35,-14.5], aim:[4.7,1.35,-4.5] },
+  [ROLES.TEAM_B]: { eye:[3.3,4.35,14.5], aim:[4.7,1.35,4.5] },
+  [ROLES.JUDGE]: { eye:[-16.5,8,5.5], aim:[2.3,1.2,0] }
 };
 // Keep the RC5 slot IDs. Both verges follow the outside of the curved tracks.
-const verge = [[.85,4.65],[4.8,5.45],[8.75,5.45]];
+const verge = [[.85,4.4],[4.8,5.24],[8.75,5.24]];
 export const SLOTS = TEAMS.flatMap((team, index) =>
   verge.map(([x,offset], slot) => {
     const z = index ? offset : -offset;
     const [eyeX,,eyeZ] = BOARD_VIEWS[team].eye;
     return {
       id: team + "-" + slot, team,
-      position: [x,-.035,z],
+      position: [x,.055,z],
       facing: Math.atan2(eyeX-x,eyeZ-z)
     };
   })

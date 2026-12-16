@@ -17,7 +17,7 @@ function standard(color, options = {}) { return new THREE.MeshStandardMaterial({
 
 function addMeadow(scene) {
   const meadow = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), standard(0x86ab60));
-  meadow.scale.set(21, .5, 18);
+  meadow.scale.set(38, .5, 33);
   meadow.position.y = -.51;
   meadow.receiveShadow = true;
   scene.add(meadow);
@@ -26,7 +26,7 @@ function addMeadow(scene) {
   const trunkMaterial = standard(0x856448);
   for (let i = 0; i < 32; i += 1) {
     const angle = (i / 32) * Math.PI * 2 + (i % 3) * .11;
-    const radius = 12.5 + (i % 5) * .72;
+    const radius = 1 + (i % 5) * .032;
     const tree = new THREE.Group();
     const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(.18, 1.15, 4, 8), trunkMaterial);
     trunk.position.y = .7;
@@ -37,7 +37,7 @@ function addMeadow(scene) {
       crown.scale.set(.74, 1 + (i % 4) * .14, .77);
       tree.add(crown);
     }
-    tree.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+    tree.position.set(1 + Math.cos(angle) * radius * 30, 0, Math.sin(angle) * radius * 25);
     tree.rotation.y = angle;
     tree.traverse((item) => { if (item.isMesh) { item.castShadow = true; item.receiveShadow = true; } });
     scene.add(tree);
@@ -55,6 +55,26 @@ function addTracks(scene) {
   ];
   for (const route of routes) {
     const path = new THREE.CatmullRomCurve3(route.map(([x, z]) => new THREE.Vector3(x, .11, z)));
+    // One continuous clay shoulder shares the rail bed and supports all three pieces.
+    const branch = Math.sign(route.at(-1)[1]);
+    if (branch) {
+      const inner = [], outer = [];
+      for (let i=0; i<=32; i++) {
+        const t=i/32, point=path.getPointAt(t), tangent=path.getTangentAt(t);
+        const width=.76 + .98 * Math.min(1,t*3);
+        for (const [edge,d] of [[inner,.15],[outer,width]]) {
+          edge.push(new THREE.Vector2(point.x-tangent.z*d*branch, -(point.z+tangent.x*d*branch)));
+        }
+      }
+      const outline=new THREE.Shape([...inner,...outer.reverse()]);
+      const bed=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{
+        depth:.045, bevelEnabled:true, bevelThickness:.025, bevelSize:.06, bevelSegments:2
+      }),handClay(branch>0 ? 0xc98d78 : 0x84a8a3));
+      bed.rotation.x=-Math.PI/2;
+      bed.position.y=-.018;
+      bed.receiveShadow=true;
+      scene.add(bed);
+    }
     for (const side of [-.62, .62]) {
       const points = Array.from({ length: 41 }, (_, i) => {
         const point = path.getPointAt(i / 40);
@@ -166,6 +186,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   labelRenderer.domElement.style.position = "absolute";
   labelRenderer.domElement.style.inset = "0";
   labelRenderer.domElement.style.pointerEvents = "none";
+  labelRenderer.domElement.style.zIndex = "1";
   container.append(labelRenderer.domElement);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -174,9 +195,21 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   controls.minDistance = 9;
   controls.maxDistance = 28;
   controls.minPolarAngle = .45;
-  controls.maxPolarAngle = Math.PI / 2.08;
+  controls.maxPolarAngle = interaction ? THREE.MathUtils.degToRad(74) : Math.PI / 2.08;
   controls.target.set(0,cityView ? 2.45 : 1.1,0);
   controls.saveState();
+  // Keep the entire manual orbit and role flights inside the scenery perimeter.
+  function keepCameraClear() {
+    const eye=camera.position, aim=controls.target;
+    let fraction=1;
+    for (const [axis,min,max] of [["x",-18,20],["z",-15.8,15.8]]) {
+      const value=eye[axis];
+      if (value<min || value>max) {
+        fraction=Math.min(fraction,((value<min ? min : max)-aim[axis])/(value-aim[axis]));
+      }
+    }
+    if (fraction<1) eye.lerp(aim,1-fraction);
+  }
   scene.add(new THREE.HemisphereLight(0xfff3df, 0x687953, 1.8));
   const sun = new THREE.DirectionalLight(0xffedcd, 2.1);
   sun.position.set(-8, 16, 10);
@@ -231,23 +264,10 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   }
   setSeason(theme ?? settings.season);
   const figureLabels = [];
-  // Painted sleeper ends and a single stop post identify each railway verge.
-  const sleeperEnd = new RoundedBoxGeometry(.25,.14,1.00,2,.055);
-  const marker = new RoundedBoxGeometry(.19,.13,.20,2,.05);
   const pole = new RoundedBoxGeometry(.14,1.05,.14,2,.035);
-  const timber = handClay(0x9a785c);
   for (const [index,team] of TEAMS.entries()) {
     const paint = handClay(index ? 0xc47a67 : 0x6199a9);
-    const side = index ? 1 : -1;
     const slots = SLOTS.filter(slot => slot.team === team);
-    for (const {position:[x,,z]} of slots) {
-      const tip = new THREE.Mesh(sleeperEnd,timber);
-      tip.position.set(x,.065,z-side*.72);
-      const cap = new THREE.Mesh(marker,paint);
-      cap.position.set(0,.028,side*.36);
-      tip.add(cap);
-      scene.add(tip);
-    }
     const [lastX,,lastZ] = slots.at(-1).position;
     const post = new THREE.Mesh(pole,paint);
     post.position.set(lastX+1.35,.47,lastZ);
@@ -261,13 +281,22 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     post.add(label);
     figureLabels.push(label);
   }
+  function labelText(card) {
+    const count=card.modifiers?.length ?? 0;
+    return count ? card.title+" · "+count+" "+(count===1 ? "modifikátor" : count<5 ? "modifikátory" : "modifikátorů") : card.title;
+  }
   function addCharacter(card) {
     const character = createCharacter(card);
     const labelElement = document.createElement("div");
     labelElement.className = "character-label";
-    labelElement.textContent = card.title + (card.modifiers?.length ? " ✦" : "");
+    labelElement.textContent = labelText(card);
     const label = new CSS2DObject(labelElement);
-    label.position.set(0, 3.05, 0);
+    // Measure once at full scale, before the entrance animation starts.
+    character.scale.setScalar(1);
+    const top=new THREE.Box3().setFromObject(character).max.y-character.position.y;
+    character.userData.headHeight=top;
+    label.position.set(0,top+.5,0);
+    character.scale.setScalar(.001);
     character.add(label);
     character.userData.label=label;
     figureLabels.push(label);
@@ -288,11 +317,16 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   const tooltip = document.createElement("div");
   tooltip.className = "figure-tooltip";
   tooltip.hidden = true;
+  let hovered;
+  function previewHover(card) {
+    if (card!==hovered) { hovered=card; onSelect(card,false); }
+  }
   if (interaction) {
     container.append(tooltip);
     canvas.addEventListener("pointermove", event => {
       if (event.pointerType !== "mouse" || event.buttons) {
         tooltip.hidden = true;
+        previewHover(undefined);
         return;
       }
       aim(event);
@@ -303,10 +337,11 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
         if(over&&!figure.userData.hover)figure.userData.reaction=performance.now();
         figure.userData.hover=over;
       }
-      tooltip.hidden = !hit;
-      if (hit) tooltip.textContent = card ? card.description : "Zazvonit na tramvaj";
+      previewHover(card);
+      tooltip.hidden = !hit || Boolean(card);
+      tooltip.textContent = "Zazvonit na tramvaj";
     });
-    canvas.addEventListener("pointerleave", () => { tooltip.hidden = true;characters.forEach(f=>f.userData.hover=false); });
+    canvas.addEventListener("pointerleave", () => { previewHover(undefined);tooltip.hidden = true;characters.forEach(f=>f.userData.hover=false); });
   }
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0) { gesture = null; return; }
@@ -339,20 +374,49 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     const tools = container.querySelector(".board-tools");
     if (tools) placed.push({x:tools.offsetLeft,y:tools.offsetTop,w:tools.offsetWidth,h:tools.offsetHeight});
     const width = container.clientWidth, height = container.clientHeight;
+    // Reserve the projected face of every figure before laying out any name.
+    // The short animals and the tall human models have different head heights.
+    for (const figure of characters) {
+      projected.copy(figure.position);
+      projected.y+=figure.userData.headHeight*.83;
+      const distance=projected.distanceTo(camera.position);
+      const pixelsPerUnit=height/(2*distance*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
+      projected.project(camera);
+      const radius=.55*pixelsPerUnit;
+      placed.push({x:(projected.x+1)*width/2-radius,y:(1-projected.y)*height/2-radius,
+        w:2*radius,h:2*radius});
+    }
     for (const label of figureLabels) {
       label.getWorldPosition(projected).project(camera);
       const element = label.element;
       const w = element.offsetWidth, h = element.offsetHeight;
       const anchor = (projected.x + 1) * width / 2;
-      const x = Math.max(0, Math.min(width-w, anchor-w/2));
-      const top = (1-projected.y)*height/2-h/2;
-      const preferred = Math.max(0,Math.min(height-h,top));
-      const neighbors = placed.filter(rect => x < rect.x+rect.w+3 && x+w+3 > rect.x);
-      const candidates = [preferred,...neighbors.flatMap(rect=>[rect.y-h-4,rect.y+rect.h+4])];
-      const y = candidates.filter(y=>y>=0 && y+h<=height)
-        .sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred))
-        .find(y=>neighbors.every(rect=>y+h+3<=rect.y || y>=rect.y+rect.h+3)) ?? preferred;
-      element.style.translate = `${Math.round(x+w/2-anchor)}px ${Math.round(y-top)}px`;
+      const left = anchor-w/2, top = (1-projected.y)*height/2-h/2;
+      const clampX=x=>Math.max(0, Math.min(width-w,x));
+      const preferred=Math.max(0,Math.min(height-h,top));
+      let best=Infinity, x=clampX(left), y=preferred;
+      // Try both sides of nearby obstacles as well as above and below them.
+      const columns=[left,...placed.flatMap(rect=>[rect.x-w-4,rect.x+rect.w+4])];
+      for(const column of columns){
+        const cx=clampX(column);
+        if ((cx-left)**2>=best) continue;
+        const neighbors=placed.filter(rect=>cx<rect.x+rect.w+3 && cx+w+3>rect.x);
+        for(const cy of [preferred,...neighbors.flatMap(rect=>[rect.y-h-4,rect.y+rect.h+4])]){
+          const cost=(cx-left)**2+(cy-top)**2;
+          if(cost>=best || cy<0 || cy+h>height)continue;
+          if(neighbors.every(rect=>cy+h+3<=rect.y || cy>=rect.y+rect.h+3)){
+            best=cost; x=cx; y=cy;
+          }
+        }
+      }
+      const dx=left-x, dy=top-y, distance=Math.hypot(dx,dy);
+      element.style.translate = `${Math.round(-dx)}px ${Math.round(-dy)}px`;
+      // Connect a displaced name to its original anchor just over the model.
+      const edge=Math.min(w/(2*Math.abs(dx)),h/(2*Math.abs(dy)),1);
+      element.style.setProperty("--guide-length",Math.max(0,distance*(1-edge))+"px");
+      element.style.setProperty("--guide-x",dx*edge+"px");
+      element.style.setProperty("--guide-y",dy*edge+"px");
+      element.style.setProperty("--guide-angle",Math.atan2(dy,dx)+"rad");
       placed.push({x,y,w,h});
     }
   }
@@ -409,13 +473,14 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
         const figure=characters.find(item=>item.userData.card.id===card.id);
         if(figure){
           figure.userData.card=card;
-          figure.userData.label.element.textContent=card.title+(card.modifiers?.length ? " ✦" : "");
+          figure.userData.label.element.textContent=labelText(card);
         } else {
           const added=addCharacter(card);
           characters.push(added);
           if(interaction)targets.push(added);
         }
       }
+      hovered=undefined;
       tooltip.hidden=true;
       characters.forEach(item=>item.userData.hover=false);
       layoutDue=true;
@@ -425,6 +490,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     render(still = false) {
       perspective.update(performance.now());
       controls.update();
+      if(interaction)keepCameraClear();
       const previousLight = lamps.emissiveIntensity;
       if (rangAt !== -Infinity) {
         const t = Math.min(1,(performance.now()-rangAt)/850);

@@ -159,3 +159,15 @@ Předávací obrazovka odpojí veřejnou plochu a skryje soukromé rozhraní. Po
 V Chromiu jsme ověřili předání A → B → rozhodčí, skrytí plochy a soukromých karet při předávání, všech pět prostředí, ruční otočení a návrat kamery. Mobilní ověření proběhlo v emulaci s dotykem, omezeným pohybem a uloženými stavy RC5 se dvěma až šesti figurkami. Regresní sada obsahuje 24 testů.
 
 [Srovnání výchozích perspektiv stejné partie](docs/rc61-camera/README.md)
+
+## RC6.5 – Kamera a detail figurky
+
+Týmové kamery sestoupily z výšky 11,3 na 4,35 jednotky scény. Snížil se i pohled tramvajisty. Souvislé barevné lože sleduje křivku větve od výhybky a nese její figurky. Domy, lampy a les lemují volný prostor kolem desky. Výchozí úhly, ruční oběh a zoom sdílejí stejné hranice ve všech prostředích.
+
+Příčinou neúplného náhledu bylo zobrazení. Uložená figurka už obsahovala všechny aplikované modifikátory. Původní popisek přidával hvězdu a náhled při najetí četl jen popis základní karty. Nyní je nad figurkou počet modifikátorů. Dočasný i připnutý detail na desce sdílejí původní popis, názvy, symboly a úplné texty všech přidaných schopností. Delší seznam lze po připnutí posouvat.
+
+Prošlo 25 regresních testů. V Chromiu jsme ověřili předávání A → B → rozhodčí, skrytí soukromých karet, ruční otočení a návrat ke zvolené roli, všech pět prostředí a obnovu stavů RC5 se dvěma až šesti figurkami. Myší a emulovaným dotykem jsme otevřeli a zavřeli detail téže figurky se dvěma modifikátory. Mobilní test použil šířku 390 px a omezený pohyb.
+
+V každém prostředí jsme porovnali polohu kamery s objemy statických kulis při všech šesti směrech předání v krocích po 25 ms. Prověřili jsme také 24 směrů ručního oběhu při třech vzdálenostech a přímé výhledy ke stanovištím ze tří rolí. Praktické ověření rychlosti na fyzickém telefonu a školním počítači zůstává otevřené.
+
+[Snímky stejné partie v RC6.1 a RC6.5](docs/rc65/README.md)

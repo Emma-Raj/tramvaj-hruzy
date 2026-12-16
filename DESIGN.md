@@ -110,3 +110,11 @@ Symboly na modifikátorech jsou předem vykreslené reliéfy. Světlo a kontaktn
 Figurky každé větve jsou mírně natočené k výchozímu místu své týmové kamery. Delší barevně zakončené pražce navazují na kolej u každé figurky. Kamera rozhodčího stojí na straně příjezdové koleje a míří mezi týmy.
 
 Přechod trvá 1,25 sekundy. Kamera opisuje kratší oblouk kolem plynule posouvaného cíle, se zpomalením na obou koncích. Ruční gesto převezme ovládání. Při předání se veřejné plátno odpojí od obrazovky a jeho vykreslování se pozastaví. Soukromá nabídka vzniká znovu až pro potvrzenou roli. Při změně profilu se ponechá WebGL kontext, kamera i existující figurky.
+
+## RC6.5 – Kamera v úrovni postav a výtvarný standard
+
+Výtvarnou předlohou je fyzická plastelínová maketa pro stop-motion film. Jeden objekt může kombinovat několik odstínů téže barvy, třeba tmavší lem rukávu a světlejší šev. Švy, přehyby, knoflíky a promáčknutí mají vlastní objem a mírně nepravidelnou siluetu. Matné materiály a měkké boční světlo pomáhají těmto detailům vyniknout. Otisk prstu je místní detail povrchu. Tento standard platí pro další tvorbu modelů.
+
+Oba týmy sledují obličeje přibližně ze 17° nad vodorovnou rovinou. Rozhodčí stojí výš u příjezdové koleje a vidí rozvětvení. Souvislý probarvený okraj kolejového lože propojuje pražce a figurky po celé délce větve. Převzetí kamery, ruční oběh a zoom se pohybují uvnitř volného prostoru před kulisami.
+
+Popisek nad figurkou uvádí počet aplikovaných modifikátorů. Detail v rohu plochy ukazuje původní kartu a jednotlivé schopnosti s jejich symboly. Najetí otevře dočasný náhled, klepnutí jej připne. Během předávání počítače se panel odstraní.

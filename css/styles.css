@@ -249,3 +249,22 @@ h2 { font-size:clamp(1.7rem,4vw,2.9rem); letter-spacing:-.04em; line-height:1.04
 @media (prefers-reduced-motion:no-preference) {
  .game-header .role-badge { animation:clay-loading 420ms ease-out reverse; }
 }
+
+.live-board .figure-detail {
+  position:absolute; z-index:3; left:.55rem; bottom:.55rem; margin:0;
+  width:min(24rem,calc(100% - 1.1rem)); max-height:70%; overflow:auto;
+  padding:.65rem .85rem; box-sizing:border-box; border:2px solid #9a8065;
+  border-radius:1rem; background:var(--paper); box-shadow:0 3px 12px #503b3440;
+  pointer-events:none; line-height:1.35;
+}
+.figure-detail.pinned { pointer-events:auto; }
+.figure-detail h3,.figure-detail h4,.figure-detail p {margin:.25rem 0;}
+.figure-detail .detail-close {float:right; min-width:2.5rem; min-height:2.5rem; border-radius:50%; cursor:pointer;}
+.live-board .character-label::after {
+  content:""; position:absolute; pointer-events:none; height:1px;
+  left:calc(50% + var(--guide-x,0px)); top:calc(50% + var(--guide-y,0px));
+  width:var(--guide-length,0px); background:#71593fc9;
+  transform-origin:left center; transform:rotate(var(--guide-angle,0rad));
+}
+.live-board .figure-detail .modifier-detail {width:2.1rem; margin-right:.35rem;}
+.live-board .figure-tooltip {z-index:2;}

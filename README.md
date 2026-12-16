@@ -2,6 +2,10 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
+## RC6.5 – Kamera a detail figurky
+
+Každý tým vidí vlastní postavy čelně z mírného nadhledu. Najetím na figurku zobrazíte kartu a všechny její schopnosti. Kliknutím nebo klepnutím detail připnete a křížkem jej zavřete. Stejný detail je přístupný také přes **Přehled postav**. [Srovnávací snímky všech tří rolí](docs/rc65/README.md)
+
 ## RC6.1 – Rozmístění figurek a pohledy rolí
 
 Barevné konce pražců spojují figurky s jejich kolejí. Po potvrzení převzetí počítače vidí každý tým své postavy zepředu. Tramvajista má od tramvaje nadhled na obě stanoviště. Pohled můžete otáčet a přibližovat. Tlačítko **Výchozí pohled role** obnoví záběr pro aktivní roli.

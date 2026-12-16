@@ -112,11 +112,11 @@ export function addPrague(group,low) {
       }
     }
   }
-  [-10,-6.5,-3,.5,4,7.5,11].forEach((x,i)=>house(x,-10.7-.38*Math.cos(i),.04*Math.sin(i),i));
-  house(-13,-6.1,1.13,7);house(-14,-1.7,1.25,8);
-  house(14,-6.4,-1.16,9);house(15,-2.5,-1.22,10);
+  [-10,-6.5,-3,.5,4,7.5,11].forEach((x,i)=>house(x,-19.4-.38*Math.cos(i),.04*Math.sin(i),i));
+  house(-21,-6.1,1.13,7);house(-2.2,19.1,3.09,8);
+  house(23,-6.4,-1.16,9);house(1.3,19.4,3.18,10);
   // Hradčany ridge: a long palace, cathedral nave and paired gothic spires.
-  place(-3,-16.3,-.08);
+  place(-3,-25,-.08);
   part(bead,0x91a18a,0,1,-1,25,5.6,6);
   part(block,0xdfc49f,-.5,4.35,0,16.3,1.8,2);
   part(roof,tile,-.5,5.22,0,2.22,1.44,16.6,Math.PI/2);
@@ -132,7 +132,7 @@ export function addPrague(group,low) {
   }
   for(let i=0;i<16;i++) part(arch,glass,-8+i,4.22,1.02,.37,.68,.12);
   // Copper onion dome and lantern above the Lesser Town rooftops.
-  place(-10.2,-12,.10);
+  place(-10.2,-21.5,.10);
   part(block,0xe7c497,0,3.8,0,2.13,3.4,1.9);
   part(block,plaster,0,5.50,0,2.25,.25,2.02);
   part(dome,copper,0,5.57,0,2.16,1.45,2.04);
@@ -141,7 +141,7 @@ export function addPrague(group,low) {
   part(bead,honey,0,7.94,0,.15,.21,.15);
   place(0,0,0);
   for(const x of [-9,-3,3,9]){
-    const z=-8.55;
+    const z=-17;
     part(block,iron,x,1.14,z,.11,2.16,.11);
     part(block,iron,x,.18,z,.32,.35,.32);
     part(bead,0xffdb9c,x,2.44,z,.41,.58,.41);
@@ -170,8 +170,8 @@ export function addPrague(group,low) {
     birds.push({bird,wings});
   }
   for(const x of [-7,6]){
-    blob(group,tile,x,.30,-8.6,.85,.67,.85);
-    const tuft=new T.Group();tuft.position.set(x,.53,-8.6);group.add(tuft);blooms.push(tuft);
+    blob(group,tile,x,.30,-17.1,.85,.67,.85);
+    const tuft=new T.Group();tuft.position.set(x,.53,-17.1);group.add(tuft);blooms.push(tuft);
     blob(tuft,0x829e71,0,.12,0,.80,.52,.64);
     for(let i=0;i<5;i++)blob(tuft,petals[i%3],.29*Math.cos(i*2),.34+.055*(i%2),.22*Math.sin(i*2),.19,.18,.17);
   }

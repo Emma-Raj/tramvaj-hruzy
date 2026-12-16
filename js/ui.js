@@ -149,7 +149,7 @@ export function createUI(root, handlers) {
         </form></article>`;
     }).join("");
     root.innerHTML = `<section class="screen panel game-screen"><header class="game-header"><div><span class="role-badge role-badge--${info.css}">${info.icon} ${escapeHtml(activePlayer(game, view.role))}</span><h2>${isJudge ? "Rozhraní rozhodčího" : "Soukromé rozhraní týmu"}</h2><p>Kolo ${view.round} / ${game.match.total} · ${escapeHtml(view.phase)}</p></div><div class="score" ${game.setup.mode === MODES.CLASSIC ? "hidden" : ""}><span>🔵 ${escapeHtml(view.setup.teamA)}: ${view.scores[ROLES.TEAM_A]}</span><span>🔴 ${escapeHtml(view.setup.teamB)}: ${view.scores[ROLES.TEAM_B]}</span></div><p>${escapeHtml(roster)}</p>
-      ${game.setup.mode === MODES.CLASSIC ? `<details><summary>Trestné body hráčů</summary><p>${game.match.players.map(player => escapeHtml(player.name) + " · " + player.points).join(" / ")}</p></details>` : ""}</header><div class="dashboard"><section class="board"><div class="live-board"><p role="status">Načítám 3D plochu…</p></div><button class="btn" data-action="camera">Výchozí pohled role</button><details class="public-figures"><summary>Přehled postav</summary></details><div class="figure-detail" aria-live="polite"></div></section><aside class="private-zone"><h3>${isJudge ? "Pokyny pro rozhodčího" : "Vaše soukromé karty"}</h3>${isJudge ? '<div class="empty">🎩<br>Rozhodčí nevidí soukromé ruce týmů. Před rozhodnutím dejte prostor oběma týmům.</div>' : `<details class="dealt-deck"><summary class="btn btn--primary">Otevřít balíček · 3 rozdané karty</summary><div class="cards">${cards}</div></details>`}<p>${PHASES[game.category][1]}</p><div class="round-actions"></div></aside></div><div class="demo-nav"><button class="btn" data-action="rules">Pravidla</button><button class="btn" data-action="pause">Pauza</button><button class="btn btn--quiet" data-action="menu">Do menu</button></div>${saved ? "" : '<p role="alert">Partii nelze uložit v tomto prohlížeči.</p>'}</section>`;
+      ${game.setup.mode === MODES.CLASSIC ? `<details><summary>Trestné body hráčů</summary><p>${game.match.players.map(player => escapeHtml(player.name) + " · " + player.points).join(" / ")}</p></details>` : ""}</header><div class="dashboard"><section class="board"><div class="live-board"><p role="status">Načítám 3D plochu…</p></div><button class="btn" data-action="camera">Výchozí pohled role</button><details class="public-figures"><summary>Přehled postav</summary></details><div class="figure-detail" aria-label="Detail figurky" role="region" hidden></div></section><aside class="private-zone"><h3>${isJudge ? "Pokyny pro rozhodčího" : "Vaše soukromé karty"}</h3>${isJudge ? '<div class="empty">🎩<br>Rozhodčí nevidí soukromé ruce týmů. Před rozhodnutím dejte prostor oběma týmům.</div>' : `<details class="dealt-deck"><summary class="btn btn--primary">Otevřít balíček · 3 rozdané karty</summary><div class="cards">${cards}</div></details>`}<p>${PHASES[game.category][1]}</p><div class="round-actions"></div></aside></div><div class="demo-nav"><button class="btn" data-action="rules">Pravidla</button><button class="btn" data-action="pause">Pauza</button><button class="btn btn--quiet" data-action="menu">Do menu</button></div>${saved ? "" : '<p role="alert">Partii nelze uložit v tomto prohlížeči.</p>'}</section>`;
     connectBoard(isJudge,takeover===true);
     bindAction('[data-action="rules"]', "click", () => rules(renderGame));
     bindAction('[data-action="pause"]', "click", pause);
@@ -161,9 +161,19 @@ export function createUI(root, handlers) {
     const detail = root.querySelector(".figure-detail");
     const list = root.querySelector(".public-figures");
     const actions = root.querySelector(".round-actions");
-    function select(card) {
-      detail.innerHTML = `<h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
-        ${card.modifiers.map(item => `<p><img class="modifier-detail" src="${modifierArt(item.id)}" alt=""><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.description)}</p>`).join("")}`;
+    let pinned=false;
+    function select(card,pin=true) {
+      if (!pin && pinned) return;
+      pinned=Boolean(pin && card);
+      detail.hidden=!card;
+      detail.classList.toggle("pinned",pinned);
+      if (!card) { detail.replaceChildren(); return; }
+      const modifiers=card.modifiers ?? [];
+      detail.innerHTML = `${pinned ? '<button type="button" class="detail-close" aria-label="Zavřít detail">×</button>' : ""}
+        <h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
+        ${modifiers.length ? "<h4>Přidané schopnosti a modifikátory</h4>" : ""}
+        ${modifiers.map(item => `<p><img class="modifier-detail" src="${modifierArt(item.id)}" alt=""><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.description)}</p>`).join("")}`;
+      detail.querySelector("button")?.addEventListener("click",()=>select(null));
     }
     const placeholder=root.querySelector(".live-board");
     board ??= mountBoard(placeholder);
@@ -176,6 +186,7 @@ export function createUI(root, handlers) {
     atmosphere(game.setup.season==="prague" ? "prague" : "nature");
     arriving = null;
     const viewport=root.querySelector(".live-board");
+    viewport.append(detail);
     const toolbar=document.createElement("div");
     toolbar.className="board-tools";
     toolbar.setAttribute("role","group");
@@ -222,7 +233,10 @@ export function createUI(root, handlers) {
       const location = SLOTS.find(slot => slot.id === card.slot);
       row.innerHTML = `<button class="btn" type="button">${escapeHtml(card.title)}</button>
         <span>${location.team === TEAMS[0] ? "Tým A" : "Tým B"}</span>`;
-      row.querySelector("button").onclick = () => select(card);
+      row.querySelector("button").onclick = () => {
+        select(card);
+        detail.querySelector("button").focus();
+      };
       list.append(row);
     }
     const choices = root.querySelectorAll(".card-choice input");
