@@ -2,6 +2,10 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
+## RC6.6 – Obnovený les a kolejová stanoviště
+
+Ve všech čtyřech sezonách obklopuje desku blízký les. Každá figurka stojí mezi kolejnicemi na vlastním pražci. Bonusové osobnosti najdete v Kolekci, automatické návštěvy mezi koly jsou dočasně vypnuté. [Srovnání tří verzí a všechny pohledy na sezony](docs/rc66/README.md)
+
 ## RC6.5 – Kamera a detail figurky
 
 Každý tým vidí vlastní postavy čelně z mírného nadhledu. Najetím na figurku zobrazíte kartu a všechny její schopnosti. Kliknutím nebo klepnutím detail připnete a křížkem jej zavřete. Stejný detail je přístupný také přes **Přehled postav**. [Srovnávací snímky všech tří rolí](docs/rc65/README.md)
@@ -25,8 +29,6 @@ Všech 40 modifikátorů používá jeden z deseti původních plastelínových 
 Hlavní hra obsahuje klasickou partii a režim pevných týmů, soukromé předávací obrazovky, průběžné ukládání a výsledky. Vyberte kartu a potvrďte ji. Hra umístí figurku podle pravidel, u modifikátoru vyberte cílovou postavu. Na kartách i na kolejích se používá stejných 32 herních modelů. Kolekce obsahuje 40 pozitivních karet, 40 negativních, 40 modifikátorů a 11 fiktivních hostů. Každý host má vlastní portrét a krátké gesto.
 
 Na herní ploše klepněte na červenou tramvaj. Dvakrát zazvoní, rozsvítí světla a zhoupne se. Hlasitost upravíte v Nastavení posuvníkem **Efekty**.
-
-Ve hře alespoň na čtyři kola s povolenými hosty uvidíte v prvních třech přestávkách Ewu Farnou, Filipa Kaletu a Petra Pavla v náhodném pořadí. Další hosté přicházejí bez opakování až do vyčerpání sady. Poslední kolo končí výsledky celé partie.
 
 [Srovnávací snímky RC3 a RC4](docs/rc4/README.md)
 

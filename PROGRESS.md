@@ -171,3 +171,15 @@ Prošlo 25 regresních testů. V Chromiu jsme ověřili předávání A → B �
 V každém prostředí jsme porovnali polohu kamery s objemy statických kulis při všech šesti směrech předání v krocích po 25 ms. Prověřili jsme také 24 směrů ručního oběhu při třech vzdálenostech a přímé výhledy ke stanovištím ze tří rolí. Praktické ověření rychlosti na fyzickém telefonu a školním počítači zůstává otevřené.
 
 [Snímky stejné partie v RC6.1 a RC6.5](docs/rc65/README.md)
+
+## RC6.6 – Obnova přírody a kolejových stanovišť
+
+Srovnání s RC6.1 odhalilo příčinu prázdné louky. RC6.5 přesunula celý les na elipsu s poloosami 30 a 25 jednotek. Stromy opět rostou v nepravidelném pásu ve vzdálenosti 12,5–15,4 jednotky od středu. Kamera používá stejné pohledy a přechody jako v RC6.5. V blízkém porostu se podle pohledu skrývají jednotlivé překážející koruny se svými kmeny. Jarní a letní květy, podzimní houby a listí, zasněžené keře a větvičky propojují herní prostor s lesem.
+
+Obě statické větve vedou středem šesti původních herních pozic v novém rozmístění. Figurka stojí mezi kolejnicemi na širším pražci s kresbou dřeva. Identifikátory pozic zůstaly stejné i pro dříve uložené partie. Automatické návštěvy hostů jsou vypnuté. Ověřili jsme přímý přechod z obnoveného výsledku do dalšího kola i se starší zapnutou předvolbou hostů.
+
+Prošlo 25 regresních testů. V hlavní aplikaci jsme obnovili partii se šesti figurkami, předali ji oběma týmům i rozhodčímu a vyfotili všechny čtyři přírodní sezony. Samostatná kontrola ve WebGL ověřila pražce pod všemi šesti figurkami a kolejnice po obou stranách. Ve 624 vzorcích ze všech směrů předání zůstal výhled na stanoviště průchozí a většina lesa viditelná.
+
+Ve srovnatelném jarním záběru týmu A v úsporném režimu klesl počet vykreslovacích volání z 498 na 470. Počet trojúhelníků vzrostl z 272 796 na 288 668. Ve standardní kvalitě se počet volání změnil z 550 na 522 a počet trojúhelníků z 279 036 na 322 508. Měření proběhlo v Chromiu se softwarovým WebGL při rozměru 640 × 340 a se šesti stejnými figurkami. Plynulost na fyzickém školním zařízení zbývá ověřit.
+
+[Srovnání verzí a dvanáct pohledů na sezonní desku](docs/rc66/README.md)

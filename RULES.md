@@ -51,3 +51,7 @@ Vlastní režim pevných týmů ponechává prvního hráče jako rozhodčího. 
 ## Obsah RC2
 
 Databáze obsahuje 40 pozitivních, 40 negativních, 40 modifikačních karet a 21 fiktivních bonusových hostů. Novým hráčům se hosté zapínají. Starší explicitní volba se respektuje. Hosté se neopakují do vyčerpání sady a lze je přeskočit. Roční období má výhradně vizuální význam.
+
+## RC6.6 – Přestávka mezi koly
+
+Po výsledku lze přejít přímo do dalšího kola. Všech 11 současných bonusových hostů je dostupných v Kolekci. Automatické návštěvy jsou dočasně vypnuté i při obnovení starší partie.

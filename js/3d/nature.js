@@ -1,6 +1,7 @@
 import * as THREE from "three";
+import { thumbPressed } from "./hand-clay.js";
 
-export function addNature(scene,season) {
+export function addNature(scene,season,low) {
   const blob = new THREE.SphereGeometry(1, 10, 8);
   const palette = [0x597948, 0xaaa18c, 0xe7a1a1, 0xf2cc72, 0xfcf1db, 0x677c79]
     .map(color => new THREE.MeshStandardMaterial({ color, roughness: .95 }));
@@ -48,27 +49,58 @@ export function addNature(scene,season) {
     scene.add(bird);
     return { bird, wings };
   });
-  // Clustered clover, wildflowers and rounded stones in one instanced draw.
-  const meadow = new THREE.InstancedMesh(blob, new THREE.MeshStandardMaterial({ roughness: .97 }), 360);
+  // The woodland margin is one instanced draw, including coloured petal and bark details.
+  const clusters=low ? 42 : 72;
+  const meadow = new THREE.InstancedMesh(thumbPressed(new THREE.SphereGeometry(1,8,6)),
+    new THREE.MeshStandardMaterial({roughness:1}), clusters*18);
   const transform = new THREE.Object3D();
   let count = 0;
-  function sprig(x,y,z,w,h,d,color,angle) {
+  function sprig(x,y,z,w,h,d,color,angle=0,tilt=0) {
     transform.position.set(x,y,z);
     transform.scale.set(w,h,d);
-    transform.rotation.set(0,angle,.17*Math.sin(angle));
+    transform.rotation.set(0,angle,tilt);
     transform.updateMatrix();
     meadow.setMatrixAt(count,transform.matrix);
     meadow.setColorAt(count++,new THREE.Color(color));
   }
-  for (let i=0;i<(season==="winter"?0:60);i++) {
-    const a=i*2.39996, r=8+(i%7)*.98;
-    const x=r*Math.cos(a), z=r*Math.sin(a);
-    if (Math.abs(x)<11 && Math.abs(z)<8) continue;
-    const y=-.06-r*r*.00082;
-    for(let j=0;j<3;j++) sprig(x+.13*Math.cos(j*2),y+.08,z+.13*Math.sin(j*2),.18,.065,.12,0x67955d,j*2);
-    sprig(x,y+.13,z,.039,.24,.039,0x507a53,a);
-    sprig(x,y+.38,z,.14,.10,.14,i%2 ? 0xf3bd72 : 0xdd9984,a);
-    sprig(x+.35,y+.04,z-.15,.23,.13,.16,0xa8a496,a);
+  const tones={
+    spring:[0x739366,0x93af75,0xf0b0bb],
+    summer:[0x62845b,0x879e5c,0xf4cb65],
+    autumn:[0x9a784e,0xb38a51,0xd18a52],
+    winter:[0x839c92,0xa7bab2,0xecede1]
+  }[season];
+  for(let i=0;i<clusters;i++){
+    const angle=i*2.39996+.13*Math.cos(i);
+    const radius=7.6+(i%7)*1.12;
+    const x=radius*Math.cos(angle), z=radius*Math.sin(angle);
+    if(Math.abs(x)<11 && Math.abs(z)<5.4)continue;
+    const y=-.03-.00035*radius*radius;
+    const winter=season==="winter";
+    // Kneaded shrubs in three overlapping tones, with stone and twig at their foot.
+    for(let j=0;j<3;j++){
+      const dx=x+(j-1)*.32,dz=z+.16*Math.cos(j+i);
+      const h=.29+.13*Math.sin(i+j);
+      sprig(dx,y+h*.68,dz,.42,h,.38,tones[j%2],angle+j,.15*Math.sin(j+i));
+      if(winter)sprig(dx,y+h*1.50,dz,.38,h*.46,.34,tones[2],angle);
+    }
+    sprig(x+.66,y+.09,z+.19,.28,.16,.21,winter?0xc2ccd0:0xa59c88,angle,.21);
+    sprig(x-.58,y+.08,z-.17,.04,.05,.39,0x907457,angle);
+    if(season==="autumn"){
+      sprig(x+.55,y+.18,z-.34,.075,.19,.076,0xe6ca96);
+      sprig(x+.55,y+.36,z-.34,.23,.105,.21,0xb96f50,angle,.12);
+      for(let j=0;j<3;j++)sprig(x-.4+j*.38,y+.055,z+.53,.18,.04,.09,
+        [0xc58649,0xae6845,0xd8a452][j],angle+j);
+    }else if(!winter){
+      const h=season==="spring"?.54:.69;
+      sprig(x,y+h/2,z,.046,h/2,.045,tones[0]);
+      for(let j=0;j<5;j++){
+        const a=j*2*Math.PI/5;
+        sprig(x+.145*Math.cos(a),y+h+.025*Math.cos(j+i),z+.145*Math.sin(a),
+          .145,.085,.12,tones[2],a);
+      }
+      sprig(x,y+h+.07,z,.085,.07,.085,0xe8ba69);
+      for(let j=0;j<3;j++)sprig(x+.45+j*.09,y+.16,z-.35,.05,.23,.06,tones[j%2],angle,(j-1)*.36);
+    }
   }
   meadow.count=count;
   scene.add(meadow);

@@ -1,5 +1,5 @@
 import { roleCamera } from "./perspectives.js";
-import { SLOTS, TEAMS } from "../demo.js";
+import { SLOTS, TEAMS, seatHeight } from "../demo.js";
 import { addPrague } from "./prague.js";
 import { poseGuest } from "./guest-pose.js";
 import { applySeason } from "./seasons.js";
@@ -21,14 +21,16 @@ function addMeadow(scene) {
   meadow.position.y = -.51;
   meadow.receiveShadow = true;
   scene.add(meadow);
-  const foliage = new THREE.SphereGeometry(1, 14, 10);
+  const trees=[];
+  const trunkShape = new THREE.CapsuleGeometry(.18, 1.15, 4, 8);
+  const foliage = thumbPressed(new THREE.SphereGeometry(1, 14, 10));
   const greens = [0x53784b, 0x729052, 0x3f725b].map(color => standard(color));
-  const trunkMaterial = standard(0x856448);
+  const trunkMaterial = handClay(0x856448);
   for (let i = 0; i < 32; i += 1) {
     const angle = (i / 32) * Math.PI * 2 + (i % 3) * .11;
-    const radius = 1 + (i % 5) * .032;
+    const radius = 12.5 + (i % 5) * .72;
     const tree = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(.18, 1.15, 4, 8), trunkMaterial);
+    const trunk = new THREE.Mesh(trunkShape, trunkMaterial);
     trunk.position.y = .7;
     tree.add(trunk);
     for (let j = 0; j < 3; j += 1) {
@@ -37,11 +39,15 @@ function addMeadow(scene) {
       crown.scale.set(.74, 1 + (i % 4) * .14, .77);
       tree.add(crown);
     }
-    tree.position.set(1 + Math.cos(angle) * radius * 30, 0, Math.sin(angle) * radius * 25);
+    tree.position.set(Math.cos(angle)*radius, -.14, Math.sin(angle)*radius);
+    tree.scale.setScalar(.91+.14*(i%4));
+    tree.rotation.z=.055*Math.sin(i*1.7);
     tree.rotation.y = angle;
     tree.traverse((item) => { if (item.isMesh) { item.castShadow = true; item.receiveShadow = true; } });
     scene.add(tree);
+    trees.push(tree);
   }
+  return trees;
 }
 
 function addTracks(scene) {
@@ -50,30 +56,33 @@ function addTracks(scene) {
   const sleeperGeometry = new RoundedBoxGeometry(.33, .16, 1.8, 2, .07);
   const routes = [
     [[-11, 0], [-4, 0]],
-    [[-4, 0], [-2, -.5], [1, -3.2], [4, -4], [10, -4]],
-    [[-4, 0], [-2, .5], [1, 3.2], [4, 4], [10, 4]]
+    ...TEAMS.map((team,index) => {
+      const side=index ? 1 : -1;
+      const seats=SLOTS.filter(slot=>slot.team===team).map(({position:[x,,z]})=>[x,z]);
+      return [[-4,0],[-2,side*.5],...seats,[10,side*4]];
+    })
   ];
+  const oak=handClay(0xb58a60), grain=handClay(0x8e694a);
+  const seatWood=thumbPressed(new RoundedBoxGeometry(.92,.20,1.96,2,.07));
+  const streak=new RoundedBoxGeometry(.045,.012,.63,1,.005);
+  const sleepers=[], seatTies=[], marks=[];
+  const pose=new THREE.Object3D();
   for (const route of routes) {
     const path = new THREE.CatmullRomCurve3(route.map(([x, z]) => new THREE.Vector3(x, .11, z)));
-    // One continuous clay shoulder shares the rail bed and supports all three pieces.
-    const branch = Math.sign(route.at(-1)[1]);
-    if (branch) {
-      const inner = [], outer = [];
-      for (let i=0; i<=32; i++) {
-        const t=i/32, point=path.getPointAt(t), tangent=path.getTangentAt(t);
-        const width=.76 + .98 * Math.min(1,t*3);
-        for (const [edge,d] of [[inner,.15],[outer,width]]) {
-          edge.push(new THREE.Vector2(point.x-tangent.z*d*branch, -(point.z+tangent.x*d*branch)));
-        }
+    const seats=route.slice(2,-1);
+    for(const [i,[x,z]] of seats.entries()){
+      pose.position.set(x,seatHeight-.1,z);
+      const tangent=path.getTangent((i+2)/(route.length-1));
+      pose.rotation.y=-Math.atan2(tangent.z,tangent.x);
+      pose.updateMatrix();
+      const tie=pose.matrix.clone();
+      seatTies.push(tie);
+      for(const side of [-1,1]){
+        pose.position.set(side*.31,.1,side*.28);
+        pose.rotation.y=side*.09;
+        pose.updateMatrix();
+        marks.push(tie.clone().multiply(pose.matrix));
       }
-      const outline=new THREE.Shape([...inner,...outer.reverse()]);
-      const bed=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{
-        depth:.045, bevelEnabled:true, bevelThickness:.025, bevelSize:.06, bevelSegments:2
-      }),handClay(branch>0 ? 0xc98d78 : 0x84a8a3));
-      bed.rotation.x=-Math.PI/2;
-      bed.position.y=-.018;
-      bed.receiveShadow=true;
-      scene.add(bed);
     }
     for (const side of [-.62, .62]) {
       const points = Array.from({ length: 41 }, (_, i) => {
@@ -87,12 +96,20 @@ function addTracks(scene) {
     for (let i = 0; i < count; i += 1) {
       const t = (i + .5) / count;
       const tangent = path.getTangentAt(t);
-      const sleeper = new THREE.Mesh(sleeperGeometry, woodMaterial);
-      sleeper.position.copy(path.getPointAt(t));
-      sleeper.rotation.y = -Math.atan2(tangent.z, tangent.x);
-      sleeper.receiveShadow = true;
-      scene.add(sleeper);
+      const point=path.getPointAt(t);
+      if(seats.some(([x,z])=>Math.hypot(x-point.x,z-point.z)<.62))continue;
+      pose.position.copy(point);
+      pose.rotation.y=-Math.atan2(tangent.z,tangent.x);
+      pose.updateMatrix();
+      sleepers.push(pose.matrix.clone());
     }
+  }
+  for(const [geometry,material,poses] of [[sleeperGeometry,woodMaterial,sleepers],[seatWood,oak,seatTies],[streak,grain,marks]]){
+    const timber=new THREE.InstancedMesh(geometry,material,poses.length);
+    if(poses===seatTies)timber.name="station-sleepers";
+    poses.forEach((matrix,index)=>timber.setMatrixAt(index,matrix));
+    timber.receiveShadow=true;
+    scene.add(timber);
   }
 }
 
@@ -219,7 +236,21 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
   sun.shadow.camera.left = -16; sun.shadow.camera.right = 16; sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
   scene.add(sun);
   const meadow = new THREE.Group();
-  addMeadow(meadow);
+  meadow.name="meadow";
+  const trees=addMeadow(meadow);
+  // Only mask individual crowns in the corridor between the lens and the pieces.
+  const sightlines=SLOTS.map(({position:[x,,z]})=>new THREE.Line3(camera.position,new THREE.Vector3(x,1.55,z)));
+  sightlines.push(new THREE.Line3(camera.position,new THREE.Vector3(-7.3,1.3,0)));
+  const centre=new THREE.Vector3(), nearest=new THREE.Vector3();
+  function clearSightlines(){
+    for(const tree of trees){
+      centre.copy(tree.position);
+      centre.y+=1.95*tree.scale.y;
+      const clearance=2.1*tree.scale.y+.65;
+      tree.visible=!sightlines.some(line=>
+        line.closestPointToPoint(centre,true,nearest).distanceToSquared(centre)<clearance*clearance);
+    }
+  }
   scene.add(meadow);
   addTracks(scene);
   const { tram, lamps } = addTram(scene);
@@ -257,7 +288,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
       animateNature(0);
       return;
     }
-    const baseNature = addNature(decorations, season);
+    const baseNature = addNature(decorations, season, low);
     const seasonalNature = applySeason(scene, season, low, decorations);
     animateNature = time => { baseNature(time); seasonalNature(time); };
     animateNature(0);
@@ -499,6 +530,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
         if (t===1) rangAt = -Infinity;
       }
       if (still && !layoutDue && previousLight === lamps.emissiveIntensity) return;
+      if(meadow.visible && layoutDue)clearSightlines();
       renderer.render(scene, camera);
       labelRenderer.render(scene, camera);
       if (layoutDue) { arrangeLabels(); layoutDue = false; }

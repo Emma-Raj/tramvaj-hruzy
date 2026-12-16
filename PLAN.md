@@ -83,3 +83,7 @@ Předání profilu propojuje stejnou veřejnou desku se třemi kompozicemi. Oba 
 ## RC6.5 – Čelnější kamera a detail figurky
 
 Upravené záběry rolí, volný prostor před kulisami, souvislé kolejové lože a připínatelný detail postav. [Porovnání pohledů před úpravou a po ní](docs/rc65/README.md)
+
+## RC6.6 – Obnova přírody a kolejových pozic
+
+Obnovený sezonní les, průhledy pro automatickou kameru a figurky na kolejových pražcích. Automatické návštěvy hostů jsou dočasně vypnuté. Přepracování hostů a nové podoby Prahy patří do samostatných zadání.

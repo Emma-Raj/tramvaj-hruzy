@@ -118,3 +118,9 @@ Výtvarnou předlohou je fyzická plastelínová maketa pro stop-motion film. Je
 Oba týmy sledují obličeje přibližně ze 17° nad vodorovnou rovinou. Rozhodčí stojí výš u příjezdové koleje a vidí rozvětvení. Souvislý probarvený okraj kolejového lože propojuje pražce a figurky po celé délce větve. Převzetí kamery, ruční oběh a zoom se pohybují uvnitř volného prostoru před kulisami.
 
 Popisek nad figurkou uvádí počet aplikovaných modifikátorů. Detail v rohu plochy ukazuje původní kartu a jednotlivé schopnosti s jejich symboly. Najetí otevře dočasný náhled, klepnutí jej připne. Během předávání počítače se panel odstraní.
+
+## RC6.6 – Lesní okraj a dřevěné pražce
+
+Sezonní les navazuje na původní nepravidelný okruh 32 stromů. Mezi kolejištěm a korunami leží ostrůvky nižších rostlin a kamenů. Při změně pohledu se podle vzdálenosti koruny od spojnic kamery se stanovišti dočasně skrývají jednotlivé stromy. Ostatní udržují hloubku záběru. Trsy a drobné detaily využívají jednu společnou geometrii s barvami jednotlivých otisků.
+
+Šest rozšířených dřevěných pražců leží ve středu pevných kolejových větví. Polohu figurky i kolejové křivky určuje stejný bod. Tým rozlišuje sloupek u konce větve. Tramvaj se ve výsledkové animaci pohybuje po samostatném společném příjezdu před výhybkou.

@@ -6,6 +6,3 @@ export function resolveTheme(value,random=Math.random) {
 export function visualSettings() {
   try {return {season:localStorage.getItem("tramvajHruzy.season")??"spring",quality:localStorage.getItem("tramvajHruzy.quality")??"standard"};} catch {return {season:"spring",quality:"standard"};}
 }
-export function guestsEnabled() {
-  try {return localStorage.getItem("tramvajHruzy.guests")!=="false";} catch {return true;}
-}

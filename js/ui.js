@@ -1,12 +1,9 @@
 import { modifierArt } from "./modifiers.js";
 import { showCollection } from "./collection.js";
-import { THEMES, visualSettings, resolveTheme, guestsEnabled } from "./themes.js";
+import { THEMES, visualSettings, resolveTheme } from "./themes.js";
 import { archive, history } from "./archive.js";
 import { levels, setLevel, effect, atmosphere } from "./result-sound.js";
-import { guestPortrait } from "./guest-card.js";
 import { confirmClay } from "./clay-dialog.js";
-import { loadDatabase } from "./database.js";
-import { assignGuest } from "./guests.js";
 import { ROLES, getRoleView, revealPendingRole } from "./game.js";
 import { MODES, validateSetup } from "./players.js";
 import { loadSetup, saveSetup } from "./storage.js";
@@ -87,7 +84,7 @@ export function createUI(root, handlers) {
     const settings = type === "settings";
     const saved = loadMatch();
     const content = settings
-      ? '<label class="field">Čas debaty v sekundách (0 = bez limitu)<input name="timer" type="number" min="0" max="3600"></label><div class="volume-settings"></div><label class="motion-option"><input type="checkbox" name="guests"> Náhodní fiktivní hosté mezi koly</label><label class="motion-option"><input type="checkbox" name="motion"> Omezit pohyb figurek a krajiny</label><p>Systémová předvolba omezeného pohybu má vždy přednost.</p><p role="status"></p>'
+      ? '<label class="field">Čas debaty v sekundách (0 = bez limitu)<input name="timer" type="number" min="0" max="3600"></label><div class="volume-settings"></div><label class="motion-option"><input type="checkbox" name="motion"> Omezit pohyb figurek a krajiny</label><p>Systémová předvolba omezeného pohybu má vždy přednost.</p><p role="status"></p>'
       : saved ? `<p>Poslední uložená partie · kolo ${saved.round} z ${saved.match.total}</p>${scoreList(saved)}` : "<p>Po zahájení první partie zde uvidíte její průběžné skóre.</p>";
     root.innerHTML = `<section class="screen panel"><h2>${settings ? "Nastavení" : "Statistiky"}</h2>${content}<button class="btn btn--quiet" data-action="back">Zpět do menu</button></section>`;
     if (!settings) {
@@ -107,9 +104,6 @@ export function createUI(root, handlers) {
       root.querySelector(".volume-settings").innerHTML=Object.entries({music:"Hudba",environment:"Prostředí",effects:"Efekty"}).map(([key,title])=>`<label class="field">${title}<input type="range" min="0" max="1" step=".05" data-volume="${key}" value="${levels[key]}"></label>`).join("");
       root.querySelectorAll("[data-volume]").forEach(input=>input.oninput=()=>setLevel(input.dataset.volume,input.value));
 
-      const guests = root.querySelector("[name=guests]");
-      try { guests.checked=guestsEnabled(); } catch {}
-      guests.onchange=()=>{try {localStorage.setItem("tramvajHruzy.guests",String(guests.checked));} catch {}};
       const field = root.querySelector("[name=motion]");
       field.checked = reducedMotion();
       field.onchange = () => {
@@ -321,26 +315,8 @@ export function createUI(root, handlers) {
     const winners = ranking.filter(row => row.points === ranking[0].points).map(row => escapeHtml(row.name)).join(", ");
     const team = escapeHtml(roleInfo(game.result, game.setup).name);
     const cast = game.publicTracks[game.result];
-    const intermission = !final && !game.guestSkipped && guestsEnabled();
-    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p>${intermission ? '<aside class="notice bonus-guest" aria-label="Host mezi koly"></aside>' : ""}<details><summary>Historie kol</summary><ol>${(game.history??[]).map(row=>`<li>Kolo ${row.round} · ${escapeHtml(row.judge)} · zachráněn ${escapeHtml(roleInfo(row.winner,game.setup).name)}</li>`).join("")}</ol></details><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
+    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p><details><summary>Historie kol</summary><ol>${(game.history??[]).map(row=>`<li>Kolo ${row.round} · ${escapeHtml(row.judge)} · zachráněn ${escapeHtml(roleInfo(row.winner,game.setup).name)}</li>`).join("")}</ol></details><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
     board = celebrate(root,cast,reducedMotion());
-    const holder=root.querySelector(".bonus-guest");
-    async function presentGuest() {
-      holder.textContent="Načítám hosta…";
-      const cards=await loadDatabase().catch(()=>null);
-      if (!holder.isConnected) return;
-      const guest=cards && assignGuest(game,cards);
-      if (!guest) {
-        holder.innerHTML='<button class="btn">Zkusit znovu načíst hosta</button>';
-        holder.firstChild.onclick=presentGuest;
-        return;
-      }
-      saveMatch(game);
-      holder.innerHTML=`<span class="tag">Fiktivní host mezi koly</span><h3>${escapeHtml(guest.title)}</h3><p>${escapeHtml(guest.description)}</p><button class="btn" data-skip-guest>Přeskočit událost</button>`;
-      holder.querySelector("h3").after(guestPortrait(guest.model,true));
-      holder.querySelector("[data-skip-guest]").onclick=()=>{game.guestSkipped=true;saveMatch(game);holder.remove();};
-    }
-    if(holder) presentGuest();
     if(musical) playScore(true);
     bindAction('[data-action="next"]', "click", () => { if (nextRound(game)) renderGame(); });
     bindAction('[data-action="menu"]', "click", menu);

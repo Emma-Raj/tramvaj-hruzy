@@ -8,15 +8,16 @@ export const BOARD_VIEWS = {
   [ROLES.TEAM_B]: { eye:[3.3,4.35,14.5], aim:[4.7,1.35,4.5] },
   [ROLES.JUDGE]: { eye:[-16.5,8,5.5], aim:[2.3,1.2,0] }
 };
-// Keep the RC5 slot IDs. Both verges follow the outside of the curved tracks.
-const verge = [[.85,4.4],[4.8,5.24],[8.75,5.24]];
+// These same three knots define the centre line of each static railway branch.
+const railSeats = [[1,3.2],[4.9,4],[8.8,4]];
+export const seatHeight = .23;
 export const SLOTS = TEAMS.flatMap((team, index) =>
-  verge.map(([x,offset], slot) => {
+  railSeats.map(([x,offset], slot) => {
     const z = index ? offset : -offset;
     const [eyeX,,eyeZ] = BOARD_VIEWS[team].eye;
     return {
       id: team + "-" + slot, team,
-      position: [x,.055,z],
+      position: [x,seatHeight,z],
       facing: Math.atan2(eyeX-x,eyeZ-z)
     };
   })
