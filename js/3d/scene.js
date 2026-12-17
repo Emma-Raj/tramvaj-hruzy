@@ -335,6 +335,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     return character;
   }
   const characters = cards.map(addCharacter);
+  let targetRing;
   const targets = interaction ? [...characters, tram] : characters;
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -492,11 +493,15 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
       lens.position.set(dog ? 1.95 : 1.15, dog ? 1.5 : 1.75, dog ? 3.2 : 5.12);
       lens.lookAt(0, dog ? .95 : 1.46, 0);
       const size = renderer.getSize(new THREE.Vector2());
-      renderer.setSize(canvas.width, canvas.height, false);
-      renderer.render(portrait, lens);
-      canvas.getContext("2d").drawImage(renderer.domElement, 0, 0, canvas.width, canvas.height);
-      renderer.setSize(size.x, size.y, false);
-      model.traverse(item => item.geometry?.dispose());
+      try {
+        renderer.setSize(canvas.width,canvas.height,false);
+        renderer.render(portrait,lens);
+        canvas.getContext("2d").drawImage(renderer.domElement,0,0,canvas.width,canvas.height);
+      } finally {
+        renderer.setSize(size.x,size.y,false);
+        model.traverse(item=>item.geometry?.dispose());
+        layoutDue=true;
+      }
     },
     syncCards(cards) {
       // Public figures only grow within a round. A new round creates a new board.
@@ -515,6 +520,31 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
       tooltip.hidden=true;
       characters.forEach(item=>item.userData.hover=false);
       layoutDue=true;
+    },
+    get cameraMoving(){return perspective.moving;},
+    setTargets(enabled,target){
+      layoutDue=true;
+      for(const figure of characters){
+        const chosen=enabled && figure.userData.card.id===target;
+        const label=figure.userData.label.element;
+        label.classList.toggle("targetable",enabled);
+        label.classList.toggle("target-selected",chosen);
+        if(enabled && !figure.userData.marker){
+          targetRing ??= new THREE.TorusGeometry(.74,.055,6,36);
+          const marker=new THREE.Mesh(targetRing,handClay(0x5c9274));
+          marker.rotation.x=-Math.PI/2;
+          marker.position.copy(figure.position);
+          marker.position.y+=.13;
+          scene.add(marker);
+          figure.userData.marker=marker;
+        }
+        const marker=figure.userData.marker;
+        if(marker){
+          marker.visible=enabled;
+          marker.material=handClay(chosen ? 0xf1ba58 : 0x5c9274);
+          marker.scale.setScalar(chosen ? 1.16 : 1);
+        }
+      }
     },
     goToRole:perspective.go,
     resetCamera() { controls.reset(); },

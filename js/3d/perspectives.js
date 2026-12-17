@@ -20,6 +20,7 @@ export function roleCamera(camera,controls) {
     if(t===1)flight=null;
   }
   return {
+    get moving(){return Boolean(flight);},
     go(role,still) {
       const view=BOARD_VIEWS[role];
       if(!view)return;

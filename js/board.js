@@ -10,6 +10,7 @@ export function mountBoard(container) {
     revision++;
     cancelAnimationFrame(frame);
     view=null;
+    world?.setTargets(false,"");
     container.querySelector(".board-tools")?.remove();
     container.querySelector(".figure-detail")?.remove();
     container.remove();
@@ -29,13 +30,10 @@ export function mountBoard(container) {
       }
       if(next.season!==season){season=next.season;world.setSeason(season);}
       world.syncCards(next.cards.map(renderableFigure));
-      for(const {card,canvas} of next.previews){
-        if(card.model)world.preview(modelAppearance(card),canvas);
-      }
       if(role!==next.role || next.takeover)world.goToRole(next.role,next.reduced);
       role=next.role;
       const started=performance.now();
-      let last=-Infinity;
+      let last=-Infinity, waiting=true;
       function render(now){
         frame=requestAnimationFrame(render);
         if(now-last<1000/30-1)return;
@@ -44,18 +42,34 @@ export function mountBoard(container) {
         animateCharacters(world.characters,elapsed,next.reduced,next.arriving);
         if(!next.reduced)world.animateNature(now/1000);
         world.render(next.reduced);
+        next.coverHand(world.cameraMoving);
+        if(waiting && !world.cameraMoving){
+          waiting=false;
+          for(const {card,canvas} of next.ready()){
+            try { world.preview(modelAppearance(card),canvas); }
+            catch { canvas.hidden=true; }
+          }
+          world.render(next.reduced);
+        }
       }
       render(started);
       status.hidden=true;
     } catch {
+      if(disposed || revision!==generation)return;
+      next.ready();
       status.hidden=false;
       status.textContent="3D plochu nelze načíst. Kolo lze odehrát pomocí tlačítek níže.";
     }
   }
   return {
     show,suspend,
+    targets(enabled,target){world?.setTargets(enabled,target);},
     setSeason(value){season=value;if(view)view.season=value;world?.setSeason(value);},
-    reset(){if(view)world?.goToRole(view.role,view.reduced);},
+    reset(){
+      if(!view || !world)return;
+      world.goToRole(view.role,view.reduced);
+      view.coverHand(world.cameraMoving);
+    },
     dispose(){disposed=true;suspend();world?.dispose();}
   };
 }

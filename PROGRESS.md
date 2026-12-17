@@ -183,3 +183,13 @@ Prošlo 25 regresních testů. V hlavní aplikaci jsme obnovili partii se šesti
 Ve srovnatelném jarním záběru týmu A v úsporném režimu klesl počet vykreslovacích volání z 498 na 470. Počet trojúhelníků vzrostl z 272 796 na 288 668. Ve standardní kvalitě se počet volání změnil z 550 na 522 a počet trojúhelníků z 279 036 na 322 508. Měření proběhlo v Chromiu se softwarovým WebGL při rozměru 640 × 340 a se šesti stejnými figurkami. Plynulost na fyzickém školním zařízení zbývá ověřit.
 
 [Srovnání verzí a dvanáct pohledů na sezonní desku](docs/rc66/README.md)
+
+## RC6.7 – Soukromá ruka u spodního okraje desky
+
+Po převzetí profilu a dokončení kamerového přeletu se otevře nabídka příslušného týmu. Nové karty se automaticky otočí s rozestupem 180 ms. Sbalení nabídky uchová výběr. Dalším kliknutím na kartu lze výběr zrušit. Potvrzení modifikátoru vyžaduje kartu i platnou veřejnou figurku. Cíl lze vybrat přímo ve scéně, přes přehled postav nebo jmenný seznam. Při dalším předání se soukromá ruka odstraní a animace veřejné figurky používá původní systém příchodu.
+
+Prošlo 25 regresních testů. V Chromiu jsme odehráli dvě úplná kola na desktopu a jedno při dotykové emulaci o šířce 390 px. Průchod zahrnoval všechny tři druhy karet, debatu, tajnou volbu, společné odhalení výsledku, všech pět prostředí, obnovu nabídky po pauze i po načtení uložené partie. Ověřili jsme výběr i zrušení, skutečné klepnutí na třetí kartu po vodorovném posunu, cílení na model, alternativní jmenný výběr a omezený pohyb. Při nedostupném WebGL šlo modifikátor zahrát pomocí seznamu.
+
+Kontrola soukromí zahrnovala přerušení načítání scény pauzou, návrat z pravidel a zakrytí ruky při návratu kamery do výchozího pohledu. Zvukový test ověřil vytvoření tónů rozdání, otočení a výběru a jejich potlačení při nulové hlasitosti efektů či ztlumení. Poslech a plynulost na fyzickém telefonu zbývá ověřit.
+
+[Skutečné snímky nabídky a cílení](docs/rc67/README.md)

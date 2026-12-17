@@ -1,3 +1,4 @@
+import { mountHand } from "./hand.js";
 import { modifierArt } from "./modifiers.js";
 import { showCollection } from "./collection.js";
 import { THEMES, visualSettings, resolveTheme } from "./themes.js";
@@ -25,7 +26,17 @@ export function createUI(root, handlers) {
   let board;
   let arriving = null;
   let debateTick;
-  root.addEventListener("click",event=>{if(event.target.closest("button,summary") && !event.target.closest("[data-play]")) {effect("click");if(root.querySelector(".cover"))atmosphere("menu");}});
+  root.addEventListener("click",event=>{if(event.target.closest("button,summary") && !event.target.closest(".hand-dock")) {effect("click");if(root.querySelector(".cover"))atmosphere("menu");}});
+  function returnToProfile() {
+    if(game?.activeRole && !game.result && game.category!=="reveal"){
+      game.pendingRole=game.activeRole;
+      game.activeRole=null;
+    }
+    renderGame();
+  }
+  window.addEventListener("pagehide",()=>{
+    if(game?.activeRole && root.querySelector(".hand-dock"))returnToProfile();
+  });
   function clearBoard() {
     clearInterval(debateTick);
     atmosphere("");
@@ -127,25 +138,10 @@ export function createUI(root, handlers) {
     const info = roleInfo(view.role, view.setup);
     const isJudge = view.role === ROLES.JUDGE;
     const roster = TEAMS.map((team, index) => "Tým " + (index ? "B" : "A") + " · " + game.match.teams[team].map(player => player.name).join(", ")).join(" / ");
-    const cards = (view.privateHand ?? []).map(card => {
-      const targets = card.category === "modifier"
-        ? figures(game).map(figure => ({ id: figure.id, label: figure.title }))
-        : [];
-      const category = { positive: "Nevinná postava", negative: "Vinná postava", modifier: "Modifikátor" }[card.category];
-      return `<article class="card card--${card.category}"><label class="card-choice"><input type="radio" name="choice" aria-label="Vybrat kartu ${escapeHtml(card.title)}" value="${escapeHtml(card.id)}"><span>Vybrat kartu</span></label>${card.category==="modifier" ? `<img class="card-preview" src="${modifierArt(card.id)}" width="240" height="216" alt="">` : '<canvas class="card-preview" width="240" height="216" aria-hidden="true"></canvas>'}<span class="tag">${category}</span>
-        <h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
-        <form data-play="${escapeHtml(card.id)}">
-          ${card.category === "modifier" ? `<label>Cílová postava <select name="destination" required>
-            <option value="">Vyberte cíl</option>
-            ${targets.map(target => `<option value="${escapeHtml(target.id)}">${escapeHtml(target.label)}</option>`).join("")}
-          </select></label>` : ""}
-          <button class="btn btn--primary" disabled>Potvrdit kartu</button>
-        </form></article>`;
-    }).join("");
     root.innerHTML = `<section class="screen panel game-screen"><header class="game-header"><div><span class="role-badge role-badge--${info.css}">${info.icon} ${escapeHtml(activePlayer(game, view.role))}</span><h2>${isJudge ? "Rozhraní rozhodčího" : "Soukromé rozhraní týmu"}</h2><p>Kolo ${view.round} / ${game.match.total} · ${escapeHtml(view.phase)}</p></div><div class="score" ${game.setup.mode === MODES.CLASSIC ? "hidden" : ""}><span>🔵 ${escapeHtml(view.setup.teamA)}: ${view.scores[ROLES.TEAM_A]}</span><span>🔴 ${escapeHtml(view.setup.teamB)}: ${view.scores[ROLES.TEAM_B]}</span></div><p>${escapeHtml(roster)}</p>
-      ${game.setup.mode === MODES.CLASSIC ? `<details><summary>Trestné body hráčů</summary><p>${game.match.players.map(player => escapeHtml(player.name) + " · " + player.points).join(" / ")}</p></details>` : ""}</header><div class="dashboard"><section class="board"><div class="live-board"><p role="status">Načítám 3D plochu…</p></div><button class="btn" data-action="camera">Výchozí pohled role</button><details class="public-figures"><summary>Přehled postav</summary></details><div class="figure-detail" aria-label="Detail figurky" role="region" hidden></div></section><aside class="private-zone"><h3>${isJudge ? "Pokyny pro rozhodčího" : "Vaše soukromé karty"}</h3>${isJudge ? '<div class="empty">🎩<br>Rozhodčí nevidí soukromé ruce týmů. Před rozhodnutím dejte prostor oběma týmům.</div>' : `<details class="dealt-deck"><summary class="btn btn--primary">Otevřít balíček · 3 rozdané karty</summary><div class="cards">${cards}</div></details>`}<p>${PHASES[game.category][1]}</p><div class="round-actions"></div></aside></div><div class="demo-nav"><button class="btn" data-action="rules">Pravidla</button><button class="btn" data-action="pause">Pauza</button><button class="btn btn--quiet" data-action="menu">Do menu</button></div>${saved ? "" : '<p role="alert">Partii nelze uložit v tomto prohlížeči.</p>'}</section>`;
+      ${game.setup.mode === MODES.CLASSIC ? `<details><summary>Trestné body hráčů</summary><p>${game.match.players.map(player => escapeHtml(player.name) + " · " + player.points).join(" / ")}</p></details>` : ""}</header><div class="dashboard"><section class="board"><div class="tabletop"><div class="live-board"><p role="status">Načítám 3D plochu…</p></div>${isJudge ? "" : '<section class="hand-dock" aria-label="Soukromá ruka" hidden></section>'}</div><button class="btn" data-action="camera">Výchozí pohled role</button><details class="public-figures"><summary>Přehled postav</summary></details><div class="figure-detail" aria-label="Detail figurky" role="region" hidden></div></section>${isJudge ? `<aside class="private-zone"><h3>Pokyny pro rozhodčího</h3><p>${PHASES[game.category][1]}</p><div class="round-actions"></div></aside>` : ""}</div><div class="demo-nav"><button class="btn" data-action="rules">Pravidla</button><button class="btn" data-action="pause">Pauza</button><button class="btn btn--quiet" data-action="menu">Do menu</button></div>${saved ? "" : '<p role="alert">Partii nelze uložit v tomto prohlížeči.</p>'}</section>`;
     connectBoard(isJudge,takeover===true);
-    bindAction('[data-action="rules"]', "click", () => rules(renderGame));
+    bindAction('[data-action="rules"]', "click", () => rules(returnToProfile));
     bindAction('[data-action="pause"]', "click", pause);
     root.focus();
     bindAction('[data-action="menu"]', "click", menu);
@@ -155,9 +151,11 @@ export function createUI(root, handlers) {
     const detail = root.querySelector(".figure-detail");
     const list = root.querySelector(".public-figures");
     const actions = root.querySelector(".round-actions");
+    let hand;
     let pinned=false;
     function select(card,pin=true) {
       if (!pin && pinned) return;
+      if(pin && card)hand?.chooseTarget(card.id);
       pinned=Boolean(pin && card);
       detail.hidden=!card;
       detail.classList.toggle("pinned",pinned);
@@ -169,11 +167,29 @@ export function createUI(root, handlers) {
         ${modifiers.map(item => `<p><img class="modifier-detail" src="${modifierArt(item.id)}" alt=""><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.description)}</p>`).join("")}`;
       detail.querySelector("button")?.addEventListener("click",()=>select(null));
     }
+    const dock=root.querySelector(".hand-dock");
     const placeholder=root.querySelector(".live-board");
     board ??= mountBoard(placeholder);
     board.show(placeholder,{
       cards:publicCards, select, role:game.activeRole, takeover,
-      previews:(getRoleView(game).privateHand ?? []).map((card,i)=>({card,canvas:root.querySelectorAll(".card-preview")[i]})),
+      coverHand(moving){
+        if(!dock || dock.inert===moving)return;
+        dock.inert=moving;
+      },
+      ready(){
+        const cards=getRoleView(game).privateHand;
+        if(!cards?.length)return [];
+        const key=[game.id,game.round,game.activeRole,game.category,game.offers[game.turn][game.category].length].join("/");
+        hand=mountHand(dock,cards,publicCards,key,reducedMotion(),
+          (enabled,target)=>board.targets(enabled,target),(id,target)=>{
+            if(playCard(game,id,target)){
+              effect(target ? "modifier" : "confirm");
+              arriving=target ? null : id;
+              renderGame();
+            }
+          });
+        return hand.previews;
+      },
       arriving,reduced:reducedMotion(),season:game.setup.season ?? (game.setup.season=resolveTheme(visualSettings().season))
     });
     if(arriving)effect("step");
@@ -209,7 +225,7 @@ export function createUI(root, handlers) {
     audio.className="btn";
     audio.dataset.sound="";
     soundButton(audio);
-    viewport.insertAdjacentElement("afterend",audio);
+    viewport.parentElement.insertAdjacentElement("afterend",audio);
     if (document.fullscreenEnabled && viewport.requestFullscreen) {
       const fullscreen=document.createElement("button");
       fullscreen.className="btn";
@@ -217,9 +233,9 @@ export function createUI(root, handlers) {
       fullscreen.textContent="Celá obrazovka";
       fullscreen.onclick=()=>{
         if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-        else viewport.requestFullscreen().catch(()=>{});
+        else viewport.parentElement.requestFullscreen().catch(()=>{});
       };
-      viewport.insertAdjacentElement("afterend",fullscreen);
+      viewport.parentElement.insertAdjacentElement("afterend",fullscreen);
     }
     bindAction('[data-action="camera"]', "click", () => board.reset());
     for (const card of publicCards) {
@@ -233,33 +249,6 @@ export function createUI(root, handlers) {
       };
       list.append(row);
     }
-    const choices = root.querySelectorAll(".card-choice input");
-    let selection;
-    function selectOffer(input) {
-      if(selection===input) return;
-      selection=input;
-      effect("card");
-      input.checked = true;
-      for (const choice of choices) choice.closest(".card").querySelector("button").disabled = !choice.checked;
-    }
-    for (const input of choices) {
-      input.onchange = () => selectOffer(input);
-      const article = input.closest(".card");
-      article.addEventListener("click", event => {
-        if (!event.target.closest("form, label")) selectOffer(input);
-      });
-      article.querySelector("select")?.addEventListener("change", () => selectOffer(input));
-    }
-    root.querySelectorAll("[data-play]").forEach(form => form.addEventListener("submit", event => {
-      event.preventDefault();
-      if (!form.closest(".card").querySelector("input").checked) return;
-      const target = new FormData(form).get("destination");
-      if (playCard(game, form.dataset.play, target)) {
-        effect(target ? "modifier" : "confirm");
-        arriving = target ? null : form.dataset.play;
-        renderGame();
-      }
-    }));
     if (isJudge) {
       const admin=document.createElement("details");
       admin.innerHTML='<summary>Správa rozhodčího</summary><p>Oprava trestných bodů</p>';
@@ -357,11 +346,7 @@ export function createUI(root, handlers) {
     bindAction('[data-action="end"]', "click",async()=>{if(await confirmClay("Ukončit rozehranou partii a odstranit její uložení?")) {localStorage.removeItem("tramvajHruzy.match.v1");menu();}});
     bindAction('[data-action="resume"]', "click", () => {
       if(game.debateRemaining!=null) {game.debateEnd=Date.now()+game.debateRemaining;delete game.debateRemaining;}
-      if (game.activeRole && game.category !== "result") {
-        game.pendingRole = game.activeRole;
-        game.activeRole = null;
-      }
-      renderGame();
+      returnToProfile();
     });
     bindAction('[data-action="menu"]', "click", menu);
     root.focus();

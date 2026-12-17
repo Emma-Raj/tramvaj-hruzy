@@ -87,3 +87,7 @@ Upravené záběry rolí, volný prostor před kulisami, souvislé kolejové lo�
 ## RC6.6 – Obnova přírody a kolejových pozic
 
 Obnovený sezonní les, průhledy pro automatickou kameru a figurky na kolejových pražcích. Automatické návštěvy hostů jsou dočasně vypnuté. Přepracování hostů a nové podoby Prahy patří do samostatných zadání.
+
+## RC6.7 – Soukromá ruka na herní desce
+
+Dokončeno propojení nabídky s deskou, automatické rozdání, vratný výběr a přiřazení modifikátoru přímo ve scéně. [Ukázky desktopového a mobilního rozhraní](docs/rc67/README.md)

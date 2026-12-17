@@ -2,6 +2,10 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
+## RC6.7 – Soukromá ruka na desce
+
+Po převzetí profilu se nabídka otevře pod 3D scénou. Kliknutím kartu vyberete, dalším kliknutím volbu zrušíte. U modifikátoru klepněte na veřejnou figurku nebo vyberte její jméno ze seznamu. Tah dokončíte tlačítkem **Potvrdit výběr**. Ruku lze sbalit do balíčku a znovu otevřít. Na telefonu můžete kartami posouvat do stran. [Snímky ze hry](docs/rc67/README.md)
+
 ## RC6.6 – Obnovený les a kolejová stanoviště
 
 Ve všech čtyřech sezonách obklopuje desku blízký les. Každá figurka stojí mezi kolejnicemi na vlastním pražci. Bonusové osobnosti najdete v Kolekci, automatické návštěvy mezi koly jsou dočasně vypnuté. [Srovnání tří verzí a všechny pohledy na sezony](docs/rc66/README.md)

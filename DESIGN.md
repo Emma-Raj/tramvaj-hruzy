@@ -124,3 +124,11 @@ Popisek nad figurkou uvádí počet aplikovaných modifikátorů. Detail v rohu 
 Sezonní les navazuje na původní nepravidelný okruh 32 stromů. Mezi kolejištěm a korunami leží ostrůvky nižších rostlin a kamenů. Při změně pohledu se podle vzdálenosti koruny od spojnic kamery se stanovišti dočasně skrývají jednotlivé stromy. Ostatní udržují hloubku záběru. Trsy a drobné detaily využívají jednu společnou geometrii s barvami jednotlivých otisků.
 
 Šest rozšířených dřevěných pražců leží ve středu pevných kolejových větví. Polohu figurky i kolejové křivky určuje stejný bod. Tým rozlišuje sloupek u konce větve. Tramvaj se ve výsledkové animaci pohybuje po samostatném společném příjezdu před výhybkou.
+
+## RC6.7 – Ruka na spodním okraji desky
+
+Spodní lišta má vlastní prostor pod 3D záběrem. Nese plastelínový balíček s počtem karet, pokyn k aktuální fázi a vysouvací nabídku. Na širším displeji leží tři karty vedle sebe. Na telefonu část sousední karty naznačuje možnost vodorovného posunu. Stejné modely poskytují ilustrace v ruce i figurky na koleji.
+
+Nové karty ukážou rub a otočí se postupně s odstupem 180 ms. V režimu omezeného pohybu je líc čitelný ihned. Výběr označuje zelená plocha, vystouplý okraj a fajfka. Při cílení modifikátoru svítí u veřejných figurek kroužky. Vybraný cíl má zlatý kroužek, označený název a jméno u potvrzovacího tlačítka. Připnutý detail ukazuje původní popis i předchozí modifikátory.
+
+Soukromá nabídka vzniká až po potvrzení profilu a dokončení kamerového přeletu. Na předávací obrazovce je odstraněná z DOM. Ruční sbalení uchová rozehraný výběr a změna prostředí jej zachová.

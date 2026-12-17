@@ -68,6 +68,11 @@ export function effect(kind) {
   if(!context || muted || !levels.effects)return;
   const bus=context.createGain();bus.connect(volume);
   const gain=levels.effects*.12;
+  if(kind==="deal" || kind==="flip"){
+    note(bus,kind==="deal"?250:390,.055,gain*.48,"triangle",0,120);
+    setTimeout(()=>bus.disconnect(),110);
+    return;
+  }
   if(kind==="card"){
     note(bus,540,.095,gain*.85,"sine",0,165);
     setTimeout(()=>bus.disconnect(),160);
