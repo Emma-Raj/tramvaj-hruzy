@@ -132,3 +132,9 @@ Spodní lišta má vlastní prostor pod 3D záběrem. Nese plastelínový balí�
 Nové karty ukážou rub a otočí se postupně s odstupem 180 ms. V režimu omezeného pohybu je líc čitelný ihned. Výběr označuje zelená plocha, vystouplý okraj a fajfka. Při cílení modifikátoru svítí u veřejných figurek kroužky. Vybraný cíl má zlatý kroužek, označený název a jméno u potvrzovacího tlačítka. Připnutý detail ukazuje původní popis i předchozí modifikátory.
 
 Soukromá nabídka vzniká až po potvrzení profilu a dokončení kamerového přeletu. Na předávací obrazovce je odstraněná z DOM. Ruční sbalení uchová rozehraný výběr a změna prostředí jej zachová.
+
+## RC6.8 – Pražská maketa, návrh kompozice
+
+Pohled přes koleje týmu A vede přes kamenné oblouky Karlova mostu a barevné tahy Vltavy k terasám Hradčan. Chrám svatého Víta má dvojici štíhlých věží a měděnou báň jižní věže. Protilehlý pohled týmu B uzavírá kupole svatého Mikuláše. Rozhodčí sleduje obě větve z nároží náměstí. Výšku zástavby a průchody určuje již schválená dráha kamery.
+
+Paleta vychází z terakotových střech, světlých omítek a patinované mědi v ilustraci hlavního menu. Na vzorových domech mají tašky, vikýře, rámy výloh, okenice a truhlíky vlastní reliéf. Jemnější kresbu dlažby nese opakovatelná textura vějířové mozaiky. Na opačném břehu se se vzdáleností zjednodušují střechy a fasády.

@@ -1,3 +1,5 @@
+import { makeLandmarks } from "./prague-landmarks.js";
+import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { handClay, thumbPressed } from "./hand-clay.js";
@@ -6,47 +8,71 @@ function profile(points, bevel=.05) {
   const shape=new T.Shape();
   points.forEach(([x,y],i)=>i ? shape.lineTo(x,y) : shape.moveTo(x,y));
   shape.closePath();
-  const geometry=new T.ExtrudeGeometry(shape,{depth:1,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2});
+  const geometry=new T.ExtrudeGeometry(shape,{depth:1,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:1});
   geometry.translate(0,0,-.5);
   return geometry;
 }
 
 function cobbles() {
   const tile=document.createElement("canvas");
-  tile.width=tile.height=256;
+  tile.width=tile.height=384;
   const ctx=tile.getContext("2d");
-  ctx.fillStyle="#a3978a";ctx.fillRect(0,0,256,256);
-  const tones=["#c5b7a6","#d1c2b0","#beb2a5","#d4c6b7","#c9bdae"];
-  for(let row=0;row<8;row++) for(let col=-1;col<8;col++) {
-    const n=(col+8)%8, x=col*32+(row%2)*16,y=row*32;
-    const inset=1+.8*Math.sin(n+row*4);
-    ctx.beginPath();ctx.roundRect(x+inset,y+1,30,30,5);ctx.fillStyle=tones[(n*3+row*7)%tones.length];ctx.fill();
-    ctx.strokeStyle="#ddd0be";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+6,y+3);ctx.lineTo(x+24,y+3);ctx.stroke();
+  ctx.fillStyle="#c6aea0";ctx.fillRect(0,0,384,384);
+  // Small offset setts fill the interstices between the larger fans.
+  for(let row=0;row<32;row++)for(let col=-1;col<25;col++){
+    ctx.fillStyle=["#d9bfa9","#d3bda9","#cab7a4"][(col+row*2+3)%3];
+    ctx.fillRect(col*17+(row%2)*8,row*12,15,10);
+  }
+  const tones=["#d9bfa4","#c7ad9b","#e2c9af","#cfb49f","#ccb9a9","#e6cdb1"];
+  // Overlapping fan courses, as on a small Prague square.
+  for(let row=-2;row<5;row++)for(let col=-2;col<4;col++){
+    const cx=col*192+(row%2)*96, cy=row*96;
+    for(let course=0;course<6;course++){
+      const radius=9+course*16, count=3+course*3;
+      for(let j=0;j<count;j++){
+        const a=Math.PI+j*Math.PI/count+.015, b=Math.PI+(j+1)*Math.PI/count-.015;
+        ctx.beginPath();ctx.arc(cx,cy,radius+8,a,b);ctx.arc(cx,cy,Math.max(1,radius-6),b,a,true);ctx.closePath();
+        ctx.fillStyle=tones[(course*7+j*13+Math.abs(col))%tones.length];ctx.fill();
+        ctx.strokeStyle="#c2ab97";ctx.lineWidth=1.5;ctx.stroke();
+      }
+    }
   }
   const map=new T.CanvasTexture(tile);
-  map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(14,13);
+  map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(23,14);
   return map;
 }
 
 export function addPrague(group,low) {
   const block=thumbPressed(new RoundedBoxGeometry(1,1,1,low?1:2,.095));
-  const bead=new T.SphereGeometry(.5,12,10);
+  const bead=new T.SphereGeometry(.5,low?10:12,low?7:9);
   const roof=profile([[-.54,0],[0,.60],[.54,0]]);
   const gable=profile([[-.5,0],[-.50,.14],[-.35,.17],[-.32,.37],[-.17,.40],[0,.64],[.18,.40],[.32,.37],[.36,.17],[.50,.14],[.5,0]]);
   const arch=profile([[-.5,0],[-.5,.65],[-.44,.83],[-.28,.96],[0,1],[.28,.96],[.44,.83],[.5,.65],[.5,0]]);
   const dome=new T.LatheGeometry([[.42,0],[.54,.08],[.57,.23],[.53,.39],[.39,.58],[.18,.74],[.13,.91],[.07,1]].map(([r,h])=>new T.Vector2(r,h)),20);
   const spire=new T.ConeGeometry(.5,1,8);
+  // Shallow chamfers need few faces even on a street of individual roof tiles.
+  const corners=[];
+  for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+    corners.push(new T.Vector3(x*.5,y*.44,z*.44),new T.Vector3(x*.44,y*.5,z*.44),new T.Vector3(x*.44,y*.44,z*.5));
+  }
+  const trim=new ConvexGeometry(corners);
+  const pebble=new T.SphereGeometry(.5,7,5);
   const batches=new Map(), dummy=new T.Object3D();
   let origin=new T.Matrix4();
-  // Batch repeated windows, tiles and mouldings by geometry and clay pigment.
-  function part(geometry,color,x,y,z,w,h,d,angle=0) {
-    const key=geometry.id+":"+color;
-    if(!batches.has(key)) batches.set(key,{geometry,color,poses:[]});
-    dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(0,angle,0);dummy.updateMatrix();
-    batches.get(key).poses.push(origin.clone().multiply(dummy.matrix));
+  function part(geometry,color,x,y,z,w,h,d,angle=0,pitch=0) {
+    if(geometry===block && (low || Math.min(w,h,d)<.46))geometry=trim;
+    if(geometry===bead && Math.min(w,h,d)<.4)geometry=pebble;
+    // Keep distant streets independently cullable in opposing role views.
+    const sectorX=Math.floor((origin.elements[12]+8)/17);
+    const sectorZ=Math.floor((origin.elements[14]+8)/17);
+    const key=geometry.id+":"+sectorX+":"+sectorZ;
+    if(!batches.has(key))batches.set(key,{geometry,poses:[]});
+    dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(pitch,angle,0,"YXZ");dummy.updateMatrix();
+    batches.get(key).poses.push({matrix:origin.clone().multiply(dummy.matrix),color});
   }
-  function place(x,z,angle) {
-    origin=new T.Matrix4().makeRotationY(angle);origin.setPosition(x,0,z);
+  function place(x,z,angle,y=0,scale=1) {
+    origin=new T.Matrix4().makeRotationY(angle);
+    origin.scale(new T.Vector3(scale,scale,scale));origin.setPosition(x,y,z);
   }
   const honey=0xe7bd85, plaster=0xffe6be, glass=0x5b8588, copper=0x68978c, tile=0xb75f4e, iron=0x4d635e;
   const petals=[0xb55d68,0xe29a68,0xce7f90];
@@ -62,10 +88,10 @@ export function addPrague(group,low) {
       for(let j=0;j<3;j++) part(bead,petals[j],x+(j-1)*.18,y+.21+.04*(j%2),front+.29,.14,.15,.13);
     }
   }
-  function house(x,z,turn,i) {
-    place(x,z,turn);
-    const colors=[0xecc49b,0xd4a39f,0xe9d296,0xaac6b8,0xc0aac1];
-    const w=2.95+(i%3)*.22,h=3.15+(i%3)*.49,front=1.20;
+  function house(x,z,turn,i,scale=1,y=0,featured=false) {
+    place(x,z,turn,y,scale);
+    const colors=[0xe9bc84,0xd08c7b,0xe3bd67,0x93b6a7,0xba9cae];
+    const w=2.9+(i%4)*.27,h=2.68+(i%5)*.44,front=1.20;
     part(block,colors[i%5],0,h/2,0,w,h,2.4);
     part(block,honey,0,.24,.02,w+.06,.43,2.42);
     part(block,plaster,0,1.58,.04,w+.12,.14,2.48);
@@ -76,6 +102,15 @@ export function addPrague(group,low) {
       part(bead,honey,0,h-.68,front+.27,.22,.21,.08);
     }
     part(roof,i%2?tile:0xc67757,0,h+.04,0,2.65,2.3,w+.19,Math.PI/2);
+    if(featured){
+      const cols=low ? 7 : 10, rows=low ? 3 : 5;
+      for(const side of [-1,1])for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+        const t=(row+.52)/rows;
+        const pigment=[0xb8593d,0xc86a47,0xd98251,0xae523f,0xc2744f][(col*3+row+i)%5];
+        part(trim,pigment,((col+.5)/cols-.5)*w,h+1.49-1.42*t,side*1.39*t,
+          w/cols*.97,.105,2.0/rows*1.05,0,side*.77);
+      }
+    }
     if(!low || i%2===1){
       for(const s of [-1,1]){
         part(block,colors[i%5],s*w*.28,h+.24,.63,.53,.54,.48);
@@ -96,6 +131,14 @@ export function addPrague(group,low) {
     part(arch,plaster,0,.10,front,.89,1.34,.13);
     part(arch,0x795b50,0,.12,front+.08,.66,1.13,.10);
     part(bead,honey,.20,.63,front+.15,.09,.09,.07);
+    if(featured){
+      for(const side of [-1,1]){
+        part(block,0x658778,side*w*.27+.36,h-.84,front+.10,.18,.66,.08,.05);
+        part(block,0x658778,side*w*.27-.36,h-.84,front+.10,.18,.66,.08,-.06);
+        part(arch,plaster,side*w*.29,.22,front+.02,.91,1.08,.12);
+        part(arch,glass,side*w*.29,.27,front+.12,.71,.90,.09);
+      }
+    }
     if(i%3===0) {
       // A hanging coffee-cup sign in relief.
       part(block,iron,w*.34,1.52,front+.26,.08,.08,.55);
@@ -112,33 +155,41 @@ export function addPrague(group,low) {
       }
     }
   }
-  [-10,-6.5,-3,.5,4,7.5,11].forEach((x,i)=>house(x,-19.4-.38*Math.cos(i),.04*Math.sin(i),i));
-  house(-21,-6.1,1.13,7);house(-2.2,19.1,3.09,8);
-  house(23,-6.4,-1.16,9);house(1.3,19.4,3.18,10);
-  // Hradčany ridge: a long palace, cathedral nave and paired gothic spires.
-  place(-3,-25,-.08);
-  part(bead,0x91a18a,0,1,-1,25,5.6,6);
-  part(block,0xdfc49f,-.5,4.35,0,16.3,1.8,2);
-  part(roof,tile,-.5,5.22,0,2.22,1.44,16.6,Math.PI/2);
-  part(block,0xc6b09b,.4,6.12,-.2,3.8,2.3,1.75);
-  part(roof,copper,.4,7.23,-.2,2.25,1.9,4.1,Math.PI/2);
-  for(const x of [-1.4,1.35,6.1,-7.2]){
-    const tall=x===-1.4||x===1.35,h=tall?7.95:6.25;
-    part(block,0xd5bca3,x,h-1.3,.51,.82,2.6,.83);
-    part(arch,glass,x,h-.88,.98,.30,.68,.09);
-    part(block,plaster,x,h,.50,1,.20,1);
-    part(spire,copper,x,h+1.04,.5,1.18,2.04,1.18);
-    part(bead,honey,x,h+2.10,.5,.19,.24,.19);
+  makeLandmarks({place,part,block,bead,roof,arch,dome,profile,low});
+  // Foreground façades flank the sightlines. Upper streets are smaller stage flats.
+  const street=[
+    [-14,-15,.35,0,1.10],[-10.4,-16,.18,4,1],[-6.9,-17,.11,2,.97],
+    [6.8,-18,-.12,3,1],[10.4,-17.5,-.19,1,1.07],[14.2,-16.3,-.25,8,1.08],
+    [19.7,-16.3,-.88,2,1.03],[20.7,-13.6,-1.08,4,.91],[21.8,-10,-1.25,9,1.05],[22.6,-6.1,-1.43,7,1],[23,-2.5,-1.56,0,.98],
+    [23.4,1,-1.66,1,1.02],[23.6,4.6,-1.72,6,.94],
+    [-21,-7.2,1.28,3,1],[-21.9,-3.6,1.44,7,1.04],[-21,1,1.60,6,1],
+    [-12.7,20.2,2.89,6,.88],[-9.5,20.6,3.04,3,.94],[-6.3,21.1,3.09,0,.83],
+    [10.5,20.9,-3.02,4,.86],[13.7,20.5,-2.92,1,.88],[17,20.9,-2.78,5,1]
+  ];
+  for(const [x,z,r,i,size] of street)house(x,z,r,i,size,0,i===0||i===3||i===1);
+  // A second layer of terracotta roofs on the Hradčany slope.
+  for(let i=0;i<11;i++){
+    const x=-13+i*2.85,z=23.8+.65*Math.sin(i);
+    place(x,z,Math.PI+.14*Math.sin(i*2),.55,.88);
+    const h=1.15+.3*(i%3);
+    part(block,[0xe1b487,0xe0c597,0xd59f89][i%3],0,h*.5,0,3.09,h,1.9);
+    part(roof,i%2?0xb7583c:0xd68152,0,h,0,2.17,1.49,3.25,Math.PI/2);
+    for(let n=-1;n<=1;n++)part(arch,glass,n*.82,.42,1,.34,.52,.06);
   }
-  for(let i=0;i<16;i++) part(arch,glass,-8+i,4.22,1.02,.37,.68,.12);
-  // Copper onion dome and lantern above the Lesser Town rooftops.
-  place(-10.2,-21.5,.10);
-  part(block,0xe7c497,0,3.8,0,2.13,3.4,1.9);
-  part(block,plaster,0,5.50,0,2.25,.25,2.02);
-  part(dome,copper,0,5.57,0,2.16,1.45,2.04);
-  part(block,0xc3bb91,0,7.15,0,.32,.38,.32);
-  part(dome,copper,0,7.33,0,.62,.56,.62);
-  part(bead,honey,0,7.94,0,.15,.21,.15);
+  // St Nicholas dome anchors the opposite view through an opening in the street.
+  place(-.8,-20,.12);
+  part(block,0xd9b57e,0,1.45,0,4.7,2.88,2.85);
+  part(roof,tile,0,2.87,0,2.99,1.64,4.84,Math.PI/2);
+  part(block,plaster,0,3.43,0,2.83,1.18,2.66);
+  for(let i=-1;i<2;i++)part(arch,glass,i*.83,3.05,1.36,.42,.71,.10);
+  part(dome,copper,0,3.98,0,3.44,1.86,3.32);
+  part(block,plaster,0,5.91,0,.51,.43,.48);
+  part(dome,copper,0,6.12,0,.74,.72,.71);
+  part(bead,honey,0,6.93,0,.18,.24,.18);
+  part(block,0xe5c594,2.46,2.38,0,1.05,4.75,1.14);
+  part(arch,glass,2.46,3.63,.60,.48,.79,.07);
+  part(dome,copper,2.46,4.81,0,1.35,1.62,1.4);
+  part(bead,honey,2.46,6.52,0,.19,.27,.19);
   place(0,0,0);
   for(const x of [-9,-3,3,9]){
     const z=-17;
@@ -151,12 +202,27 @@ export function addPrague(group,low) {
     part(block,0xad8060,x+1.13,.82,z-.19,1.16,.38,.10);
     for(const s of [-1,1])part(block,iron,x+1.13+s*.43,.25,z,.12,.48,.29);
   }
-  for(const {geometry,color,poses} of batches.values()){
-    const mesh=new T.InstancedMesh(geometry,handClay(color),poses.length);
-    poses.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.castShadow=!low;mesh.receiveShadow=true;group.add(mesh);
+  // Small street trees frame the ends of the quay, leaving the central spans open.
+  for(const x of [-14,-11,11,14,17]){
+    part(block,0xb18466,x,.26,6.9,.76,.53,.73);
+    part(block,0x88674c,x,1.0,6.9,.18,1.52,.19);
+    for(let j=0;j<4;j++)part(bead,[0x89995b,0x688454,0xa1ad68,0x739369][j],
+      x+.34*Math.cos(j*2.1),1.72+.16*(j%3),6.87+.28*Math.sin(j*2),.98,1.14,.90);
   }
-  const paving=new T.Mesh(new T.PlaneGeometry(62,55),new T.MeshStandardMaterial({map:cobbles(),roughness:1}));
-  paving.rotation.x=-Math.PI/2;paving.position.y=-.025;paving.receiveShadow=true;group.add(paving);
+  const pigment=new T.Color();
+  for(const {geometry,poses} of batches.values()){
+    const mesh=new T.InstancedMesh(geometry,handClay(0xffffff),poses.length);
+    poses.forEach(({matrix,color},i)=>{
+      mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,pigment.setHex(color));
+    });
+    mesh.castShadow=!low;mesh.receiveShadow=true;group.add(mesh);
+  }
+  const paving=new T.Mesh(new T.PlaneGeometry(68,40),new T.MeshStandardMaterial({map:cobbles(),roughness:1}));
+  paving.name="prague-square";
+  paving.rotation.x=-Math.PI/2;paving.position.set(0,-.025,-12.7);paving.receiveShadow=true;group.add(paving);
+  // Ground the model beyond the opposite quay and between the streets.
+  const earth=new T.Mesh(new T.PlaneGeometry(154,154),handClay(0xb3ab8b));
+  earth.rotation.x=-Math.PI/2;earth.position.y=-.63;group.add(earth);
   const birds=[],blooms=[];
   function blob(parent,color,x,y,z,w,h,d){
     const m=new T.Mesh(bead,handClay(color));m.position.set(x,y,z);m.scale.set(w,h,d);parent.add(m);return m;
@@ -175,9 +241,22 @@ export function addPrague(group,low) {
     blob(tuft,0x829e71,0,.12,0,.80,.52,.64);
     for(let i=0;i<5;i++)blob(tuft,petals[i%3],.29*Math.cos(i*2),.34+.055*(i%2),.22*Math.sin(i*2),.19,.18,.17);
   }
+  const wake=new T.InstancedMesh(pebble,handClay(0xa6c9bd),low?10:20);
+  group.add(wake);
+  function ripple(time){
+    for(let i=0;i<wake.count;i++){
+      const phase=time*.50+i*1.91;
+      dummy.position.set(-21+(i*4.77)%42+.16*Math.sin(phase),.006,8+(i*2.27)%10);
+      dummy.rotation.set(0,.12*Math.sin(i),0);
+      dummy.scale.set(1+.25*Math.sin(phase),.035,.13);
+      dummy.updateMatrix();wake.setMatrixAt(i,dummy.matrix);
+    }
+    wake.instanceMatrix.needsUpdate=true;
+  }
   return time=>{
+    ripple(time);
     birds.forEach(({bird,wings},i)=>{
-      const a=time*.23+i*1.72;bird.position.set(-2+8*Math.cos(a),4.1+.4*Math.sin(a*2),-7+2.5*Math.sin(a));
+      const a=time*.23+i*1.72;bird.position.set(-2+8*Math.cos(a),7.5+.4*Math.sin(a*2),-11+2.5*Math.sin(a));
       bird.rotation.y=-a;wings.forEach((w,j)=>w.rotation.z=(j?1:-1)*.59*Math.sin(time*7+i));
     });
     blooms.forEach((g,i)=>g.rotation.z=.055*Math.sin(time*1.4+i));

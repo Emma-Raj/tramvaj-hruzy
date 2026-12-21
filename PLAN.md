@@ -91,3 +91,9 @@ Obnovený sezonní les, průhledy pro automatickou kameru a figurky na kolejový
 ## RC6.7 – Soukromá ruka na herní desce
 
 Dokončeno propojení nabídky s deskou, automatické rozdání, vratný výběr a přiřazení modifikátoru přímo ve scéně. [Ukázky desktopového a mobilního rozhraní](docs/rc67/README.md)
+
+## RC6.8 – Pražské panorama
+
+1. **Ke schválení** – kompozice obou břehů, hradní dominanta, Karlův most, hustota ulic a materiály vzorových domů. [Galerie z herní scény](docs/rc68/README.md)
+2. Po připomínkách dokončit drobné dekorace, doladit průhledy a náročnost vykreslování a pořídit konečnou sadu snímků v obou režimech.
+3. Po schválení finální podoby vytvořit samostatný commit, nasadit hru a ověřit GitHub Pages.

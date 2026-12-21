@@ -193,3 +193,11 @@ Prošlo 25 regresních testů. V Chromiu jsme odehráli dvě úplná kola na des
 Kontrola soukromí zahrnovala přerušení načítání scény pauzou, návrat z pravidel a zakrytí ruky při návratu kamery do výchozího pohledu. Zvukový test ověřil vytvoření tónů rozdání, otočení a výběru a jejich potlačení při nulové hlasitosti efektů či ztlumení. Poslech a plynulost na fyzickém telefonu zbývá ověřit.
 
 [Skutečné snímky nabídky a cílení](docs/rc67/README.md)
+
+## RC6.8 – Výtvarný checkpoint Prahy
+
+V hlavní hře je připravená městská kompozice ke schválení. Hradčany tvoří kopec, terasy paláců a tři věže katedrály. Karlův most má sedm otevřených oblouků, řady soch a dvě mostecké věže. Zástavba zahrnuje protilehlou kupoli svatého Mikuláše, vzorové domy s jednotlivými taškami a výlohami a vzdálenější řadu domů na svahu. Vltavu oživují jemně se pohybující tahy na hladině.
+
+Prošlo 25 regresních testů. V Chromiu byla ověřena obnova pražské partie se šesti veřejnými figurkami, nabídky obou týmů, zahrání dvou modifikátorů a předání rozhodčímu. Kontrola přírody pokryla 624 vzorků kamerových přeletů přes čtyři sezony. Samostatná kontrola Prahy zahrnuje 306 vzorků na šesti směrech přeletu a průhledy z výchozích rolí. Dalších 396 paprsků mířilo na obličeje během přeletů. Podle této zkoušky jsme zvedli dráhu holubů nad ulici. Snímky i srovnání výkonu byly pořízeny před finálním laděním. Další dekorace čekají na výtvarné schválení, commit a nasazení na schválení finální verze.
+
+[Galerie a měření výkonu](docs/rc68/README.md)
