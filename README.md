@@ -2,6 +2,10 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
+## RC6.9 – Historická Praha
+
+V nastavení nové hry zvolte **Praha**. Během partie se do města přepnete tlačítkem s věží v horním rohu desky. Za kolejemi uvidíte podle své role Hradčany a Karlův most, kupoli svatého Mikuláše nebo ulici vedoucí na náměstí. [Herní pohledy a srovnání výkonu](docs/rc69/README.md)
+
 ## RC6.7 – Soukromá ruka na desce
 
 Po převzetí profilu se nabídka otevře pod 3D scénou. Kliknutím kartu vyberete, dalším kliknutím volbu zrušíte. U modifikátoru klepněte na veřejnou figurku nebo vyberte její jméno ze seznamu. Tah dokončíte tlačítkem **Potvrdit výběr**. Ruku lze sbalit do balíčku a znovu otevřít. Na telefonu můžete kartami posouvat do stran. [Snímky ze hry](docs/rc67/README.md)

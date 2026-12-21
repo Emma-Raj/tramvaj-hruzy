@@ -201,3 +201,11 @@ V hlavní hře je připravená městská kompozice ke schválení. Hradčany tvo
 Prošlo 25 regresních testů. V Chromiu byla ověřena obnova pražské partie se šesti veřejnými figurkami, nabídky obou týmů, zahrání dvou modifikátorů a předání rozhodčímu. Kontrola přírody pokryla 624 vzorků kamerových přeletů přes čtyři sezony. Samostatná kontrola Prahy zahrnuje 306 vzorků na šesti směrech přeletu a průhledy z výchozích rolí. Dalších 396 paprsků mířilo na obličeje během přeletů. Podle této zkoušky jsme zvedli dráhu holubů nad ulici. Snímky i srovnání výkonu byly pořízeny před finálním laděním. Další dekorace čekají na výtvarné schválení, commit a nasazení na schválení finální verze.
 
 [Galerie a měření výkonu](docs/rc68/README.md)
+
+## RC6.9 – Dokončení schválené Prahy
+
+Domy tvoří kratší ulice po stranách náměstí. Hradní svah, paláce, katedrála a kupole svatého Mikuláše jsou blíže ke kolejím. Lampy a lavičky ohraničují dlažbu blíž k hernímu centru. Podle testu přeletů ustoupila tři problematická místa zástavby. Úprava využívá původní modely a instancované díly.
+
+Prošlo 25 regresních testů, 624 vzorků přeletů ve čtyřech přírodních sezonách a 306 vzorků v Praze. V Praze prošlo i 396 průhledů na figurky během přeletů. Herní záběry zachycují obnovení partie, vysunutí a sbalení ruky, uplatnění modifikátoru obou týmů a předání rozhodčímu. Průměr časů tří pohledů při softwarovém vykreslení klesl v úsporném režimu z 576 na 478 ms a ve standardním z 1 098 na 871 ms.
+
+[Herní záběry, srovnání režimů a měření](docs/rc69/README.md)

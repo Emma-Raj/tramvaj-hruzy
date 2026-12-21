@@ -23,7 +23,7 @@ export function makeLandmarks({place,part,block,bead,roof,arch,dome,profile,low}
     const x=-29+8.1*i;
     part(bead,[0x89996f,0x758c71,0xa0a57b][i%3],x,.64,28+.7*Math.sin(i),14,3.8+(i%3)*.65,7.8);
   }
-  place(8,28.6,Math.PI-.20,0,.92);
+  place(7.5,26.4,Math.PI-.20,0,.92);
   for(const [x,z,w,h,d,color] of [[0,0,26,4,9,0x849263],[-6,-1,14,3.8,7,0x748766],[6,-1,17,3.5,7,0x9ca16b]]){
     part(bead,color,x,.18,z,w,h,d);
   }
@@ -36,7 +36,7 @@ export function makeLandmarks({place,part,block,bead,roof,arch,dome,profile,low}
     for(let i=0;i<Math.floor(w);i++)part(arch,shade,x-w*.4+i,y+.32,z+.97,.32,.61,.09);
   }
   // The palace gallery sits on its own terrace below the taller Gothic nave.
-  place(8.4,26.6,-2.92,1.28);
+  place(7.9,24.5,-2.92,1.28);
   part(block,0xc0a085,0,.31,0,13,.68,2.0);
   part(block,0xe9c392,0,1.03,0,12.7,1.20,1.50);
   part(roof,0xb56143,0,1.65,0,1.73,1.35,12.95,Math.PI/2);
@@ -49,11 +49,11 @@ export function makeLandmarks({place,part,block,bead,roof,arch,dome,profile,low}
     part(dome,patina,end*5.85,2.50,.14,1.70,1.03,1.70);
     pinnacles(end*5.85,3.54,.14,.23,.50);
   }
-  place(8.7,30.5,-2.62);
+  place(8.2,27.7,-2.62);
   part(bead,0x82926a,0,.93,0,13.4,4.7,7.2);
   part(block,0xb99e80,0,2.77,0,5.75,1.25,3.9);
   part(block,cream,0,3.30,0,5.93,.18,4.08);
-  place(8.7,30.5,-2.62,3.31,1.04);
+  place(8.2,27.7,-2.62,3.31,1.04);
   part(block,limestone,0,1.24,0,4.7,2.45,1.8);
   part(roof,slate,0,2.47,0,2.05,2.05,4.8,Math.PI/2); // longitudinal nave below the spires
   for(let i=-2;i<=2;i++){

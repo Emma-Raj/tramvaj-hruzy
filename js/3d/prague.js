@@ -1,5 +1,6 @@
 import { makeLandmarks } from "./prague-landmarks.js";
 import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { handClay, thumbPressed } from "./hand-clay.js";
@@ -10,7 +11,7 @@ function profile(points, bevel=.05) {
   shape.closePath();
   const geometry=new T.ExtrudeGeometry(shape,{depth:1,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:1});
   geometry.translate(0,0,-.5);
-  return geometry;
+  return mergeVertices(geometry);
 }
 
 function cobbles() {
@@ -55,7 +56,7 @@ export function addPrague(group,low) {
   for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
     corners.push(new T.Vector3(x*.5,y*.44,z*.44),new T.Vector3(x*.44,y*.5,z*.44),new T.Vector3(x*.44,y*.44,z*.5));
   }
-  const trim=new ConvexGeometry(corners);
+  const trim=mergeVertices(new ConvexGeometry(corners));
   const pebble=new T.SphereGeometry(.5,7,5);
   const batches=new Map(), dummy=new T.Object3D();
   let origin=new T.Matrix4();
@@ -158,18 +159,19 @@ export function addPrague(group,low) {
   makeLandmarks({place,part,block,bead,roof,arch,dome,profile,low});
   // Foreground façades flank the sightlines. Upper streets are smaller stage flats.
   const street=[
-    [-14,-15,.35,0,1.10],[-10.4,-16,.18,4,1],[-6.9,-17,.11,2,.97],
-    [6.8,-18,-.12,3,1],[10.4,-17.5,-.19,1,1.07],[14.2,-16.3,-.25,8,1.08],
-    [19.7,-16.3,-.88,2,1.03],[20.7,-13.6,-1.08,4,.91],[21.8,-10,-1.25,9,1.05],[22.6,-6.1,-1.43,7,1],[23,-2.5,-1.56,0,.98],
-    [23.4,1,-1.66,1,1.02],[23.6,4.6,-1.72,6,.94],
-    [-21,-7.2,1.28,3,1],[-21.9,-3.6,1.44,7,1.04],[-21,1,1.60,6,1],
-    [-12.7,20.2,2.89,6,.88],[-9.5,20.6,3.04,3,.94],[-6.3,21.1,3.09,0,.83],
-    [10.5,20.9,-3.02,4,.86],[13.7,20.5,-2.92,1,.88],[17,20.9,-2.78,5,1]
+    [-12.2,-10.9,.52,0,1.10],[-9.6,-14.6,.36,4,1],[-6.1,-15.4,.22,2,.97],
+    [8.9,-17.8,-.26,3,1],[12.1,-15.1,-.38,1,1.07],[15.2,-13.6,-.62,8,1.08],
+    [17.6,-10.6,-1.03,2,1.03],[18.1,-7.3,-1.34,4,.91],[18.7,-4,-1.47,9,1.05],
+    [19.8,-1.7,-1.65,7,1],[20.3,1.4,-1.80,0,.98],[19.6,4.65,-1.98,1,1.02],
+    [17.3,6.3,-2.62,6,.94],
+    [-13.9,-8.1,1.07,3,1],[-15.1,-4.8,1.33,7,1.04],[-15.5,-1.3,1.56,6,1],
+    [-11.4,19.9,2.92,6,.88],[-8.3,20.2,3.04,3,.94],[-5.3,20.4,3.09,0,.83],
+    [9.6,20.1,-3.02,4,.86],[12.6,19.9,-2.92,1,.88],[15.6,20.2,-2.78,5,1]
   ];
   for(const [x,z,r,i,size] of street)house(x,z,r,i,size,0,i===0||i===3||i===1);
   // A second layer of terracotta roofs on the Hradčany slope.
   for(let i=0;i<11;i++){
-    const x=-13+i*2.85,z=23.8+.65*Math.sin(i);
+    const x=-13+i*2.85,z=22.3+.50*Math.sin(i);
     place(x,z,Math.PI+.14*Math.sin(i*2),.55,.88);
     const h=1.15+.3*(i%3);
     part(block,[0xe1b487,0xe0c597,0xd59f89][i%3],0,h*.5,0,3.09,h,1.9);
@@ -177,7 +179,7 @@ export function addPrague(group,low) {
     for(let n=-1;n<=1;n++)part(arch,glass,n*.82,.42,1,.34,.52,.06);
   }
   // St Nicholas dome anchors the opposite view through an opening in the street.
-  place(-.8,-20,.12);
+  place(-.9,-18.45,.19);
   part(block,0xd9b57e,0,1.45,0,4.7,2.88,2.85);
   part(roof,tile,0,2.87,0,2.99,1.64,4.84,Math.PI/2);
   part(block,plaster,0,3.43,0,2.83,1.18,2.66);
@@ -191,8 +193,8 @@ export function addPrague(group,low) {
   part(dome,copper,2.46,4.81,0,1.35,1.62,1.4);
   part(bead,honey,2.46,6.52,0,.19,.27,.19);
   place(0,0,0);
-  for(const x of [-9,-3,3,9]){
-    const z=-17;
+  for(const x of [-9,-4,3,11]){
+    const z=-11.2;
     part(block,iron,x,1.14,z,.11,2.16,.11);
     part(block,iron,x,.18,z,.32,.35,.32);
     part(bead,0xffdb9c,x,2.44,z,.41,.58,.41);
@@ -203,25 +205,32 @@ export function addPrague(group,low) {
     for(const s of [-1,1])part(block,iron,x+1.13+s*.43,.25,z,.12,.48,.29);
   }
   // Small street trees frame the ends of the quay, leaving the central spans open.
-  for(const x of [-14,-11,11,14,17]){
+  for(const x of [-14,-11,9.5,11.4,19.8]){
     part(block,0xb18466,x,.26,6.9,.76,.53,.73);
     part(block,0x88674c,x,1.0,6.9,.18,1.52,.19);
     for(let j=0;j<4;j++)part(bead,[0x89995b,0x688454,0xa1ad68,0x739369][j],
       x+.34*Math.cos(j*2.1),1.72+.16*(j%3),6.87+.28*Math.sin(j*2),.98,1.14,.90);
   }
   const pigment=new T.Color();
+  const reliefPaint=new T.MeshLambertMaterial({color:0xf2f2f2});
   for(const {geometry,poses} of batches.values()){
-    const mesh=new T.InstancedMesh(geometry,handClay(0xffffff),poses.length);
+    const smallRelief=geometry===pebble || geometry===arch || (!low && geometry===trim);
+    const mesh=new T.InstancedMesh(geometry,smallRelief ? reliefPaint : handClay(0xffffff),poses.length);
     poses.forEach(({matrix,color},i)=>{
       mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,pigment.setHex(color));
     });
-    mesh.castShadow=!low;mesh.receiveShadow=true;group.add(mesh);
+    // Window frames, petals and individual tiles are already shaded by their façades.
+    // Keep the large silhouettes in the shadow pass.
+    mesh.castShadow=!low && geometry!==pebble && geometry!==trim && geometry!==arch;
+    mesh.receiveShadow=true;
+    mesh.matrixAutoUpdate=false;
+    group.add(mesh);
   }
   const paving=new T.Mesh(new T.PlaneGeometry(68,40),new T.MeshStandardMaterial({map:cobbles(),roughness:1}));
   paving.name="prague-square";
   paving.rotation.x=-Math.PI/2;paving.position.set(0,-.025,-12.7);paving.receiveShadow=true;group.add(paving);
   // Ground the model beyond the opposite quay and between the streets.
-  const earth=new T.Mesh(new T.PlaneGeometry(154,154),handClay(0xb3ab8b));
+  const earth=new T.Mesh(new T.PlaneGeometry(154,154),new T.MeshLambertMaterial({color:0xb3ab8b}));
   earth.rotation.x=-Math.PI/2;earth.position.y=-.63;group.add(earth);
   const birds=[],blooms=[];
   function blob(parent,color,x,y,z,w,h,d){
@@ -235,9 +244,9 @@ export function addPrague(group,low) {
     const wings=[-1,1].map(s=>blob(bird,0x74818a,s*.21,.02,-.04,.50,.074,.23));
     birds.push({bird,wings});
   }
-  for(const x of [-7,6]){
-    blob(group,tile,x,.30,-17.1,.85,.67,.85);
-    const tuft=new T.Group();tuft.position.set(x,.53,-17.1);group.add(tuft);blooms.push(tuft);
+  for(const x of [-7,10]){
+    blob(group,tile,x,.30,-11.35,.85,.67,.85);
+    const tuft=new T.Group();tuft.position.set(x,.53,-11.35);group.add(tuft);blooms.push(tuft);
     blob(tuft,0x829e71,0,.12,0,.80,.52,.64);
     for(let i=0;i<5;i++)blob(tuft,petals[i%3],.29*Math.cos(i*2),.34+.055*(i%2),.22*Math.sin(i*2),.19,.18,.17);
   }

@@ -138,3 +138,7 @@ Soukromá nabídka vzniká až po potvrzení profilu a dokončení kamerového p
 Pohled přes koleje týmu A vede přes kamenné oblouky Karlova mostu a barevné tahy Vltavy k terasám Hradčan. Chrám svatého Víta má dvojici štíhlých věží a měděnou báň jižní věže. Protilehlý pohled týmu B uzavírá kupole svatého Mikuláše. Rozhodčí sleduje obě větve z nároží náměstí. Výšku zástavby a průchody určuje již schválená dráha kamery.
 
 Paleta vychází z terakotových střech, světlých omítek a patinované mědi v ilustraci hlavního menu. Na vzorových domech mají tašky, vikýře, rámy výloh, okenice a truhlíky vlastní reliéf. Jemnější kresbu dlažby nese opakovatelná textura vějířové mozaiky. Na opačném břehu se se vzdáleností zjednodušují střechy a fasády.
+
+### RC6.9 – Měřítko pražského náměstí
+
+Dvě nepravidelné řady domů lemují přístup na náměstí. Směrem ke Karlovu mostu se ulice stáčí podél nábřeží. Hradní svah, arkády a katedrála tvoří kratší sled vrstev za řekou. Před jižní frontou je pás lamp, laviček a květináčů. V místech přeletu kamery ustupují jen konkrétní nárožní domy.
