@@ -209,3 +209,13 @@ Domy tvoří kratší ulice po stranách náměstí. Hradní svah, paláce, kate
 Prošlo 25 regresních testů, 624 vzorků přeletů ve čtyřech přírodních sezonách a 306 vzorků v Praze. V Praze prošlo i 396 průhledů na figurky během přeletů. Herní záběry zachycují obnovení partie, vysunutí a sbalení ruky, uplatnění modifikátoru obou týmů a předání rozhodčímu. Průměr časů tří pohledů při softwarovém vykreslení klesl v úsporném režimu z 576 na 478 ms a ve standardním z 1 098 na 871 ms.
 
 [Herní záběry, srovnání režimů a měření](docs/rc69/README.md)
+
+## RC7.0 – Šest vzorků ke schválení
+
+Pět konkrétních karet získalo novou figurku i živý náhled v ruce. Sportovec se startovním číslem je šestý výtvarný vzorek mimo balíček. Byly ověřeny všechny tři role ve všech pěti prostředích, původní přiřazení ostatních karet a omezený pohyb. Prošlo 25 regresních testů. Snímky RC6.9 a RC7.0 ukazují stejné úhly. Další krok závisí na schválení vzhledu. [Galerie, audit a měření](docs/rc70/README.md)
+
+## RC7.0 – Dokončené vydání
+
+Schválená modelovací technika pokrývá všechny herní postavy. Běžkyně má zaoblený dres, pokrčené paže a protilehlý krok. Kartografku charakterizuje skládaná mapa a kompas. Kolekce používá portréty z herních modelů včetně osmi specifických rekvizit. Zachováno všech 131 ID, retro robot i 11 hostů.
+
+Prošlo 26 regresních testů včetně obnovy čtyř nahrazených karet. WebGL kontrola vykreslila šest figurek v patnácti kombinacích prostředí a role. [Galerie a výkon](docs/rc70/README.md)

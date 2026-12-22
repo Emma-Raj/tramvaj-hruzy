@@ -397,7 +397,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
       }
       return;
     }
-    if (hit) {const figure=hit.object.userData.characterRoot;figure.userData.reaction=performance.now();effect(figure.userData.card.model==="dog"?"dog":figure.userData.card.model==="robot"?"robot":figure.userData.card.model==="alien"?"alien":"select");onSelect(figure.userData.card);}
+    if (hit) {const figure=hit.object.userData.characterRoot;figure.userData.reaction=performance.now();effect(figure.userData.card.model==="dog"?"dog":figure.userData.card.model==="robot"?"robot":"select");onSelect(figure.userData.card);}
   });
   // Keep names readable even when rotation projects two tracks onto each other.
   const projected = new THREE.Vector3();
@@ -477,7 +477,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     preview(appearance, canvas, beat) {
       const portrait = new THREE.Scene();
       portrait.background = new THREE.Color(0xe4ddca);
-      if (["robot","alien"].includes(appearance.model)) {
+      if (appearance.model==="robot") {
         lightClayPortrait(portrait);
       } else {
         const softbox = new THREE.DirectionalLight(0xffefd7, 2);
@@ -499,7 +499,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
         canvas.getContext("2d").drawImage(renderer.domElement,0,0,canvas.width,canvas.height);
       } finally {
         renderer.setSize(size.x,size.y,false);
-        model.traverse(item=>item.geometry?.dispose());
+        model.traverse(item=>{if(!item.geometry?.userData.sharedSculpt)item.geometry?.dispose();});
         layoutDue=true;
       }
     },

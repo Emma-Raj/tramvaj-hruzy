@@ -11,13 +11,14 @@ export function animateCharacters(characters, elapsed, reducedMotion = false, ar
     character.scale.y *= 1 + breath;
     const facing = character.userData.card.facing;
     const rig = character.userData.model.userData;
+    rig.idle?.(elapsed+index, reducedMotion || progress<1);
     if (rig.legs) {
       character.scale.set(1, 1 + breath, 1);
       const approach = (1-eased)*.85;
       character.position.z = character.userData.card.position[2] + (facing == null ? approach : Math.cos(facing)*approach);
       if (facing != null) character.position.x = character.userData.card.position[0] + Math.sin(facing)*approach;
       rig.legs.forEach((leg, i) => {
-        leg.rotation.x = reducedMotion ? 0 : Math.sin(progress * Math.PI * 4 + i * Math.PI) * .3 * (1-progress);
+        leg.rotation.x = (leg.userData.restAngle ?? 0) + (reducedMotion ? 0 : Math.sin(progress * Math.PI * 4 + i * Math.PI) * .3 * (1-progress));
       });
       if (rig.tail) rig.tail.rotation.z = reducedMotion ? 0 : Math.sin(elapsed * 4) * .29;
     }

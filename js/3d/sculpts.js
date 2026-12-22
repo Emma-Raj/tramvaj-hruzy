@@ -123,6 +123,10 @@ function person(key) {
   }
   return root;
 }
+export function outfitDetails(key, body, head) {
+  dress(body, head, key, outfits[key]);
+}
+
 function dress(root, head, key, [coat,hair,style]) {
   const gold = 0xedb952, red = 0xb84d43;
   const hat = (color, height, brim) => {
@@ -306,43 +310,6 @@ function pet(cat = false) {
   root.userData.tail=tail;
   return root;
 }
-function visitor() {
-  const root = new T.Group(), green = 0x91b69d;
-  bead(root,0x776b9d,0,1.06,0,.38,.52,.27);
-  bead(root,green,0,1.97,0,.54,.50,.40);
-  const legs=[];
-  for(const s of [-1,1]) {
-    bead(root,ink,s*.22,2.03,.335,.106,.145,.041,-s*.30);
-    bead(root,ivory,s*.22+.024,2.09,.379,.026,.033,.014);
-    cord(root,green,.04,[[s*.22,2.34,0],[s*.28,2.53,0],[s*.38,2.64,.01]]);
-    bead(root,0xe6a16c,s*.38,2.64,.01,.088,.088,.088);
-    bead(root,green,s*.36,1.18,0,.10,.32,.11,s*.15);
-    const leg=group(root,s*.16,.71,0);
-    legs.push(leg);
-    bead(leg,green,0,-.27,0,.105,.30,.12);
-    bead(leg,0x615979,0,-.57,.055,.14,.11,.19);
-  }
-  bead(root,ivory,0,1.53,0,.33,.092,.25);
-  cord(root,ink,.016,[[-.073,1.82,.38],[0,1.80,.39],[.073,1.82,.38]]);
-  // Travel suit with a Saturn collar, twin air flasks and a star-map badge.
-  const orbit = piece(root,new T.TorusGeometry(.39,.052,10,40),0xe2b788,0,1.48,0);
-  orbit.rotation.set(1.23,.18,-.16);
-  for (const side of [-1,1]) {
-    bead(root,0xb7bdcb,side*.19,1.18,-.26,.14,.36,.15);
-    bead(root,0xd7b68b,side*.19,1.43,-.26,.15,.06,.15);
-    bead(root,green,side*.46,2.18,0,.24,.093,.13,side*.39);
-    bead(root,0xbac8bb,side*.49,2.19,.084,.11,.041,.046,side*.39);
-    for(let i=0;i<3;i++) bead(root,0xcac89d,side*(.21+i*.054),1.88+.02*i,.35-i*.025,.020,.016,.012);
-  }
-  bead(root,0xc8a997,.10,1.19,.24,.143,.16,.047,-.15);
-  cord(root,ivory,.012,[[.02,1.22,.291],[.10,1.17,.30],[.17,1.26,.285]]);
-  bead(root,0xc38986,0,2.54,-.055,.27,.12,.19,.24);
-  root.traverse(part => {
-    if (part.isMesh) part.material=handClay(part.material.color.getHex());
-  });
-  root.userData.legs=legs;
-  return root;
-}
 export function createBaby() {
   const root=new T.Group(), skin=0xe7b297, suit=0xaac7bf;
   bead(root,suit,0,.52,0,.40,.42,.29);
@@ -388,7 +355,7 @@ export function sculptModel(key) {
   if (key === "baby") return createBaby();
   if (key === "filip") return createFilip();
   if (key === "dog" || key === "cat") return pet(key === "cat");
-  if (key === "alien") return visitor();
+
   if (key === "scientist" || key === "doctor" || outfits[key]) return person(key);
   return null;
 }

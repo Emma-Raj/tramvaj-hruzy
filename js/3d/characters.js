@@ -1,3 +1,4 @@
+import { workshopModel, finishSmallFigure } from "./workshop.js";
 import * as THREE from "three";
 import { createRetroRobot } from "./retro-robot.js";
 import { sculptModel } from "./sculpts.js";
@@ -54,9 +55,31 @@ function createHuman(card) {
   return group;
 }
 
+const smallTemplates=new Map();
+function smallFigure(key){
+  if (!smallTemplates.has(key)){
+    const model=finishSmallFigure(sculptModel(key),key);
+    for(const [role,joints] of Object.entries(model.userData)){
+      const list=Array.isArray(joints)?joints:[joints];
+      list.forEach((joint,i)=>{joint.name=role+i;});
+    }
+    // Cloning userData containing live Three.js nodes would serialize geometry.
+    const joints=model.userData;
+    model.userData={};
+    smallTemplates.set(key,{model,joints});
+  }
+  const {model,joints}=smallTemplates.get(key),copy=model.clone();
+  for(const [role,nodes] of Object.entries(joints)){
+    copy.userData[role]=Array.isArray(nodes)
+      ? nodes.map(node=>copy.getObjectByName(node.name))
+      : copy.getObjectByName(nodes.name);
+  }
+  return copy;
+}
+
 export function createCharacter(card) {
   const root = new THREE.Group();
-  const model = sculptModel(card.model) ?? (card.model === "robot" ? createRetroRobot() : createHuman(card));
+  const model = workshopModel(card) ?? (["dog","cat","baby"].includes(card.model) ? smallFigure(card.model) : sculptModel(card.model)) ?? (card.model === "robot" ? createRetroRobot() : createHuman(card));
   root.add(model);
   root.position.set(...card.position);
   root.userData.card = card;

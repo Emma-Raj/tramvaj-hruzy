@@ -121,9 +121,9 @@
   {
     "id": "positive_018",
     "category": "positive",
-    "title": "Mimozemský překladatel",
-    "description": "Překládá mezi všemi jazyky včetně kočičího.",
-    "model": "alien"
+    "title": "Kartografka tichých stezek",
+    "description": "Do každé mapy zakresluje také cesty, po kterých se dá projet s vozíkem.",
+    "model": "cartographer"
   },
   {
     "id": "positive_019",
@@ -261,9 +261,9 @@
   {
     "id": "positive_038",
     "category": "positive",
-    "title": "Mimozemský génius",
-    "description": "Přináší technologii, která může vyřešit světový nedostatek pitné vody.",
-    "model": "alien"
+    "title": "Běžkyně pro dobrou věc",
+    "description": "Každý kilometr jejího štafetového běhu zaplatí další litr pitné vody pro vesnici.",
+    "model": "athlete"
   },
   {
     "id": "positive_039",
@@ -331,9 +331,9 @@
   {
     "id": "negative_008",
     "category": "negative",
-    "title": "Galaktický kritik",
-    "description": "Tvrdí, že všechny pozemské vtipy jsou zastaralé.",
-    "model": "alien"
+    "title": "Kartograf slepých uliček",
+    "description": "Na svých mapách schválně otáčí šipky, aby lidé museli koupit druhý díl.",
+    "model": "cartographer"
   },
   {
     "id": "negative_009",
@@ -450,9 +450,9 @@
   {
     "id": "negative_025",
     "category": "negative",
-    "title": "Mimozemský dobyvatel",
-    "description": "Chce zotročit obyvatele Země.",
-    "model": "alien"
+    "title": "Překreslovač hranic",
+    "description": "Vygumoval z mapy obecní zahrady a vydává je za vlastní pozemky.",
+    "model": "cartographer"
   },
   {
     "id": "negative_026",

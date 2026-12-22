@@ -95,3 +95,7 @@ Dokončeno propojení nabídky s deskou, automatické rozdání, vratný výběr
 ## RC6.8 a RC6.9 – Historická Praha
 
 Schválena kompozice Hradčan, Karlova mostu a Malé Strany. RC6.9 dokončuje přiblížení stávajících budov, úpravu průhledů pro kameru a optimalizaci vykreslení reliéfů. [Schválená maketa](docs/rc68/README.md) · [Konečné herní pohledy](docs/rc69/README.md)
+
+## RC7.0 – Ručně modelované figurky
+
+Dokončeny herní figurky, oblejší běžkyně, kartografka, portréty v kolekci i převod starých partií. Známé osobnosti mají vlastní budoucí etapu. [Galerie vydání](docs/rc70/galerie.html)

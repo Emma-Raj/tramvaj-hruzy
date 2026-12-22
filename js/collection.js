@@ -1,3 +1,4 @@
+import { portraitKey } from "./portrait.js";
 import { modifierArt } from "./modifiers.js";
 import { guestPortrait } from "./guest-card.js";
 import { loadDatabase } from "./database.js";
@@ -32,7 +33,7 @@ export async function showCollection(root, back) {
         if (card.category === "bonus") article.append(guestPortrait(model));
         else {
           const image=document.createElement("img");
-          image.src=card.category==="modifier" ? modifierArt(card.id) : new URL("../assets/portraits/"+model+".webp",import.meta.url);
+          image.src=card.category==="modifier" ? modifierArt(card.id) : new URL("../assets/portraits/"+portraitKey(card)+".webp",import.meta.url);
           image.alt=""; image.loading="lazy"; image.decoding="async"; image.width=240; image.height=216;
           article.append(image);
         }

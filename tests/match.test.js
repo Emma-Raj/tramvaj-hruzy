@@ -83,3 +83,22 @@ test("obnovení po odhalení vrátí právě jednu sadu bodů a správné figurk
   assert.equal(nextRound(restored),true);
   assert.equal(restored.round,2);
 });
+
+test("obnova všech čtyř starších karet zachová pořadí, stanoviště a rozehraný tah",()=>{
+  const store=storage();
+  const game=createMatch({names:["Eva","Karel","Jana"],mode:"classic"},deck);
+  const oldCard=id=>({...deck.find(c=>c.id===id),model:"alien",title:"Původní název",description:"Původní popis"});
+  game.piles.positive.deck=[oldCard("positive_038"),oldCard("positive_018")];
+  game.piles.negative.discard=[oldCard("negative_008")];
+  game.offers[TEAMS[0]].negative=[[oldCard("negative_025")]];
+  game.publicTracks[TEAMS[0]]=[{...oldCard("negative_008"),slot:"team-a-0",modifiers:[{id:"modifier_001"}]}];
+  saveMatch(game,store);
+  const restored=loadMatch(store);
+  const actual=[...restored.piles.positive.deck,...restored.piles.negative.discard,...restored.offers[TEAMS[0]].negative[0]];
+  assert.deepEqual(actual,["positive_038","positive_018","negative_008","negative_025"].map(id=>deck.find(c=>c.id===id)));
+  assert.deepEqual(restored.publicTracks[TEAMS[0]][0],{...actual[2],slot:"team-a-0",modifiers:[{id:"modifier_001"}]});
+  assert.deepEqual(restored.scores,game.scores);
+  assert.equal(restored.pendingRole,game.pendingRole);
+  saveMatch(restored,store);
+  assert.deepEqual(loadMatch(store),restored);
+});

@@ -142,3 +142,11 @@ Paleta vychází z terakotových střech, světlých omítek a patinované mědi
 ### RC6.9 – Měřítko pražského náměstí
 
 Dvě nepravidelné řady domů lemují přístup na náměstí. Směrem ke Karlovu mostu se ulice stáčí podél nábřeží. Hradní svah, arkády a katedrála tvoří kratší sled vrstev za řekou. Před jižní frontou je pás lamp, laviček a květináčů. V místech přeletu kamery ustupují jen konkrétní nárožní domy.
+
+## RC7.0 – Výtvarný checkpoint postav
+
+Vzorové postavy odlišují profily hlavy a trupu, proporce, tvar očí, barevné prameny vlasů a rekvizity. Tvarované části nesou mírnou odchylku pigmentu přímo ve vrcholech. Hlava, trup a dvě nohy používají sloučenou geometrii jednotlivých pohyblivých částí. Více instancí sdílí formu a materiál, každá má vlastní pózu. Drobná gesta hlavy používají dvanáct poloh za sekundu. [Galerie a příslušné karty](docs/rc70/README.md)
+
+### Finální obsazení
+
+Zaoblený běžecký dres spojuje ramena s pažemi v protiběžném pohybu. Kartografka drží mapu a kompas. Základní model určuje profesi, pro konkrétní karty se přidává rekvizita podle ID. Stejnou variantu používá deska, živý náhled ruky i portrét v kolekci.

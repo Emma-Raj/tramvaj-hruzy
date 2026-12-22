@@ -46,7 +46,7 @@ export function mountBoard(container) {
         if(waiting && !world.cameraMoving){
           waiting=false;
           for(const {card,canvas} of next.ready()){
-            try { world.preview(modelAppearance(card),canvas); }
+            try { world.preview({...modelAppearance(card),id:card.id},canvas); }
             catch { canvas.hidden=true; }
           }
           world.render(next.reduced);

@@ -61,7 +61,7 @@ function note(bus,hz,length,gain,type="sine",delay=0,endHz=hz) {
 }
 let lastReaction=0;
 export function effect(kind) {
-  const reaction=["dog","robot","alien"].includes(kind);
+  const reaction=["dog","robot"].includes(kind);
   if(reaction && performance.now()-lastReaction<700)return;
   if(reaction)lastReaction=performance.now();
   unlockSound();
@@ -78,7 +78,7 @@ export function effect(kind) {
     setTimeout(()=>bus.disconnect(),160);
     return;
   }
-  const pitch={click:480,select:660,confirm:784,modifier:523,step:130,bell:988,dog:180,robot:880,alien:1320}[kind]??480;
+  const pitch={click:480,select:660,confirm:784,modifier:523,step:130,bell:988,dog:180,robot:880}[kind]??480;
   note(bus,pitch,kind==="bell"?.65:.14,gain,"triangle");
   if(kind==="confirm"||kind==="modifier")note(bus,pitch*1.5,.20,gain,"sine",.09);
   if(reaction)note(bus,pitch*(kind==="dog"?.72:1.6),.17,gain,"sine",.12);

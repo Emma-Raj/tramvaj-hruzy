@@ -1,3 +1,4 @@
+import { restoreCard } from "./legacy-cards.js";
 import { createDemo, dealRound, finishRound, TEAMS } from "./demo.js";
 import { ROLES } from "./game.js";
 
@@ -61,7 +62,7 @@ export function saveMatch(game, storage = localStorage) {
 
 export function loadMatch(storage = localStorage) {
   try {
-    const game = JSON.parse(storage.getItem(KEY));
+    const game = JSON.parse(storage.getItem(KEY),restoreCard);
     if (!game?.match?.players?.length || !game.piles) return null;
     game.id ??= crypto.randomUUID();
     if (game.category !== "result" && game.category !== "reveal") {

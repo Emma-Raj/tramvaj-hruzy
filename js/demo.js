@@ -23,7 +23,7 @@ export const SLOTS = TEAMS.flatMap((team, index) =>
   })
 );
 
-const MODELS = "scientist doctor teacher cook farmer firefighter artist student woman man grandmother grandfather child superhero astronaut detective robot alien dog cat baby gardener mechanic volunteer musician librarian diplomat astronomer merchant judge executive politician".split(" ");
+const MODELS = "scientist doctor teacher cook farmer firefighter artist student woman man grandmother grandfather child superhero astronaut detective robot cartographer dog cat baby gardener mechanic volunteer musician librarian diplomat astronomer merchant judge executive politician athlete".split(" ");
 export function validateDeck(cards) {
   const counts = { positive: 40, negative: 40, modifier: 40, bonus: 11 };
   if (!Array.isArray(cards) || cards.length !== 131 || new Set(cards.map(card => card.id)).size !== 131 ||

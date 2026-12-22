@@ -2,6 +2,10 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
+## RC7.0 – Ručně modelované figurky
+
+[Galerie vydání](https://emma-raj.github.io/tramvaj-hruzy/docs/rc70/galerie.html) obsahuje 33 herních modelů a osm variant rekvizit. Kartičky najdete v hlavním menu v **Kolekci**.
+
 ## RC6.9 – Historická Praha
 
 V nastavení nové hry zvolte **Praha**. Během partie se do města přepnete tlačítkem s věží v horním rohu desky. Za kolejemi uvidíte podle své role Hradčany a Karlův most, kupoli svatého Mikuláše nebo ulici vedoucí na náměstí. [Herní pohledy a srovnání výkonu](docs/rc69/README.md)
