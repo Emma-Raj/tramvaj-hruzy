@@ -99,3 +99,7 @@ Schválena kompozice Hradčan, Karlova mostu a Malé Strany. RC6.9 dokončuje p�
 ## RC7.0 – Ručně modelované figurky
 
 Dokončeny herní figurky, oblejší běžkyně, kartografka, portréty v kolekci i převod starých partií. Známé osobnosti mají vlastní budoucí etapu. [Galerie vydání](docs/rc70/galerie.html)
+
+## RC7.1 – Integrace postav a přiřazení ke kartám
+
+Dokončen audit od rozdání po výsledkové pódium. Všechna obsazení, rekvizity, hosté a symboly jsou v [přehledu 131 karet](docs/rc71/README.md).

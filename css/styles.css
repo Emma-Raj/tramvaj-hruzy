@@ -268,3 +268,4 @@ h2 { font-size:clamp(1.7rem,4vw,2.9rem); letter-spacing:-.04em; line-height:1.04
 }
 .live-board .figure-detail .modifier-detail {width:2.1rem; margin-right:.35rem;}
 .live-board .figure-tooltip {z-index:2;}
+.figure-detail .detail-portrait { float:left; width:clamp(3rem,12vw,5rem); height:auto; border-radius:.6rem; margin:0 .6rem .25rem 0; }

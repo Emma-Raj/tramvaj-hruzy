@@ -2,6 +2,10 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
+## RC7.1 – Postavy a jejich karty
+
+[Kompletní přiřazení postav, rekvizit, modifikátorů a hostů](docs/rc71/README.md). Portrét konkrétní varianty otevřete klepnutím na veřejnou figurku.
+
 ## RC7.0 – Ručně modelované figurky
 
 [Galerie vydání](https://emma-raj.github.io/tramvaj-hruzy/docs/rc70/galerie.html) obsahuje 33 herních modelů a osm variant rekvizit. Kartičky najdete v hlavním menu v **Kolekci**.

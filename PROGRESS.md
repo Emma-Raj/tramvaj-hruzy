@@ -219,3 +219,9 @@ Pět konkrétních karet získalo novou figurku i živý náhled v ruce. Sportov
 Schválená modelovací technika pokrývá všechny herní postavy. Běžkyně má zaoblený dres, pokrčené paže a protilehlý krok. Kartografku charakterizuje skládaná mapa a kompas. Kolekce používá portréty z herních modelů včetně osmi specifických rekvizit. Zachováno všech 131 ID, retro robot i 11 hostů.
 
 Prošlo 26 regresních testů včetně obnovy čtyř nahrazených karet. WebGL kontrola vykreslila šest figurek v patnácti kombinacích prostředí a role. [Galerie a výkon](docs/rc70/README.md)
+
+## RC7.1 – Integrace postav a audit přiřazení
+
+Zkontrolováno všech 131 karet. Všech 33 základních modelů bylo už dostupných na kolejích. Doplněno 39 variant ke stávajícím osmi a portrét veřejné figurky v detailu. Každá z 80 hratelných postav má vlastní podobu ve 3D a odpovídající snímek v kolekci.
+
+Prošlo 27 regresních testů. Chromium odehrálo dvě kola myší a jedno kolo při dotykové emulaci. Kontrola zahrnovala příchod postav, výběr cíle ve 3D, obnovu partie, zobrazení aplikovaného modifikátoru a vyhodnocení kola. Plná deska se vykreslila ve všech pěti prostředích ze všech tří rolí. [Přiřazení, skutečné záběry a měření výkonu](docs/rc71/README.md)

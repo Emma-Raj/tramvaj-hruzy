@@ -1,3 +1,4 @@
+import { portraitKey } from "./portrait.js";
 import { mountHand } from "./hand.js";
 import { modifierArt } from "./modifiers.js";
 import { showCollection } from "./collection.js";
@@ -162,6 +163,7 @@ export function createUI(root, handlers) {
       if (!card) { detail.replaceChildren(); return; }
       const modifiers=card.modifiers ?? [];
       detail.innerHTML = `${pinned ? '<button type="button" class="detail-close" aria-label="Zavřít detail">×</button>' : ""}
+        <img class="detail-portrait" src="assets/portraits/${encodeURIComponent(portraitKey(card))}.webp" alt="">
         <h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
         ${modifiers.length ? "<h4>Přidané schopnosti a modifikátory</h4>" : ""}
         ${modifiers.map(item => `<p><img class="modifier-detail" src="${modifierArt(item.id)}" alt=""><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.description)}</p>`).join("")}`;

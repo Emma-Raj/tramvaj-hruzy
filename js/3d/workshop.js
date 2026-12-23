@@ -1,6 +1,6 @@
 // Small clay armatures. Each rigid part is baked once with pigment per vertex.
 import * as T from "three";
-import { cardProps } from "../portrait.js";
+import { cardProps, costumes } from "../portrait.js";
 import { outfitDetails } from "./sculpts.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { thumbPressed } from "./hand-clay.js";
@@ -262,6 +262,46 @@ function cardAccessory(body,prop){
     lump(body,0xb96c73,x,1.04,.28,.074,.14,.041,.15);
     lump(body,0xe5b86b,x-.037,.925,.28,.098,.061,.045,-.1);
     lump(body,ivory,x+.015,1.15,.28,.079,.031,.045,.15);
+  }else if(["clock","plate","raisins","medical"].includes(prop)){
+    lump(body,brass,x,1.14,.33,.15,.15,.041);
+    lump(body,ivory,x,1.14,.37,.127,.127,.024);
+    if(prop==="clock")line(body,ink,.012,[[x-.069,1.16,.403],[x,1.14,.403],[x,1.23,.403]]);
+    if(prop==="plate")lump(body,brass,x,1.14,.40,.038,.018,.012);
+    if(prop==="raisins")for(let j=0;j<4;j++)lump(body,0x76504b,x+.062*Math.cos(j*2),1.14+.064*Math.sin(j*2),.40,.023,.025,.014);
+    if(prop==="medical")for(const angle of [0,Math.PI/2])lump(body,coral,x,1.14,.40,.024,.077,.015,angle);
+  }else if(["leaf","zucchini","slipper","baton"].includes(prop)){
+    const green=prop==="leaf"||prop==="zucchini";
+    lump(body,green?0x729151:brass,x,1.17,.35,prop==="baton"?.016:.068,prop==="baton"?.28:.18,.046,-.52);
+    if(green)line(body,0xb7bc78,.012,[[x-.065,1.03,.389],[x,1.17,.398],[x+.075,1.32,.37]]);
+    if(prop==="slipper")lump(body,ivory,x-.062,1.09,.39,.057,.061,.021);
+  }else if(prop==="camera"){
+    lump(body,0x596c73,x,1.16,.33,.31,.20,.13,-.04,tabletMould);
+    lump(body,brass,x-.084,1.275,.33,.069,.047,.061,0,tabletMould);
+    lump(body,ink,x+.014,1.16,.409,.084,.084,.044);
+    loop(body,0xb5c6bb,x+.014,1.16,.448,.058,.058);
+    lump(body,0x77a4ac,x+.014,1.16,.451,.046,.046,.012);
+  }else if(prop==="lock"){
+    loop(body,0x9ca9a2,x,1.24,.34,.078,.104,.022);
+    lump(body,brass,x,1.12,.34,.228,.18,.093,0,tabletMould);
+    lump(body,ink,x,1.13,.393,.021,.036,.011);
+  }else if(prop==="dice"){
+    lump(body,ivory,x,1.16,.32,.184,.18,.154,.17,tabletMould);
+    for(const n of [-1,0,1])lump(body,ink,x+n*.047,1.16+n*.058,.406,.015,.015,.008);
+  }else{
+    const paper=["book","notes","ledger","ticket","envelope","photo","arrow"].includes(prop);
+    lump(body,paper?0x956451:0x546577,x,1.16,.34,.29,.26,.085,-.04,tabletMould);
+    lump(body,paper?ivory:0x86a2a3,x,1.16,.395,.25,.22,.025,-.04,tabletMould);
+    if(prop==="arrow"){
+      line(body,coral,.014,[[x-.10,1.15,.42],[x+.09,1.15,.42]]);
+      line(body,coral,.014,[[x+.035,1.21,.42],[x+.10,1.15,.42],[x+.035,1.10,.42]]);
+    }else if(prop==="envelope")line(body,coral,.014,[[x-.11,1.22,.42],[x,1.13,.42],[x+.11,1.22,.42]]);
+    else if(prop==="cloud"){for(let j=0;j<3;j++)lump(body,ivory,x+(j-1)*.056,1.17+.025*(j%2),.42,.053,.044,.019);}
+    else if(prop==="bins"){for(const [j,c] of [brass,0x6e9b86,0x6c93b0].entries())lump(body,c,x+(j-1)*.075,1.16,.42,.056,.11,.022,0,tabletMould);}
+    else if(prop==="photo"){lump(body,0x79968b,x,1.15,.42,.082,.069,.014);lump(body,brass,x+.04,1.20,.435,.027,.027,.01);}
+    else if(["keyboard","sparkles"].includes(prop)){for(let j=0;j<6;j++)lump(body,prop==="sparkles"?brass:ink,x+(j%3-1)*.069,1.12+Math.floor(j/3)*.075,.42,.018,.017,.009);}
+    else if(prop==="cup"){loop(body,ivory,x+.062,1.16,.425,.04,.036);lump(body,ivory,x-.019,1.16,.423,.059,.069,.018);}
+    else if(prop==="eraser")lump(body,0xdd999a,x,1.16,.425,.15,.075,.04,.23,tabletMould);
+    else for(let j=0;j<3;j++)lump(body,ink,x-.012,1.21-j*.048,.42,.083-j*.008,.009,.006);
   }
 }
 function template(p){
@@ -280,9 +320,10 @@ function template(p){
 }
 export function workshopModel(card){
   let p=cast.get(card.model);
-  if(p && Object.hasOwn(cardProps,card.id)){
-    const key=p.model+"/"+cardProps[card.id];
-    if(!cast.has(key))cast.set(key,{...p,prop:cardProps[card.id]});
+  const costume=costumes[card.id];
+  if(p && (costume || Object.hasOwn(cardProps,card.id))){
+    const key=card.id;
+    if(!cast.has(key))cast.set(key,{...p,suit:costume?.[0]??p.suit,prop:costume?.[1]??cardProps[card.id]});
     p=cast.get(key);
   }
   if(!p || p.model!==card.model)return null;
@@ -354,4 +395,19 @@ export function finishSmallFigure(root,key){
   }
   finish(root);
   return root;
+}
+
+const tagShapes=new Map();
+export function attachCompanionProp(root,card){
+  const costume=costumes[card.id];
+  if(!costume || !["robot","dog","cat"].includes(card.model))return;
+  if(!tagShapes.has(card.id)){
+    const clay=new T.Group();
+    cardAccessory(clay,costume[1]);
+    tagShapes.set(card.id,bake(clay));
+  }
+  const prop=new T.Mesh(tagShapes.get(card.id),paint);
+  if(card.model==="robot")prop.position.set(-.15,-.14,-.10);
+  else {prop.scale.setScalar(.81);prop.position.set(.49,-.09,.28);}
+  prop.castShadow=true;root.add(prop);
 }

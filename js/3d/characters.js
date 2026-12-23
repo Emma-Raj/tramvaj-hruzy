@@ -1,4 +1,4 @@
-import { workshopModel, finishSmallFigure } from "./workshop.js";
+import { workshopModel, finishSmallFigure, attachCompanionProp } from "./workshop.js";
 import * as THREE from "three";
 import { createRetroRobot } from "./retro-robot.js";
 import { sculptModel } from "./sculpts.js";
@@ -80,6 +80,7 @@ function smallFigure(key){
 export function createCharacter(card) {
   const root = new THREE.Group();
   const model = workshopModel(card) ?? (["dog","cat","baby"].includes(card.model) ? smallFigure(card.model) : sculptModel(card.model)) ?? (card.model === "robot" ? createRetroRobot() : createHuman(card));
+  attachCompanionProp(model,card);
   root.add(model);
   root.position.set(...card.position);
   root.userData.card = card;
