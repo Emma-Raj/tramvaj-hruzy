@@ -843,36 +843,36 @@
     "id": "bonus_001",
     "category": "bonus",
     "title": "Ewa Farna",
-    "description": "Promění přestávku mezi koly v minikoncert.",
+    "description": "Česko-polská zpěvačka, která zpívá česky i polsky.",
     "model": "ewa",
-    "context": "intermission_only",
+    "context": "team_support",
     "fictional": true
   },
   {
     "id": "bonus_002",
     "category": "bonus",
     "title": "Petr Pavel",
-    "description": "Slavnostně zahájí další kolo a popřeje oběma týmům štěstí.",
+    "description": "Český prezident a armádní generál ve výslužbě.",
     "model": "pavel",
-    "context": "intermission_only",
+    "context": "team_support",
     "fictional": true
   },
   {
     "id": "bonus_003",
     "category": "bonus",
     "title": "Jaromír Jágr",
-    "description": "Předvede symbolické sportovní zahájení kola.",
+    "description": "Český hokejista, který dvakrát vyhrál Stanley Cup.",
     "model": "jagr",
-    "context": "intermission_only",
+    "context": "team_support",
     "fictional": true
   },
   {
     "id": "bonus_006",
     "category": "bonus",
     "title": "Marek Eben",
-    "description": "Uvede přestávku s elegantním slovním humorem.",
+    "description": "Český herec, moderátor a hudebník.",
     "model": "eben",
-    "context": "intermission_only",
+    "context": "team_support",
     "fictional": true
   },
   {
@@ -897,18 +897,18 @@
     "id": "bonus_014",
     "category": "bonus",
     "title": "Ester Ledecká",
-    "description": "Zahájí přestávku ve stylu sportovního komentáře.",
+    "description": "Olympijská vítězka v alpském lyžování i snowboardingu.",
     "model": "ester",
-    "context": "intermission_only",
+    "context": "team_support",
     "fictional": true
   },
   {
     "id": "bonus_015",
     "category": "bonus",
     "title": "Adam Ondra",
-    "description": "Vyhlásí symbolickou výzvu v řešení slovních hádanek.",
+    "description": "Český sportovní lezec a mistr světa v lezení na obtížnost i v boulderingu.",
     "model": "adam",
-    "context": "intermission_only",
+    "context": "team_support",
     "fictional": true
   },
   {
@@ -924,18 +924,18 @@
     "id": "bonus_021",
     "category": "bonus",
     "title": "Filip Kaleta",
-    "description": "Hudební host, který přináší do herní přestávky pomyslný koncert s andělským hlasem.",
+    "description": "Hudební podpora týmu s mikrofonem v ruce.",
     "model": "filip",
-    "context": "intermission_only",
+    "context": "team_support",
     "fictional": true
   },
   {
     "id": "bonus_022",
     "category": "bonus",
     "title": "Papež",
-    "description": "Přátelsky zamává oběma týmům a popřeje jim klidnou debatu.",
+    "description": "Papež stojí v čele katolické církve.",
     "model": "pope",
-    "context": "intermission_only",
+    "context": "team_support",
     "fictional": true
   }
 ]

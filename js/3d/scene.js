@@ -335,7 +335,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     return character;
   }
   const characters = cards.map(addCharacter);
-  let visitor, visitorStand, entering;
+  const supporters=new Map();
   let targetRing;
   const targets = interaction ? [...characters, tram] : characters;
   const raycaster = new THREE.Raycaster();
@@ -504,37 +504,28 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
         layoutDue=true;
       }
     },
-    setGuest(card,entrance){
-      if(visitor){
-        targets.splice(targets.indexOf(visitor),1);
-        figureLabels.splice(figureLabels.indexOf(visitor.userData.label),1);
-        visitor.userData.label.element.remove();
-        scene.remove(visitor);visitor=null;
+    syncSupport(cards){
+      for(const card of cards){
+        if(supporters.has(card.id))continue;
+        const figure=addCharacter(card);
+        figure.scale.setScalar(1);
+        figure.rotation.y=card.facing;
+        const teamA=card.owner===TEAMS[0];
+        figure.userData.label.element.textContent="Podpora "+(teamA?"A":"B")+" · "+card.title;
+        const stand=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.08,.12,32),handClay(teamA?0x6199a9:0xc47a67));
+        stand.scale.z=.82;stand.position.set(card.position[0],.025,card.position[2]);
+        scene.add(stand);targets.push(figure);supporters.set(card.id,figure);
+        layoutDue=true;
       }
-      if(visitorStand)visitorStand.visible=Boolean(card);
-      if(card){
-        if(!visitorStand){
-          visitorStand=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.08,.12,32),handClay(0x71948d));
-          visitorStand.scale.z=.82;
-          scene.add(visitorStand);
-        }
-        visitorStand.position.set(card.position[0],.025,card.position[2]);
-        visitor=addCharacter(card);
-        visitor.scale.setScalar(1);
-        visitor.rotation.y=card.facing;
-        visitor.userData.label.element.textContent="Host · "+card.title;
-        targets.push(visitor);entering=entrance;
-      }
-      layoutDue=true;
     },
-    poseVisitor(elapsed,reduced){
-      if(!visitor)return;
-      const t=entering && !reduced ? Math.min(elapsed/.68,1) : 1;
-      const card=visitor.userData.card;
-      visitor.position.x=card.position[0]+(1-t)**2*1.35;
-      visitor.position.y=card.position[1]+(reduced?0:.05*Math.abs(Math.sin(t*Math.PI*2))*(1-t));
-      const beat=reduced?.28:(entering && elapsed<1.6 ? Math.sin(Math.PI*elapsed/1.6)**2 : .13+.11*Math.sin(elapsed*1.7));
-      visitor.userData.model.userData.pose(beat);
+    poseSupport(elapsed,reduced,arriving){
+      for(const [id,figure] of supporters){
+        const entrance=id===arriving && !reduced;
+        const t=entrance?Math.min(elapsed/.68,1):1;
+        figure.position.x=figure.userData.card.position[0]-(1-t)**2*1.35;
+        const beat=reduced?.28:entrance && elapsed<1.6?Math.sin(Math.PI*elapsed/1.6)**2:.13+.11*Math.sin(elapsed*1.7);
+        figure.userData.model.userData.pose(beat);
+      }
     },
     syncCards(cards) {
       // Public figures only grow within a round. A new round creates a new board.

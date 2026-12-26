@@ -23,8 +23,8 @@ test("celé kolo se třemi kartami na nabídku a s dalšími modifikátory", () 
     game = revealPendingRole(game);
     while (game.activeRole) {
       const offer = getRoleView(game).privateHand;
-      assert.equal(offer.length, 3);
-      assert.equal(new Set(offer.map(card => card.id)).size, 3);
+      assert.equal(offer.filter(c=>c.category===game.category).length, 3);
+      assert.equal(new Set(offer.map(card => card.id)).size, offer.length);
       const [card] = offer;
       const role = game.activeRole;
       turns.push(card.category);
@@ -54,7 +54,7 @@ test("celé kolo se třemi kartami na nabídku a s dalšími modifikátory", () 
   assert.equal(endDebate(game), true);
   assert.equal(decide(game, TEAM_B), true);
   assert.equal(decide(game, TEAM_A), false);
-  for (const pile of Object.values(game.piles)) assert.equal(pile.deck.length + pile.discard.length, 40);
+  for (const [category,pile] of Object.entries(game.piles)) assert.equal(pile.deck.length + pile.discard.length, category==="bonus" ? 8 : 40);
 });
 
 test("prázdný dobírací balíček znovu zamíchá odhozené karty", () => {

@@ -231,3 +231,11 @@ Prošlo 27 regresních testů. Chromium odehrálo dvě kola myší a jedno kolo 
 Osm schválených osobností je součástí společné debaty i kolekce. Zamíchaný balíček hostů přetrvává mezi partiemi ve stejném prohlížeči. Uložený průběh návštěvy umožňuje pokračovat po obnovení stránky. Databáze uchovává také původní záznamy pro starší partie.
 
 Ověření vydání zahrnuje 25 automatických testů, samostatné zobrazení Ewy a Ester v živé debatě, pět prostředí, neutrální předání, vypnutí hostů a načtení všech osmi portrétů a gest v Chromium. Mobilní kontrola proběhla pomocí emulace dotyku.
+
+## Bonusové karty podpory
+
+Automatické návštěvy v debatě nahradila volitelná čtvrtá karta první nabídky. Každý tým může potvrdit vlastní podporu. Starší rozehrané kolo si ponechá svou nabídku a bonusový balíček použije při příštím rozdání.
+
+Prošlo 26 automatických testů. V Chromium byly v jedné partii potvrzeny podpory obou týmů, obnoven stav po načtení stránky a dokončen přechod přes modifikátory a debatu k rozhodčímu. Modifikátory nabízely pouze šest postav na kolejích.
+
+Filipova karta popisuje jeho hudební roli ve hře. V přehledu vítězů Česko Slovenské SuperStar jsme jeho vítězství nedoložili. [Přehled ročníků soutěže](https://cs.wikipedia.org/wiki/Česko_Slovenská_SuperStar)

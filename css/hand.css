@@ -55,3 +55,9 @@
 .game-screen .tabletop:not(:has(.hand-dock)) .live-board{height:clamp(360px,65dvh,800px)}
 .hand-dock[inert]{visibility:hidden}
 .deck-toggle[aria-expanded=false]+.hand-hint{display:none}
+@media(min-width:900px){
+ .hand-fan:has(.hand-card:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:641px) and (max-width:899px){
+ .hand-fan:has(.hand-card:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}

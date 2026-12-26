@@ -55,3 +55,7 @@ Databáze obsahuje 40 pozitivních, 40 negativních, 40 modifikačních karet a 
 ## RC6.6 – Přestávka mezi koly
 
 Po výsledku lze přejít přímo do dalšího kola. Všech 11 současných bonusových hostů je dostupných v Kolekci. Automatické návštěvy jsou dočasně vypnuté i při obnovení starší partie.
+
+## Bonusové karty podpory
+
+Volitelná domácí varianta: každý tým dostane vedle tří nevinných karet jednu kartu podpory. Před běžným tahem ji může potvrdit. Výběrem nevinné postavy se nevyužitá podpora odhodí. Podpora stojí mimo koleje, nepřijímá modifikátory a neúčastní se bodování.

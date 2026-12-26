@@ -1,4 +1,4 @@
-import { guestModels } from "./guests.js";
+import { activeGuests, guestModels } from "./guests.js";
 import { createPrototypeGame, ROLES } from "./game.js";
 
 export const TEAMS = [ROLES.TEAM_A, ROLES.TEAM_B];
@@ -75,18 +75,26 @@ export function createDemo(setup, cards, random = Math.random) {
   game.piles = Object.fromEntries(CATEGORIES.map(category => [
     category, { deck: shuffle(cards.filter(card => card.category === category), random), discard: [] }
   ]));
+  initSupportPile(game,cards,random);
   return dealRound(game, random);
+}
+
+export function initSupportPile(game,cards,random=Math.random){
+  game.piles.bonus ??= {deck:shuffle(cards.filter(c=>activeGuests.includes(c.id)),random),discard:[]};
 }
 
 export function dealRound(game, random = Math.random) {
   game.result = null;
   game.publicTracks = Object.fromEntries(TEAMS.map(team => [team, []]));
+  game.support={};
   const setup = game.setup;
   game.offers = Object.fromEntries(TEAMS.map((team, index) => {
     const size = index ? setup.sizeB : setup.sizeA;
     const take = category => Array.from({ length: 3 }, () => draw(game.piles[category], random));
+    const positive=take("positive");
+    if(game.piles.bonus && setup.supportCards!==false)positive.push(draw(game.piles.bonus,random));
     return [team, {
-      positive: [take("positive")],
+      positive: [positive],
       negative: [take("negative")],
       modifier: Array.from({ length: Math.max(1, (size ?? 1) - 2) }, () => take("modifier"))
     }];
@@ -137,6 +145,12 @@ export function playCard(game, id, destination) {
   const hand = currentOffer(game);
   const card = hand.find(item => item.id === id);
   if (!card) return false;
+  if(card.category==="bonus"){
+    if(game.category!=="positive" || game.support?.[game.turn] || destination!=null)return false;
+    game.support[game.turn]=card;
+    hand.splice(hand.indexOf(card),1);
+    return true;
+  }
   if (card.category === "modifier") {
     const figure = figures(game).find(item => item.id === destination);
     if (!figure) return false;
@@ -147,7 +161,7 @@ export function playCard(game, id, destination) {
     if (!slot) return false;
     game.publicTracks[slot.team].push({ ...card, slot: slot.id, owner: game.activeRole, modifiers: [] });
   }
-  game.piles[card.category].discard.push(...hand.filter(item => item.id !== id));
+  for(const item of hand)if(item.id!==id)game.piles[item.category].discard.push(item);
   game.offers[game.turn][game.category].shift();
   advance(game);
   return true;
@@ -176,6 +190,7 @@ export function finishRound(game, savedTeam) {
   game.result = savedTeam;
   game.category = "result";
   game.phase = PHASES.result[0];
+  for(const card of Object.values(game.support??{}))game.piles.bonus.discard.push(card);
   for (const { slot, owner, modifiers, ...card } of figures(game)) {
     game.piles[card.category].discard.push(card);
     game.piles.modifier.discard.push(...modifiers);

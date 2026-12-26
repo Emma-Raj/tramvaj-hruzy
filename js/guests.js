@@ -12,3 +12,7 @@ export const guestModels = Object.freeze({
   "bonus_021": "filip",
   "bonus_022": "pope"
 });
+
+export const activeGuests = Object.keys(guestModels).filter(id=>!["taylor","klus","lucie"].includes(guestModels[id]));
+export const guestSetting = "tramvajHruzy.specialGuests";
+export function guestsEnabled(storage=localStorage){try{return storage.getItem(guestSetting)!=="false";}catch{return true;}}

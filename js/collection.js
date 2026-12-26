@@ -1,10 +1,10 @@
-import { activeGuests } from "./guest-visits.js";
+import { activeGuests } from "./guests.js";
 import { portraitKey } from "./portrait.js";
 import { modifierArt } from "./modifiers.js";
 import { guestPortrait } from "./guest-card.js";
 import { loadDatabase } from "./database.js";
 
-const categories = {positive:"Pozitivní",negative:"Negativní",modifier:"Modifikátory",bonus:"Bonusoví hosté"};
+const categories = {positive:"Pozitivní",negative:"Negativní",modifier:"Modifikátory",bonus:"Podpora týmu"};
 const normalize = value => value.toLocaleLowerCase("cs").normalize("NFD").replace(/\p{Diacritic}/gu,"");
 
 export async function showCollection(root, back) {

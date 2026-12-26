@@ -2,7 +2,7 @@ import { modifierArt } from "./modifiers.js";
 import { effect } from "./result-sound.js";
 import { PHASES } from "./demo.js";
 
-const categories={positive:"Nevinná postava",negative:"Vinná postava",modifier:"Modifikátor"};
+const categories={positive:"Nevinná postava",negative:"Vinná postava",modifier:"Modifikátor",bonus:"Podpora týmu"};
 let lastOffer;
 
 export function mountHand(dock, cards, figures, offerKey, reduced, markTargets, play) {
@@ -22,6 +22,7 @@ export function mountHand(dock, cards, figures, offerKey, reduced, markTargets, 
     destination.value=target;
     confirm.disabled=!selected || (targeting && !target);
     hint.textContent=targeting ? (target ? "Cíl · "+figures.find(f=>f.id===target).title : "Klepněte na figurku na koleji nebo vyberte její jméno.") : PHASES[phase][1];
+    if(cards.some(c=>c.category==="bonus"))hint.textContent="Chcete podporu? Nejdřív potvrďte osobnost, nebo rovnou zvolte postavu na kolej.";
     markTargets(opened && targeting,target);
     for(const [id,button] of buttons)button.setAttribute("aria-pressed",String(id===selected));
   }
@@ -29,13 +30,14 @@ export function mountHand(dock, cards, figures, offerKey, reduced, markTargets, 
     const button=document.createElement("button");
     button.type="button";button.className="hand-card";button.style.setProperty("--order",i);
     button.innerHTML=`<span class="hand-face"><span class="hand-art"></span><span class="hand-copy"><small></small><strong></strong><span></span></span><i class="hand-check" aria-hidden="true">✓</i></span><span class="hand-back" aria-hidden="true"><i>♢</i></span>`;
-    button.querySelector("small").textContent=categories[phase];
+    button.querySelector("small").textContent=categories[card.category];
     button.querySelector("strong").textContent=card.title;
     button.querySelector(".hand-copy > span").textContent=card.description;
-    const art=document.createElement(card.model ? "canvas" : "img");
+    const preview3D=card.model && card.category!=="bonus";
+    const art=document.createElement(preview3D ? "canvas" : "img");
     art.width=160;art.height=144;
-    if(card.model)previews.push({card,canvas:art});
-    else {art.src=modifierArt(card.id);art.alt="";}
+    if(preview3D)previews.push({card,canvas:art});
+    else {art.src=card.category==="bonus" ? "assets/portraits/"+card.model+".webp" : modifierArt(card.id);art.alt="";}
     button.querySelector(".hand-art").append(art);
     button.onclick=()=>{
       selected=selected===card.id ? null : card.id;

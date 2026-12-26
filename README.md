@@ -2,9 +2,11 @@
 
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
-## RC7.2 – Speciální hosté
+## Bonusové karty podpory
 
-Během společné debaty přivítá hráče host na samostatném stanovišti. Klepnutím na jeho figurku otevřete detail. Při ukončení debaty se může objevit druhý host. Návštěvy můžete vypnout v **Nastavení → Speciální hosté v každém kole**. Všech osm hostů najdete v kategorii **Bonusoví hosté** v Kolekci.
+V první soukromé nabídce má každý tým tři nevinné postavy a jednu náhodnou osobnost. Pokud ji chcete přizvat, vyberte její kartu a potvrďte ji před výběrem postavy na kolej. Osobnost zůstane do konce kola na barevném stanovišti týmu. Přímým výběrem nevinné postavy bonus přeskočíte.
+
+Všech osm karet najdete v **Kolekci → Podpora týmu**. Rozdávání pro další kola lze vypnout v nastavení.
 
 [Galerie postav a gest](docs/rc72/galerie.html) · [Ewa a Ester ze tří pohledů](docs/rc72/zkouska/Ewa-a-Ester.pdf)
 

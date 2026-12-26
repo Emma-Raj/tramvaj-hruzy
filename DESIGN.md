@@ -158,3 +158,7 @@ Identifikátor modelu určuje původní siluetu. ID karty určuje rekvizitu a u 
 ## RC7.2 – Speciální hosté
 
 Ewa má dva modelované copy, šeříkový koncertní oděv s květy a mikrofon u úst. Ester stojí v pokrčeném postoji na snowboardu a nosí tvarovanou helmu, zakřivené brýle a bílo-modro-korálovou kombinézu. Sdílená geometrie umožňuje vykreslit stejné modely na stanovišti i pro obrázky v kolekci.
+
+## Bonusové karty podpory
+
+Karty podpory používají portréty schválených modelů a stejný výběr i otáčení jako ostatní karty. Obě bezpečná stanoviště používají týmové barvy a popisky Podpora A a Podpora B.
