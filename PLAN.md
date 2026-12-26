@@ -103,3 +103,7 @@ Dokončeny herní figurky, oblejší běžkyně, kartografka, portréty v kolekc
 ## RC7.1 – Integrace postav a přiřazení ke kartám
 
 Dokončen audit od rozdání po výsledkové pódium. Všechna obsazení, rekvizity, hosté a symboly jsou v [přehledu 131 karet](docs/rc71/README.md).
+
+## RC7.2 – Speciální hosté
+
+Dokončeno po výtvarném schválení všech osmi modelů. Příchody se řídí veřejnou debatou, respektují volbu omezeného pohybu a nemají vliv na bodování.

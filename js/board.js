@@ -11,6 +11,7 @@ export function mountBoard(container) {
     cancelAnimationFrame(frame);
     view=null;
     world?.setTargets(false,"");
+    world?.setGuest(null,false);
     container.querySelector(".board-tools")?.remove();
     container.querySelector(".figure-detail")?.remove();
     container.remove();
@@ -29,19 +30,22 @@ export function mountBoard(container) {
         world=createWorld(container,[],(card,pin)=>view?.select(card,pin),true,season);
       }
       if(next.season!==season){season=next.season;world.setSeason(season);}
+      world.setGuest(next.guest,next.entrance);
       world.syncCards(next.cards.map(renderableFigure));
       if(role!==next.role || next.takeover)world.goToRole(next.role,next.reduced);
       role=next.role;
       const started=performance.now();
-      let last=-Infinity, waiting=true;
+      let last=-Infinity, waiting=true, firstFrame=true;
       function render(now){
         frame=requestAnimationFrame(render);
         if(now-last<1000/30-1)return;
         last=now;
         const elapsed=(now-started)/1000;
         animateCharacters(world.characters,elapsed,next.reduced,next.arriving);
+        world.poseVisitor(elapsed,next.reduced);
         if(!next.reduced)world.animateNature(now/1000);
         world.render(next.reduced);
+        if(firstFrame){firstFrame=false;next.presented?.();}
         next.coverHand(world.cameraMoving);
         if(waiting && !world.cameraMoving){
           waiting=false;

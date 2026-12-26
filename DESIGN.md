@@ -154,3 +154,7 @@ Zaoblený běžecký dres spojuje ramena s pažemi v protiběžném pohybu. Kart
 ## RC7.1 – Podoba konkrétní karty
 
 Identifikátor modelu určuje původní siluetu. ID karty určuje rekvizitu a u lidských variant také pigment oděvu. Robot a zvířata mohou nést samostatnou modelovanou rekvizitu při zachování původní kostry. Veřejný detail ukazuje stejný portrét jako kolekce a pod původním popisem uvádí přidané modifikátory.
+
+## RC7.2 – Speciální hosté
+
+Ewa má dva modelované copy, šeříkový koncertní oděv s květy a mikrofon u úst. Ester stojí v pokrčeném postoji na snowboardu a nosí tvarovanou helmu, zakřivené brýle a bílo-modro-korálovou kombinézu. Sdílená geometrie umožňuje vykreslit stejné modely na stanovišti i pro obrázky v kolekci.

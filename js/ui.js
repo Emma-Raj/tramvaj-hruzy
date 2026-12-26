@@ -1,3 +1,4 @@
+import { debateVisit, guestsEnabled, guestSetting } from "./guest-visits.js";
 import { portraitKey } from "./portrait.js";
 import { mountHand } from "./hand.js";
 import { modifierArt } from "./modifiers.js";
@@ -110,6 +111,9 @@ export function createUI(root, handlers) {
         input.onchange=()=>{localStorage.setItem("tramvajHruzy."+name,input.value);const saved=loadMatch();if(saved&&name==="season"){saved.setup.season=resolveTheme(input.value);saveMatch(saved);}};
       }
 
+      const toggle=document.createElement("label");toggle.className="motion-option";toggle.innerHTML='<input type="checkbox"> Speciální hosté v každém kole';
+      const check=toggle.firstChild;check.checked=guestsEnabled();check.onchange=()=>localStorage.setItem(guestSetting,String(check.checked));
+      root.querySelector(".volume-settings").before(toggle);
       const timer=root.querySelector("[name=timer]");
       timer.value=localStorage.getItem("tramvajHruzy.timer")??0;
       timer.onchange=()=>localStorage.setItem("tramvajHruzy.timer",String(Math.max(0,Math.min(3600,Number(timer.value)||0))));
@@ -163,7 +167,7 @@ export function createUI(root, handlers) {
       if (!card) { detail.replaceChildren(); return; }
       const modifiers=card.modifiers ?? [];
       detail.innerHTML = `${pinned ? '<button type="button" class="detail-close" aria-label="Zavřít detail">×</button>' : ""}
-        <img class="detail-portrait" src="assets/portraits/${encodeURIComponent(portraitKey(card))}.webp" alt="">
+        <img class="detail-portrait" src="${card.category==="bonus"?"docs/rc72/"+encodeURIComponent(card.model)+"-detail":"assets/portraits/"+encodeURIComponent(portraitKey(card))}.webp" alt="">
         <h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.description)}</p>
         ${modifiers.length ? "<h4>Přidané schopnosti a modifikátory</h4>" : ""}
         ${modifiers.map(item => `<p><img class="modifier-detail" src="${modifierArt(item.id)}" alt=""><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.description)}</p>`).join("")}`;
@@ -172,13 +176,20 @@ export function createUI(root, handlers) {
     const dock=root.querySelector(".hand-dock");
     const placeholder=root.querySelector(".live-board");
     board ??= mountBoard(placeholder);
+    const guest=debateVisit(game);
+    const visit=game.specialVisit;
+    const entrance=guest && visit.shown!==guest.id;
+    if(guest)saveMatch(game);
     board.show(placeholder,{
+      guest,entrance,
+      presented(){if(entrance){visit.shown=guest.id;saveMatch(game);}},
       cards:publicCards, select, role:game.activeRole, takeover,
       coverHand(moving){
         if(!dock || dock.inert===moving)return;
         dock.inert=moving;
       },
       ready(){
+        if(guest){const advance=root.querySelector("[data-debate]");if(advance)advance.disabled=false;}
         const cards=getRoleView(game).privateHand;
         if(!cards?.length)return [];
         const key=[game.id,game.round,game.activeRole,game.category,game.offers[game.turn][game.category].length].join("/");
@@ -275,8 +286,14 @@ export function createUI(root, handlers) {
 
         const button = document.createElement("button");
         button.className = "btn btn--primary";
-        button.textContent = "Ukončit debatu";
-        button.onclick = () => { if (endDebate(game)) renderGame(); };
+        button.dataset.debate="";
+        button.disabled=Boolean(guest);
+        if(guest){
+          const bio=document.createElement("button");bio.className="btn";bio.textContent="Host kola · "+guest.title;
+          bio.onclick=()=>select(guest);actions.prepend(bio);
+        }
+        button.textContent = guest && visit.index===1 ? "Předat slovo rozhodčímu" : "Ukončit debatu";
+        button.onclick = () => { if(guest && visit.extra && visit.index===0){visit.index=1;renderGame();}else if (endDebate(game)) renderGame(); };
         actions.append(button);
         return;
       }

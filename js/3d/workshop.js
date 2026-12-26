@@ -411,3 +411,11 @@ export function attachCompanionProp(root,card){
   else {prop.scale.setScalar(.81);prop.position.set(.49,-.09,.28);}
   prop.castShadow=true;root.add(prop);
 }
+
+// Shared sculpting tools for independently posed guest armatures.
+export { lump, turned, loop, line };
+export function castClay(group){
+  const mesh=new T.Mesh(bake(group),paint);
+  mesh.castShadow=mesh.receiveShadow=true;
+  return mesh;
+}

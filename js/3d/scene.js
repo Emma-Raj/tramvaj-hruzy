@@ -335,6 +335,7 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     return character;
   }
   const characters = cards.map(addCharacter);
+  let visitor, visitorStand, entering;
   let targetRing;
   const targets = interaction ? [...characters, tram] : characters;
   const raycaster = new THREE.Raycaster();
@@ -502,6 +503,38 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
         model.traverse(item=>{if(!item.geometry?.userData.sharedSculpt)item.geometry?.dispose();});
         layoutDue=true;
       }
+    },
+    setGuest(card,entrance){
+      if(visitor){
+        targets.splice(targets.indexOf(visitor),1);
+        figureLabels.splice(figureLabels.indexOf(visitor.userData.label),1);
+        visitor.userData.label.element.remove();
+        scene.remove(visitor);visitor=null;
+      }
+      if(visitorStand)visitorStand.visible=Boolean(card);
+      if(card){
+        if(!visitorStand){
+          visitorStand=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.08,.12,32),handClay(0x71948d));
+          visitorStand.scale.z=.82;
+          scene.add(visitorStand);
+        }
+        visitorStand.position.set(card.position[0],.025,card.position[2]);
+        visitor=addCharacter(card);
+        visitor.scale.setScalar(1);
+        visitor.rotation.y=card.facing;
+        visitor.userData.label.element.textContent="Host · "+card.title;
+        targets.push(visitor);entering=entrance;
+      }
+      layoutDue=true;
+    },
+    poseVisitor(elapsed,reduced){
+      if(!visitor)return;
+      const t=entering && !reduced ? Math.min(elapsed/.68,1) : 1;
+      const card=visitor.userData.card;
+      visitor.position.x=card.position[0]+(1-t)**2*1.35;
+      visitor.position.y=card.position[1]+(reduced?0:.05*Math.abs(Math.sin(t*Math.PI*2))*(1-t));
+      const beat=reduced?.28:(entering && elapsed<1.6 ? Math.sin(Math.PI*elapsed/1.6)**2 : .13+.11*Math.sin(elapsed*1.7));
+      visitor.userData.model.userData.pose(beat);
     },
     syncCards(cards) {
       // Public figures only grow within a round. A new round creates a new board.

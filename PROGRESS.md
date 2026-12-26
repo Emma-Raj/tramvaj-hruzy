@@ -225,3 +225,9 @@ Prošlo 26 regresních testů včetně obnovy čtyř nahrazených karet. WebGL k
 Zkontrolováno všech 131 karet. Všech 33 základních modelů bylo už dostupných na kolejích. Doplněno 39 variant ke stávajícím osmi a portrét veřejné figurky v detailu. Každá z 80 hratelných postav má vlastní podobu ve 3D a odpovídající snímek v kolekci.
 
 Prošlo 27 regresních testů. Chromium odehrálo dvě kola myší a jedno kolo při dotykové emulaci. Kontrola zahrnovala příchod postav, výběr cíle ve 3D, obnovu partie, zobrazení aplikovaného modifikátoru a vyhodnocení kola. Plná deska se vykreslila ve všech pěti prostředích ze všech tří rolí. [Přiřazení, skutečné záběry a měření výkonu](docs/rc71/README.md)
+
+## RC7.2 – Speciální hosté
+
+Osm schválených osobností je součástí společné debaty i kolekce. Zamíchaný balíček hostů přetrvává mezi partiemi ve stejném prohlížeči. Uložený průběh návštěvy umožňuje pokračovat po obnovení stránky. Databáze uchovává také původní záznamy pro starší partie.
+
+Ověření vydání zahrnuje 25 automatických testů, samostatné zobrazení Ewy a Ester v živé debatě, pět prostředí, neutrální předání, vypnutí hostů a načtení všech osmi portrétů a gest v Chromium. Mobilní kontrola proběhla pomocí emulace dotyku.

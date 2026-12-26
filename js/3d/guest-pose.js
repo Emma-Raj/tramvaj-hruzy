@@ -3,6 +3,7 @@ import * as T from "three";
 
 export function poseGuest(figure, key, beat) {
   const phase = [0,.62,1,.42][beat] ?? 0;
+  if(figure.userData.pose){figure.userData.pose(phase);return;}
   if (["pope","pavel"].includes(key)) {
     const shoulder = new T.Group();
     shoulder.position.set(.40,1.66,0);

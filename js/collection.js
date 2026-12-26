@@ -1,3 +1,4 @@
+import { activeGuests } from "./guest-visits.js";
 import { portraitKey } from "./portrait.js";
 import { modifierArt } from "./modifiers.js";
 import { guestPortrait } from "./guest-card.js";
@@ -14,7 +15,7 @@ export async function showCollection(root, back) {
   const search=panel.querySelector("input"), category=panel.querySelector("select");
   const grid=panel.querySelector(".collection-grid"), more=panel.querySelector(".more-cards");
   try {
-    const deck=await loadDatabase();
+    const deck=(await loadDatabase()).filter(c=>c.category!=="bonus" || activeGuests.includes(c.id));
     if (!panel.isConnected) return;
     let visible=[];
     let cursor=0;
