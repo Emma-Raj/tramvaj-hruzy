@@ -239,3 +239,7 @@ Automatické návštěvy v debatě nahradila volitelná čtvrtá karta první na
 Prošlo 26 automatických testů. V Chromium byly v jedné partii potvrzeny podpory obou týmů, obnoven stav po načtení stránky a dokončen přechod přes modifikátory a debatu k rozhodčímu. Modifikátory nabízely pouze šest postav na kolejích.
 
 Filipova karta popisuje jeho hudební roli ve hře. V přehledu vítězů Česko Slovenské SuperStar jsme jeho vítězství nedoložili. [Přehled ročníků soutěže](https://cs.wikipedia.org/wiki/Česko_Slovenská_SuperStar)
+
+## Společné losování a volitelná pravidla
+
+Nové partie ukládají obě volby při založení. Osm osobností může vstoupit do balíčku pro vlastní tým a potvrzení jedné karty ukončuje tah. Bodová ochrana se vyhodnotí jednou při společném odhalení výsledku. Automatické testy sledují všechny čtyři kombinace přes 20 kol včetně obnovy rozehrané ruky a opětovného zamíchání.

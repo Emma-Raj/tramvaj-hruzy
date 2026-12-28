@@ -26,7 +26,7 @@ function playThroughDebate(game) {
 
 test("celá klasická partie se šesti koly, tajnou volbou a obnovou", () => {
   const store = storage();
-  let game = createMatch({ names: ["A", "B", "C"], mode: "classic" }, deck);
+  let game = createMatch({ names: ["A", "B", "C"], supportCards:false, mode: "classic" }, deck);
   assert.equal(game.match.total, 6);
   for (let round = 1; round <= 6; round++) {
     assert.equal(game.match.judge.name, ["A", "B", "C"][(round - 1) % 3]);
@@ -53,7 +53,7 @@ test("celá klasická partie se šesti koly, tajnou volbou a obnovou", () => {
 test("pevné týmy odehrají zadaný počet kol a obnoví balíčky", () => {
   const game = createMatch({
     names: Array.from({ length: 13 }, (_, index) => "Hráč " + index),
-    mode: "team", sizeA: 6, sizeB: 6, rounds: 20
+    supportCards:false, mode: "team", sizeA: 6, sizeB: 6, rounds: 20
   }, deck);
   for (let round = 1; round <= 20; round++) {
     assert.equal(game.match.judge.id, 0);
@@ -69,7 +69,7 @@ test("pevné týmy odehrají zadaný počet kol a obnoví balíčky", () => {
 
 test("obnovení po odhalení vrátí právě jednu sadu bodů a správné figurky", () => {
   const store = storage();
-  const game = createMatch({names:["A","B","C"],mode:"team",sizeA:1,sizeB:1,rounds:2},deck);
+  const game = createMatch({names:["A","B","C"],supportCards:false,mode:"team",sizeA:1,sizeB:1,rounds:2},deck);
   playThroughDebate(game);
   const team = TEAMS[1];
   const cast = game.publicTracks[team].map(card => card.id);

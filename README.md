@@ -4,9 +4,9 @@
 
 ## Bonusové karty podpory
 
-V první soukromé nabídce má každý tým tři nevinné postavy a jednu náhodnou osobnost. Pokud ji chcete přizvat, vyberte její kartu a potvrďte ji před výběrem postavy na kolej. Osobnost zůstane do konce kola na barevném stanovišti týmu. Přímým výběrem nevinné postavy bonus přeskočíte.
+V partii se zapnutými osobnostmi obsahuje společný balíček pro vlastní tým 40 nevinných postav a osm osobností. Hráč si vybere jednu ze tří náhodných karet. Zvolená osobnost vystoupí na bezpečném týmovém stanovišti. Pokud rozhodčí zachrání soupeře, tým i každý jeho člen v tomto kole získají nula trestných bodů.
 
-Všech osm karet najdete v **Kolekci → Podpora týmu**. Rozdávání pro další kola lze vypnout v nastavení.
+Volby **Známé osobnosti** a **Modifikátory** jsou výchozím nastavením zapnuté. Najdete je v Nastavení i při založení partie. Každá partie si uloží vlastní dvojici voleb. Bez modifikátorů pokračuje hra od vinných postav přímo ke společné debatě. Všech osm osobností si můžete prohlédnout v **Kolekci → Podpora týmu** při jakémkoli nastavení.
 
 [Galerie postav a gest](docs/rc72/galerie.html) · [Ewa a Ester ze tří pohledů](docs/rc72/zkouska/Ewa-a-Ester.pdf)
 
@@ -50,7 +50,7 @@ Všech 40 modifikátorů používá jeden z deseti původních plastelínových 
 
 ## Hratelnost
 
-Hlavní hra obsahuje klasickou partii a režim pevných týmů, soukromé předávací obrazovky, průběžné ukládání a výsledky. Vyberte kartu a potvrďte ji. Hra umístí figurku podle pravidel, u modifikátoru vyberte cílovou postavu. Na kartách i na kolejích se používá stejných 32 herních modelů. Kolekce obsahuje 40 pozitivních karet, 40 negativních, 40 modifikátorů a 11 fiktivních hostů. Každý host má vlastní portrét a krátké gesto.
+Hlavní hra obsahuje klasickou partii a režim pevných týmů, soukromé předávací obrazovky, průběžné ukládání a výsledky. Vyberte kartu a potvrďte ji. Hra umístí figurku podle pravidel, u modifikátoru vyberte cílovou postavu. Na kartách i na kolejích se používá stejných 32 herních modelů. Kolekce obsahuje 40 pozitivních karet, 40 negativních, 40 modifikátorů a osm osobností. Každý host má vlastní portrét a krátké gesto.
 
 Na herní ploše klepněte na červenou tramvaj. Dvakrát zazvoní, rozsvítí světla a zhoupne se. Hlasitost upravíte v Nastavení posuvníkem **Efekty**.
 
@@ -86,7 +86,7 @@ Rozhodčí má při svém tahu rozbalovací správu pro potvrzenou opravu skóre
 
 ### Rozdíly a omezení
 
-Karty i výtvarné modely jsou původní. Digitální hra vede tahy postupně na sdíleném zařízení. Týmový režim a fiktivní hosté jsou vlastní volitelné varianty. Hosté neovlivňují body. Prostor na stanovišti nemá vliv na výsledek. Soukromí zajišťují předávací obrazovky, nikoli ochrana proti čtení místního úložiště v nástrojích pro vývojáře.
+Karty i výtvarné modely jsou původní. Digitální hra vede tahy postupně na sdíleném zařízení. Týmový režim a fiktivní hosté jsou vlastní volitelné varianty. Zvolená osobnost poskytuje týmu bodovou ochranu. Prostor na stanovišti nemá vliv na výsledek. Soukromí zajišťují předávací obrazovky, nikoli ochrana proti čtení místního úložiště v nástrojích pro vývojáře.
 
 Uložené starší partie zachovávají tehdejší texty karet. Archiv obsahuje partie dokončené touto verzí. Starší kola bez historie nelze zpětně rekonstruovat. Pro 3D je potřeba WebGL 2 a dostupné CDN. Výkon závisí na zařízení. Při chybě vykreslení zůstávají textové informace a ovládání. Hudba je jednoduchá procedurální instrumentální smyčka, nikoli nahraná skladba.
 

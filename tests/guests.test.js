@@ -16,58 +16,63 @@ test("každý model má portrét a každý host také animaci",()=>{
 import {createMatch,loadMatch,saveMatch,nextRound,revealResult} from "../js/match.js";
 import {getRoleView,revealPendingRole} from "../js/game.js";
 import {figures,playCard,TEAMS,endDebate,decide} from "../js/demo.js";
-const setup={names:["A","B","C"],mode:"classic"};
-test("podpora obou týmů, soukromí, platný cíl a obnova",()=>{
- const game=createMatch(setup,cards);
- for(const team of TEAMS){
-   assert.equal(getRoleView(game).privateHand,undefined);
-   Object.assign(game,revealPendingRole(game));
-   const offer=getRoleView(game).privateHand;
-   const bonus=offer.find(c=>c.category==="bonus");
-   assert.equal(offer.length,4);
-   assert.equal(playCard(game,bonus.id,"kolej"),false);
-   assert.ok(playCard(game,bonus.id));
-   assert.equal(game.support[team].id,bonus.id);
-   assert.equal(game.turn,team);
-   assert.deepEqual(getRoleView(game).privateHand,offer.filter(c=>c!==bonus));
-   assert.equal(playCard(game,bonus.id),false);
-   assert.ok(playCard(game,offer[0].id));
- }
- assert.notEqual(game.support[TEAMS[0]].id,game.support[TEAMS[1]].id);
- assert.ok(figures(game).every(c=>c.category!=="bonus"));
- const data=new Map(),storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
- saveMatch(game,storage);assert.deepEqual(loadMatch(storage).support,game.support);
- for(const team of TEAMS){Object.assign(game,revealPendingRole(game));playCard(game,getRoleView(game).privateHand[0].id);}
+for(const supportCards of [false,true])for(const modifiers of [false,true]){
+ test(`společný balíček, obnova a skóre: osobnosti ${supportCards}, modifikátory ${modifiers}`,()=>{
+   let game=createMatch({names:["A","B","C"],mode:"team",sizeA:1,sizeB:1,rounds:20,supportCards,modifiers},cards);
+   const data=new Map(),storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+   let protectedRounds=0;
+   for(let round=1;round<=20;round++){
+     assert.ok(figures(game).every(c=>c.category==="positive"));
+     let modifierTurns=0;
+     const hands=TEAMS.flatMap(t=>game.offers[t].positive[0]);
+     assert.equal(hands.length,6);assert.equal(new Set(hands.map(c=>c.id)).size,6);
+     if(!supportCards)assert.ok(hands.every(c=>c.category==="positive"));
+     while(game.category!=="debate"){
+       const role=game.pendingRole;
+       Object.assign(game,revealPendingRole(game));
+       const hand=getRoleView(game).privateHand;
+       saveMatch(game,storage);game=loadMatch(storage);
+       assert.equal(getRoleView(game).privateHand,undefined);
+       Object.assign(game,revealPendingRole(game));
+       assert.deepEqual(getRoleView(game).privateHand,hand);
+       assert.equal(hand.length,3);
+       const choice=hand.find(c=>c.category==="bonus")??hand[0];
+       if(choice.category==="modifier")modifierTurns++;
+       assert.ok(playCard(game,choice.id,choice.category==="modifier"?figures(game)[0].id:undefined));
+       if(choice.category==="bonus"){
+         assert.equal(game.support[role].id,choice.id);assert.ok(!figures(game).some(c=>c.id===choice.id));
+       }
+       assert.notEqual(game.activeRole,role);
+     }
+     assert.equal(modifierTurns,modifiers?2:0);
+     const loser=TEAMS.find(t=>game.support[t])??TEAMS[1];
+     const winner=TEAMS.find(t=>t!==loser);
+     const points=game.scores[loser],player=game.match.teams[loser][0].id;
+     const individual=game.match.players[player].points,penalty=game.support[loser]?0:1;
+     Object.assign(game,revealPendingRole(game));assert.ok(endDebate(game));assert.ok(decide(game,winner));
+     assert.ok(revealResult(game));assert.equal(revealResult(game),false);assert.equal(game.scores[loser],points+penalty);
+     assert.equal(game.match.players[player].points,individual+penalty);if(!penalty)protectedRounds++;
+     const pile=[...game.piles.positive.deck,...game.piles.positive.discard];
+     assert.equal(pile.length,supportCards?48:40);assert.equal(new Set(pile.map(c=>c.id)).size,pile.length);
+     assert.equal(nextRound(game),round<20);
+   }
+   assert.equal(protectedRounds>0,supportCards);
+ });
+}
+test("uložená partie se čtvrtou kartou dohraje kolo podle svého bodování",()=>{
+ const game=createMatch({names:["A","B","C"],mode:"classic",supportCards:false},cards);
+ delete game.sharedDraw;
+ game.setup.supportCards=true;
+ const bonus=cards.find(c=>c.id==="bonus_014");
+ game.piles.bonus={deck:[],discard:[]};
+ game.offers[TEAMS[0]].positive[0].push(bonus);
  Object.assign(game,revealPendingRole(game));
- assert.equal(playCard(game,getRoleView(game).privateHand[0].id,game.support[TEAMS[0]].id),false);
-});
-test("přeskočení bonusu a vypnuté rozdávání",()=>{
- for(const enabled of [true,false]){
-   const game=revealPendingRole(createMatch({...setup,supportCards:enabled},cards));
-   assert.equal(game.piles.bonus.deck.length,enabled?6:8);
-   assert.ok(playCard(game,getRoleView(game).privateHand[0].id));
-   assert.deepEqual(game.support,{});assert.equal(game.piles.bonus.discard.length,enabled?1:0);
+ assert.ok(playCard(game,bonus.id));assert.equal(game.activeRole,TEAMS[0]);
+ assert.equal(getRoleView(game).privateHand.length,3);
+ while(game.category!=="debate"){
+   if(game.pendingRole)Object.assign(game,revealPendingRole(game));
+   assert.ok(playCard(game,getRoleView(game).privateHand[0].id,game.category==="modifier"?figures(game)[0].id:undefined));
  }
-});
-test("čtyři kola rozdají všech osm podpor a další cyklus zachová počet karet",()=>{
- const game=createMatch(setup,cards);
- const seen=[];
- for(let round=0;round<6;round++){
-   for(const team of TEAMS){
-     Object.assign(game,revealPendingRole(game));
-     const bonus=getRoleView(game).privateHand.find(c=>c.category==="bonus");
-     seen.push(bonus.id);
-     if(team===TEAMS[0])assert.ok(playCard(game,bonus.id));
-     assert.ok(playCard(game,getRoleView(game).privateHand[0].id));
-   }
-   while(game.category!=="debate"){
-     Object.assign(game,revealPendingRole(game));
-     assert.ok(playCard(game,getRoleView(game).privateHand[0].id,game.category==="modifier"?figures(game)[0].id:undefined));
-   }
-   Object.assign(game,revealPendingRole(game));
-   assert.ok(endDebate(game));assert.ok(decide(game,TEAMS[0]));assert.ok(revealResult(game));
-   assert.equal(new Set([...game.piles.bonus.deck,...game.piles.bonus.discard].map(c=>c.id)).size,8);
-   if(round<5)assert.ok(nextRound(game));
- }
- assert.equal(new Set(seen.slice(0,8)).size,8);
+ Object.assign(game,revealPendingRole(game));endDebate(game);decide(game,TEAMS[1]);revealResult(game);
+ assert.equal(game.scores[TEAMS[0]],1);
 });

@@ -7,7 +7,7 @@ let lastOffer;
 
 export function mountHand(dock, cards, figures, offerKey, reduced, markTargets, play) {
   let selected=null, target="", opened=false;
-  const phase=cards[0].category;
+  const phase=cards[0].category==="bonus"?"positive":cards[0].category;
   dock.classList.toggle("still",reduced);
   dock.innerHTML=`<div class="hand-bar"><button type="button" class="deck-toggle" aria-expanded="false" aria-controls="hand-cards"><i aria-hidden="true"></i><span></span></button><span class="hand-hint"></span></div>
     <div id="hand-cards" hidden><div class="hand-fan"></div><div class="hand-foot"><label hidden>Cílová figurka <select><option value="">Vyberte figurku</option></select></label><button class="btn btn--primary" disabled>Potvrdit výběr</button></div></div>`;
@@ -22,7 +22,7 @@ export function mountHand(dock, cards, figures, offerKey, reduced, markTargets, 
     destination.value=target;
     confirm.disabled=!selected || (targeting && !target);
     hint.textContent=targeting ? (target ? "Cíl · "+figures.find(f=>f.id===target).title : "Klepněte na figurku na koleji nebo vyberte její jméno.") : PHASES[phase][1];
-    if(cards.some(c=>c.category==="bonus"))hint.textContent="Chcete podporu? Nejdřív potvrďte osobnost, nebo rovnou zvolte postavu na kolej.";
+    if(cards.some(c=>c.category==="bonus"))hint.textContent=cards.length===3?"Vyberte jednu kartu. Osobnost ochrání tým před trestným bodem v tomto kole.":"Chcete podporu? Nejdřív potvrďte osobnost, nebo rovnou zvolte postavu na kolej.";
     markTargets(opened && targeting,target);
     for(const [id,button] of buttons)button.setAttribute("aria-pressed",String(id===selected));
   }

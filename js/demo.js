@@ -72,10 +72,14 @@ function setTurn(game, team, category) {
 export function createDemo(setup, cards, random = Math.random) {
   const game = createPrototypeGame(setup);
   game.result = null;
-  game.piles = Object.fromEntries(CATEGORIES.map(category => [
-    category, { deck: shuffle(cards.filter(card => card.category === category), random), discard: [] }
-  ]));
-  initSupportPile(game,cards,random);
+  game.sharedDraw=true;
+  game.setup.supportCards=setup.supportCards!==false;
+  game.setup.modifiers=setup.modifiers!==false;
+  game.piles = Object.fromEntries(CATEGORIES.map(category => {
+    const pool=cards.filter(card=>card.category===category ||
+      (category==="positive" && game.setup.supportCards && activeGuests.includes(card.id)));
+    return [category,{deck:shuffle(pool,random),discard:[]}];
+  }));
   return dealRound(game, random);
 }
 
@@ -88,6 +92,14 @@ export function dealRound(game, random = Math.random) {
   game.publicTracks = Object.fromEntries(TEAMS.map(team => [team, []]));
   game.support={};
   const setup = game.setup;
+  for (const team of TEAMS) {
+    const pile=game.piles.positive;
+    // The automatic starting figure must always be a track character.
+    if(!pile.deck.some(c=>c.category==="positive"))pile.deck=shuffle([...pile.deck,...pile.discard.splice(0)],random);
+    const index=pile.deck.findLastIndex(c=>c.category==="positive");
+    const [card]=pile.deck.splice(index,1);
+    game.publicTracks[team].push({ ...card, slot: team + "-0", owner: team, modifiers: [] });
+  }
   game.offers = Object.fromEntries(TEAMS.map((team, index) => {
     const size = index ? setup.sizeB : setup.sizeA;
     const take = category => Array.from({ length: 3 }, () => draw(game.piles[category], random));
@@ -96,13 +108,9 @@ export function dealRound(game, random = Math.random) {
     return [team, {
       positive: [positive],
       negative: [take("negative")],
-      modifier: Array.from({ length: Math.max(1, (size ?? 1) - 2) }, () => take("modifier"))
+      modifier: setup.modifiers===false ? [] : Array.from({ length: Math.max(1, (size ?? 1) - 2) }, () => take("modifier"))
     }];
   }));
-  for (const team of TEAMS) {
-    const card = draw(game.piles.positive, random);
-    game.publicTracks[team].push({ ...card, slot: team + "-0", owner: team, modifiers: [] });
-  }
   setTurn(game, TEAMS[0], "positive");
   return game;
 }
@@ -117,7 +125,7 @@ function advance(game) {
   const next = TEAMS.find(team => game.offers[team][category].length);
   if (next === game.turn && !game.match) return;
   if (next) return setTurn(game, next, category);
-  const nextCategory = CATEGORIES[CATEGORIES.indexOf(category) + 1];
+  const nextCategory = CATEGORIES.slice(CATEGORIES.indexOf(category)+1).find(c=>TEAMS.some(team=>game.offers[team][c].length));
   setTurn(game, nextCategory ? TEAMS[0] : ROLES.JUDGE, nextCategory ?? "debate");
 }
 
@@ -148,10 +156,8 @@ export function playCard(game, id, destination) {
   if(card.category==="bonus"){
     if(game.category!=="positive" || game.support?.[game.turn] || destination!=null)return false;
     game.support[game.turn]=card;
-    hand.splice(hand.indexOf(card),1);
-    return true;
-  }
-  if (card.category === "modifier") {
+    if(!game.sharedDraw){hand.splice(hand.indexOf(card),1);return true;}
+  } else if (card.category === "modifier") {
     const figure = figures(game).find(item => item.id === destination);
     if (!figure) return false;
     figure.modifiers.push(card);
@@ -161,7 +167,7 @@ export function playCard(game, id, destination) {
     if (!slot) return false;
     game.publicTracks[slot.team].push({ ...card, slot: slot.id, owner: game.activeRole, modifiers: [] });
   }
-  for(const item of hand)if(item.id!==id)game.piles[item.category].discard.push(item);
+  for(const item of hand)if(item.id!==id)game.piles[game.sharedDraw && item.category==="bonus"?"positive":item.category].discard.push(item);
   game.offers[game.turn][game.category].shift();
   advance(game);
   return true;
@@ -190,7 +196,7 @@ export function finishRound(game, savedTeam) {
   game.result = savedTeam;
   game.category = "result";
   game.phase = PHASES.result[0];
-  for(const card of Object.values(game.support??{}))game.piles.bonus.discard.push(card);
+  for(const card of Object.values(game.support??{}))game.piles[game.sharedDraw?"positive":"bonus"].discard.push(card);
   for (const { slot, owner, modifiers, ...card } of figures(game)) {
     game.piles[card.category].discard.push(card);
     game.piles.modifier.discard.push(...modifiers);

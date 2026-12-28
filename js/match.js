@@ -34,10 +34,13 @@ export function revealResult(game) {
   const winner = game.secret;
   delete game.secret;
   const loser = TEAMS.find(team => team !== winner);
-  game.scores[loser]++;
-  for (const member of game.match.teams[loser]) game.match.players[member.id].points++;
+  const shield=game.sharedDraw && game.support?.[loser];
+  if(!shield){
+    game.scores[loser]++;
+    for (const member of game.match.teams[loser]) game.match.players[member.id].points++;
+  }
   game.history ??= [];
-  game.history.push({round:game.round,winner,judge:game.match.judge.name});
+  game.history.push({round:game.round,winner,judge:game.match.judge.name,...(shield?{shield:shield.title,protectedTeam:loser}:{})});
   finishRound(game, winner);
   game.activeRole = ROLES.JUDGE;
   return true;

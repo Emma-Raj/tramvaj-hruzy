@@ -1,5 +1,5 @@
 import { loadDatabase } from "./database.js";
-import { guestsEnabled, guestSetting } from "./guests.js";
+import { guestSetting } from "./guests.js";
 import { portraitKey } from "./portrait.js";
 import { mountHand } from "./hand.js";
 import { modifierArt } from "./modifiers.js";
@@ -57,7 +57,7 @@ export function createUI(root, handlers) {
     bindAction('[data-action="continue"]', "click", async event => {
       const button=event.currentTarget, restored=loadMatch();
       if(!restored)return;
-      if(!restored.piles.bonus){
+      if(!restored.sharedDraw && !restored.piles.bonus){
         button.disabled=true;
         try{initSupportPile(restored,await loadDatabase());}
         catch{/* Starší uloženou partii lze dohrát i bez připojení. */}
@@ -68,10 +68,25 @@ export function createUI(root, handlers) {
     bindAction('[data-action="collection"]', "click", () => { atmosphere(""); showCollection(root,menu); });
     ["settings", "stats"].forEach((action) => bindAction(`[data-action="${action}"]`, "click", () => preferences(action)));
   }
+  function ruleSwitches(container,writeImmediately){
+    const inputs={};
+    for(const [name,title,key] of [["supportCards","Známé osobnosti",guestSetting],["modifiers","Modifikátory","tramvajHruzy.modifiers"]]){
+      const label=document.createElement("label"),input=document.createElement("input");
+      label.className="motion-option";input.type="checkbox";input.name=name;
+      input.checked=localStorage.getItem(key)!=="false";
+      if(writeImmediately)input.onchange=()=>localStorage.setItem(key,String(input.checked));
+      label.append(input," "+title);container.append(label);
+      inputs[name]={input,key};
+    }
+    return ()=>Object.fromEntries(Object.entries(inputs).map(([name,{input,key}])=>{
+      localStorage.setItem(key,String(input.checked));return [name,input.checked];
+    }));
+  }
   function setup(saved = {}) {
     root.innerHTML = `<section class="screen panel"><h2>Nastavení nové hry</h2><p>Zadejte jména po jednom na řádek. První hráč začíná jako rozhodčí. U pevných týmů následují členové A a potom členové B.</p><form id="setup-form"><div class="form-grid"><label class="field field--wide">Herní režim<select name="mode"><option value="classic" ${saved.mode !== MODES.TEAM ? "selected" : ""}>Klasický režim</option><option value="team" ${saved.mode === MODES.TEAM ? "selected" : ""}>Týmový režim – vlastní varianta</option></select></label><label class="field fixed-option">Počet členů A<input type="number" name="sizeA" min="1" max="11" required value="${escapeHtml(saved.sizeA ?? 1)}"></label><label class="field fixed-option">Počet členů B<input type="number" name="sizeB" min="1" max="11" required value="${escapeHtml(saved.sizeB ?? 1)}"></label><label class="field">Název týmu A<input name="teamA" maxlength="24" value="${escapeHtml(saved.teamA ?? "Modré blesky")}" autocomplete="off"></label><label class="field">Název týmu B<input name="teamB" maxlength="24" value="${escapeHtml(saved.teamB ?? "Rudé výhybky")}" autocomplete="off"></label><label class="field field--wide">Jména hráčů<textarea name="names" rows="5" required>${escapeHtml(saved.names?.join("\n") ?? "Alex\nBára\nCyril")}</textarea></label><label class="field fixed-option">Počet kol pevných týmů<input name="rounds" type="number" min="1" max="20" value="${escapeHtml(saved.rounds ?? 5)}"></label></div><p class="notice">🔒 Při každém předání počítače se soukromé karty skryjí a zobrazí se až po potvrzení nové role.</p><p class="error" id="form-error" role="alert"></p><div class="actions"><button class="btn btn--primary" type="submit">Zahájit partii</button><button class="btn btn--quiet" type="button" data-action="back">Zpět</button></div></form></section>`;
     root.querySelector(".form-grid").insertAdjacentHTML("beforeend",`<label class="field">Prostředí<select name="season">${themeOptions()}</select></label>`);
     root.querySelector("[name=season]").value=saved.season??visualSettings().season;
+    const saveRules=ruleSwitches(root.querySelector(".form-grid"),false);
     const setupForm = root.querySelector("#setup-form");
     const updateMode = () => {
       for (const field of setupForm.querySelectorAll(".fixed-option")) field.hidden = setupForm.elements.mode.value !== MODES.TEAM;
@@ -89,7 +104,7 @@ export function createUI(root, handlers) {
       submit.textContent = "Načítám karty…";
       form.querySelector("#form-error").textContent = "";
       try {
-        const newGame = await handlers.createGame({...clean,supportCards:guestsEnabled()});
+        const newGame = await handlers.createGame({...clean,...saveRules()});
         if (!form.isConnected) return;
         newGame.setup.season=resolveTheme(form.elements.season.value);
         game = newGame;
@@ -121,9 +136,10 @@ export function createUI(root, handlers) {
         input.onchange=()=>{localStorage.setItem("tramvajHruzy."+name,input.value);const saved=loadMatch();if(saved&&name==="season"){saved.setup.season=resolveTheme(input.value);saveMatch(saved);}};
       }
 
-      const toggle=document.createElement("label");toggle.className="motion-option";toggle.innerHTML='<input type="checkbox"> Rozdávat bonusové karty podpory';
-      const check=toggle.firstChild;check.checked=guestsEnabled();check.onchange=()=>localStorage.setItem(guestSetting,String(check.checked));
-      root.querySelector(".volume-settings").before(toggle);
+      const options=document.createElement("fieldset");
+      options.innerHTML="<legend>Pravidla pro nové partie</legend>";
+      root.querySelector(".volume-settings").before(options);
+      ruleSwitches(options,true);
       const timer=root.querySelector("[name=timer]");
       timer.value=localStorage.getItem("tramvajHruzy.timer")??0;
       timer.onchange=()=>localStorage.setItem("tramvajHruzy.timer",String(Math.max(0,Math.min(3600,Number(timer.value)||0))));
@@ -326,10 +342,10 @@ export function createUI(root, handlers) {
     const winners = ranking.filter(row => row.points === ranking[0].points).map(row => escapeHtml(row.name)).join(", ");
     const team = escapeHtml(roleInfo(game.result, game.setup).name);
     const cast = game.publicTracks[game.result];
-    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p><div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p><details><summary>Historie kol</summary><ol>${(game.history??[]).map(row=>`<li>Kolo ${row.round} · ${escapeHtml(row.judge)} · zachráněn ${escapeHtml(roleInfo(row.winner,game.setup).name)}</li>`).join("")}</ol></details><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
+    root.innerHTML = `<section class="screen panel podium"><div class="confetti" aria-hidden="true"></div><p class="tag">${final ? "Konec partie" : "Výsledek kola " + game.round}</p><h2>${final ? "Vítězí " + winners : team}</h2><p>${final ? "Zachráněná kolej v posledním kole: " + team : "Rozhodčí zachránil vaši kolej."}</p>${game.history?.at(-1)?.shield ? `<p>${escapeHtml(game.history.at(-1).shield)} · tým ${escapeHtml(roleInfo(game.history.at(-1).protectedTeam,game.setup).name)} je v tomto kole bez trestného bodu.</p>` : ""}<div class="dance-stage" aria-hidden="true"><div class="cup"><i></i></div></div><p class="cast-names">${cast.map(card=>escapeHtml(card.title)).join(" · ")}</p><details><summary>Historie kol</summary><ol>${(game.history??[]).map(row=>`<li>Kolo ${row.round} · ${escapeHtml(row.judge)} · zachráněn ${escapeHtml(roleInfo(row.winner,game.setup).name)}</li>`).join("")}</ol></details><h3>Trestné body</h3>${scoreList(game)}${saved ? "" : '<p role="alert">Výsledek se nepodařilo uložit.</p>'}<div class="actions">${final ? "" : '<button class="btn btn--primary" data-action="next">Další kolo</button>'}<button class="btn" data-sound></button><button class="btn" data-action="menu">Do menu</button></div></section>`;
     board = celebrate(root,cast,reducedMotion());
     if(musical) playScore(true);
-    bindAction('[data-action="next"]', "click", () => { game.setup.supportCards=guestsEnabled(); if (nextRound(game)) renderGame(); });
+    bindAction('[data-action="next"]', "click", () => { if (nextRound(game)) renderGame(); });
     bindAction('[data-action="menu"]', "click", menu);
     root.focus();
   }
@@ -378,9 +394,9 @@ export function createUI(root, handlers) {
     root.innerHTML = `<section class="screen panel"><h2>Pravidla hry</h2>
       <p>Hrají 3–13 lidí. Jeden rozhoduje a ostatní tvoří dva týmy. Každý hájí svou kolej.</p>
       <ol><li>Oba týmy dostanou po třech nevinných, vinných a modifikačních kartách. V týmu s více než třemi členy přidá každý další člen vlastní trojici modifikátorů. Menší tým role sdílí.</li>
-      <li>Při zapnutém rozdávání podpory najdete v první ruce navíc osobnost. Můžete ji potvrdit před výběrem nevinné postavy. Zůstane u týmu mimo kolej až do konce kola.</li>
+      <li>Při zapnuté volbě Známé osobnosti se osm bonusů zamíchá mezi nevinné karty. Vybíráte jednu ze tří. Zvolená osobnost zůstane mimo kolej a ochrání tým i jeho členy před trestným bodem v tomto kole.</li>
       <li>Na každou kolej přijde náhodná nevinná postava. Týmy zahrají po jedné nevinné na vlastní kolej a po jedné vinné na soupeřovu.</li>
-      <li>Z každé trojice modifikátorů zahrajte jeden na libovolnou postavu. Po každé volbě odložte zbylé dvě karty. Po kole odložte i zahrané karty. Při vyčerpání balíčku hra zamíchá odhozené karty.</li>
+      <li>Při vypnutých modifikátorech pokračujte rovnou debatou. Jinak z každé trojice modifikátorů zahrajte jeden na libovolnou postavu. Po každé volbě odložte zbylé dvě karty. Po kole odložte i zahrané karty. Při vyčerpání balíčku hra zamíchá odhozené karty.</li>
       <li>Oba týmy přednesou argumenty. Rozhodčí tajně zvolí zachráněnou kolej. Oba týmy společně odhalí výsledek. Každý člen druhého týmu dostane jeden trestný bod.</li>
       <li>V klasické partii role rozhodčího postupuje podle pořadí jmen a týmy se sestaví znovu. Partie končí, až rozhodoval každý. Při 3–4 hráčích rozhoduje každý dvakrát. Vyhrává nejnižší skóre, případně více hráčů se stejným minimem.</li></ol>
       <p>V režimu pevných týmů zůstávají sestavy i rozhodčí stejní. Po zadaném počtu kol vyhrává tým s méně trestnými body.</p>

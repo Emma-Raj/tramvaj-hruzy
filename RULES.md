@@ -54,8 +54,10 @@ Databáze obsahuje 40 pozitivních, 40 negativních, 40 modifikačních karet a 
 
 ## RC6.6 – Přestávka mezi koly
 
-Po výsledku lze přejít přímo do dalšího kola. Všech 11 současných bonusových hostů je dostupných v Kolekci. Automatické návštěvy jsou dočasně vypnuté i při obnovení starší partie.
+Po výsledku lze přejít přímo do dalšího kola. Všech osm aktivních osobností je dostupných v Kolekci. Automatické návštěvy jsou dočasně vypnuté i při obnovení starší partie.
 
 ## Bonusové karty podpory
 
-Volitelná domácí varianta: každý tým dostane vedle tří nevinných karet jednu kartu podpory. Před běžným tahem ji může potvrdit. Výběrem nevinné postavy se nevyužitá podpora odhodí. Podpora stojí mimo koleje, nepřijímá modifikátory a neúčastní se bodování.
+V nových partiích se při zapnuté volbě Známé osobnosti losují nevinné postavy a osobnosti ze společného zamíchaného balíčku. Počáteční figurky na kolejích jsou vždy nevinné postavy. Z každé nabídky tří karet tým potvrzuje jednu. Pokud zvolí osobnost, stojí mimo koleje, nepřijímá modifikátory a v tomto kole chrání tým i jeho členy před jedním trestným bodem. Při vítězství se ochrana neukládá na později.
+
+Osobnosti i modifikátory se dají samostatně vypnout před začátkem partie. Při vypnutých modifikátorech se jejich karty nerozdávají a po vinných postavách následuje debata. Dříve uložené partie se dohrávají podle původního způsobu rozdávání a bodování.

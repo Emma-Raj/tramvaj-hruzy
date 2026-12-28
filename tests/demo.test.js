@@ -13,7 +13,7 @@ test("dodaný balíček má platné kategorie, modely a unikátní ID", () => {
 
 test("celé kolo se třemi kartami na nabídku a s dalšími modifikátory", () => {
   const { TEAM_A, TEAM_B, JUDGE } = ROLES;
-  let game = createDemo({ sizeA: 6, sizeB: 6 }, validateDeck(deck), () => .5);
+  let game = createDemo({ sizeA: 6, sizeB: 6,supportCards:false }, validateDeck(deck), () => .5);
   assert.equal(figures(game).length, 2);
   assert.equal(game.offers[TEAM_A].modifier.length, 4);
   assert.equal(game.offers[TEAM_B].modifier.length, 4);
