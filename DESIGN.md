@@ -162,3 +162,7 @@ Ewa má dva modelované copy, šeříkový koncertní oděv s květy a mikrofon 
 ## Bonusové karty podpory
 
 Karty podpory používají portréty schválených modelů a stejný výběr i otáčení jako ostatní karty. Obě bezpečná stanoviště používají týmové barvy a popisky Podpora A a Podpora B.
+
+## Studie matného rozhraní ke schválení
+
+Návrh používá měkce tvarovanou horní plochu, tmavší boční hranu a krátký kontaktní stín. Kamera, dvojice karet a fajfka jsou průhledné obrázky původních plastelínových miniatur. Písmo nadpisů má reliéf, běžné texty zůstávají bez efektů. Materiál lze posoudit v šalvějové, švestkové a terakotové variantě v docs/ui-studie.

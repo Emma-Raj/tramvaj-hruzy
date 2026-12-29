@@ -43,3 +43,15 @@ test("týmové pohledy mají mírný nadhled a rozhodčí vidí střed mezi kole
   assert.equal(BOARD_VIEWS.judge.aim[2],0);
   assert.ok(BOARD_VIEWS.judge.eye[1]>BOARD_VIEWS[TEAMS[0]].eye[1]);
 });
+
+test("osobnost sdílí stanoviště s týmovou řadou a soupeř dostane jiné volné místo",async()=>{
+  const {allowedSlots,supportSeat}=await import("../js/demo.js");
+  for(const team of TEAMS){
+    const opponent=TEAMS.find(t=>t!==team);
+    const game={sharedDraw:true,activeRole:opponent,support:{[team]:{id:"bonus"}},publicTracks:{[team]:[{slot:team+"-0"}],[opponent]:[]}};
+    assert.equal(supportSeat(game,team).id,team+"-1");
+    assert.deepEqual(allowedSlots(game,{category:"negative"}).map(s=>s.id),[team+"-2"]);
+    game.publicTracks[team].push({slot:team+"-2"});
+    assert.equal(supportSeat(game,team).id,team+"-1");
+  }
+});

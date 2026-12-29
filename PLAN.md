@@ -107,3 +107,7 @@ Dokončen audit od rozdání po výsledkové pódium. Všechna obsazení, rekviz
 ## RC7.2 – Speciální hosté
 
 Dokončeno po výtvarném schválení všech osmi modelů. Příchody se řídí veřejnou debatou, respektují volbu omezeného pohybu a nemají vliv na bodování.
+
+## Rozhraní po schválení výtvarné studie
+
+Podle schválené palety rozšířit společné styly a sadu modelovaných ikon na další herní obrazovky. Před nasazením ověřit čitelnost, klávesnici, omezený pohyb a rozložení na různých zařízeních.

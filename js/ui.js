@@ -11,7 +11,7 @@ import { confirmClay } from "./clay-dialog.js";
 import { ROLES, getRoleView, revealPendingRole } from "./game.js";
 import { MODES, validateSetup } from "./players.js";
 import { loadSetup, saveSetup } from "./storage.js";
-import { initSupportPile, decide, endDebate, PHASES, figures, playCard, SLOTS, TEAMS } from "./demo.js";
+import { supportSeat, initSupportPile, decide, endDebate, PHASES, figures, playCard, SLOTS, TEAMS } from "./demo.js";
 import { activePlayer, loadMatch, nextRound, revealResult, saveMatch } from "./match.js";
 import { showFilm, celebrate } from "./finale.js";
 import { prepareRevealMusic, unlockSound, playScore, soundButton } from "./result-sound.js";
@@ -70,7 +70,7 @@ export function createUI(root, handlers) {
   }
   function ruleSwitches(container,writeImmediately){
     const inputs={};
-    for(const [name,title,key] of [["supportCards","Známé osobnosti",guestSetting],["modifiers","Modifikátory","tramvajHruzy.modifiers"]]){
+    for(const [name,title,key] of [["supportCards","Známé osobnosti (v některých kolech se může objevit známá osobnost)",guestSetting],["modifiers","Modifikátory","tramvajHruzy.modifiers"]]){
       const label=document.createElement("label"),input=document.createElement("input");
       label.className="motion-option";input.type="checkbox";input.name=name;
       input.checked=localStorage.getItem(key)!=="false";
@@ -202,9 +202,11 @@ export function createUI(root, handlers) {
     const dock=root.querySelector(".hand-dock");
     const placeholder=root.querySelector(".live-board");
     board ??= mountBoard(placeholder);
-    const support=TEAMS.flatMap((team,index)=>{
+    const support=TEAMS.flatMap(team=>{
       const card=game.support?.[team];
-      return card?[{...card,owner:team,position:[-1.6,.08,index?4.7:-4.7],facing:index?0:Math.PI}]:[];
+      if(!card)return [];
+      const {position,facing}=supportSeat(game,team);
+      return [{...card,owner:team,position,facing}];
     });
     board.show(placeholder,{
       support,

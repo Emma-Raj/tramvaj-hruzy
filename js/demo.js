@@ -73,6 +73,7 @@ export function createDemo(setup, cards, random = Math.random) {
   const game = createPrototypeGame(setup);
   game.result = null;
   game.sharedDraw=true;
+  game.occasionalGuests=true;
   game.setup.supportCards=setup.supportCards!==false;
   game.setup.modifiers=setup.modifiers!==false;
   game.piles = Object.fromEntries(CATEGORIES.map(category => {
@@ -92,18 +93,20 @@ export function dealRound(game, random = Math.random) {
   game.publicTracks = Object.fromEntries(TEAMS.map(team => [team, []]));
   game.support={};
   const setup = game.setup;
-  for (const team of TEAMS) {
+  const allowBonus=!game.occasionalGuests || random()<.45;
+  function takeTrackCard(){
     const pile=game.piles.positive;
-    // The automatic starting figure must always be a track character.
     if(!pile.deck.some(c=>c.category==="positive"))pile.deck=shuffle([...pile.deck,...pile.discard.splice(0)],random);
-    const index=pile.deck.findLastIndex(c=>c.category==="positive");
-    const [card]=pile.deck.splice(index,1);
+    return pile.deck.splice(pile.deck.findLastIndex(c=>c.category==="positive"),1)[0];
+  }
+  for (const team of TEAMS) {
+    const card=takeTrackCard();
     game.publicTracks[team].push({ ...card, slot: team + "-0", owner: team, modifiers: [] });
   }
   game.offers = Object.fromEntries(TEAMS.map((team, index) => {
     const size = index ? setup.sizeB : setup.sizeA;
     const take = category => Array.from({ length: 3 }, () => draw(game.piles[category], random));
-    const positive=take("positive");
+    const positive=allowBonus ? take("positive") : Array.from({length:3},takeTrackCard);
     if(game.piles.bonus && setup.supportCards!==false)positive.push(draw(game.piles.bonus,random));
     return [team, {
       positive: [positive],
@@ -140,11 +143,23 @@ export function figures(game) {
   return TEAMS.flatMap(team => game.publicTracks[team]);
 }
 
+// A confirmed bonus takes the place of the team's usual positive figure.
+export function supportSeat(game,team){
+  if(!game.support?.[team])return null;
+  const seats=SLOTS.filter(slot=>slot.team===team);
+  const free=seats.find(slot=>!game.publicTracks[team].some(card=>card.slot===slot.id));
+  if(free)return free;
+  // Older saves can have three occupied sleepers plus an optional guest.
+  const middle=seats[1], [x,y,z]=middle.position;
+  return {...middle,id:null,position:[x,y,z+Math.sign(z)*1.8]};
+}
+
 export function allowedSlots(game, card) {
   if (game.result || !TEAMS.includes(game.activeRole)) return [];
   const other = TEAMS.find(team => team !== game.activeRole);
   const team = card.category === "positive" ? game.activeRole : other;
-  return SLOTS.filter(slot => slot.team === team &&
+  const reserved=supportSeat(game,team)?.id;
+  return SLOTS.filter(slot => slot.team === team && (slot.id!==reserved || !game.sharedDraw) &&
     !figures(game).some(figure => figure.slot === slot.id));
 }
 

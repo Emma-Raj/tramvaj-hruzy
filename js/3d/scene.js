@@ -506,15 +506,12 @@ export function createWorld(container, cards, onSelect, interaction, theme) {
     },
     syncSupport(cards){
       for(const card of cards){
-        if(supporters.has(card.id))continue;
+        const existing=supporters.get(card.id);
+        if(existing){existing.userData.card=card;existing.position.set(...card.position);existing.rotation.y=card.facing;continue;}
         const figure=addCharacter(card);
         figure.scale.setScalar(1);
         figure.rotation.y=card.facing;
-        const teamA=card.owner===TEAMS[0];
-        figure.userData.label.element.textContent="Podpora "+(teamA?"A":"B")+" · "+card.title;
-        const stand=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.08,.12,32),handClay(teamA?0x6199a9:0xc47a67));
-        stand.scale.z=.82;stand.position.set(card.position[0],.025,card.position[2]);
-        scene.add(stand);targets.push(figure);supporters.set(card.id,figure);
+        targets.push(figure);supporters.set(card.id,figure);
         layoutDue=true;
       }
     },

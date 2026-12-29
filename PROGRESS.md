@@ -243,3 +243,9 @@ Filipova karta popisuje jeho hudební roli ve hře. V přehledu vítězů Česko
 ## Společné losování a volitelná pravidla
 
 Nové partie ukládají obě volby při založení. Osm osobností může vstoupit do balíčku pro vlastní tým a potvrzení jedné karty ukončuje tah. Bodová ochrana se vyhodnotí jednou při společném odhalení výsledku. Automatické testy sledují všechny čtyři kombinace přes 20 kol včetně obnovy rozehrané ruky a opětovného zamíchání.
+
+## Výtvarná zkouška rozhraní
+
+Osobnost v týmové řadě používá polohu a natočení volného statického kolejového stanoviště. Nevytváří se samostatný podstavec. Dříve uložené partie se třemi obsazenými pozicemi používají místo vedle střední figurky. V nových partiích se karta osobnosti může losovat ve 45 % kol, podle obsahu společného balíčku. Starším uloženým partiím zůstává dřívější četnost. V simulaci 10 000 nových rozdání se alespoň jedna osobnost nabídla ve 3 635 kolech.
+
+Desktopová úprava obálky platí od šířky 721 px. Srovnávací studie v docs/ui-studie obsahuje šest prvků, tři palety a snímky z hlavního menu a rozehrané partie. Celkové nasazení rozhraní čeká na výtvarné schválení.
