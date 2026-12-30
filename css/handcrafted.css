@@ -1,0 +1,164 @@
+/* Handcrafted Clay B. Reliéfy jsou hotové fotografie výškového modelu.
+   Devítidílný řez uchovává oblé hrany také u dlouhých českých popisků. */
+@font-face {
+  font-family: Nunito;
+  src: url("../assets/handcrafted/nunito.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+:root {
+  --type: Nunito, ui-rounded, system-ui, sans-serif;
+  --grain: none;
+  --ink: #38372e;
+  --paper: #fff1d9;
+  --sage: #367c77;
+  --earth: #bb634a;
+  --biscuit: #f7deb0;
+  --bisque-skin: url("../assets/handcrafted/testo.webp");
+  --sage-skin: url("../assets/handcrafted/salvej.webp");
+  --earth-skin: url("../assets/handcrafted/hlina.webp");
+  --slab: url("../docs/atelier/objets/b-card0.webp");
+  --chosen-slab: url("../docs/atelier/objets/b-card1.webp");
+  font-family: var(--type);
+}
+body, button, input, select, textarea, h1, h2, h3, .hand-copy strong,
+.podium h3, .film-question, .live-board .character-label {font-family:var(--type)}
+body {color:var(--ink);background:radial-gradient(ellipse at 29% 15%,#f9efda,transparent 58%),#e4d7bc}
+button,summary {touch-action:manipulation}
+button:focus-visible,summary:focus-visible,:is(input,textarea,select):focus-visible {
+  outline:3px solid #194c62;outline-offset:3px;
+}
+.accessible-label {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cover,.panel,.clay-dialog {
+  border-radius:27px 32px 26px 35px / 34px 26px 32px 25px;
+  border:1px solid #bc9e79;
+  background:radial-gradient(ellipse at 17% 8%,#fff5df,transparent 56%),linear-gradient(115deg,#f6e8ca,#ecd5b3);
+  box-shadow:inset 2px 3px 4px #fff9,inset -2px -3px 5px #b58a6355,0 5px #b49775,0 14px 35px #60463326;
+}
+.cover-panel {background:none}
+.cover h1 {margin:0;line-height:1;text-align:center}
+.wordmark {display:block;width:min(100%,24rem);height:auto;margin:auto}
+.cover .subtitle {text-align:center;margin: .75rem 0 1.15rem}
+.cover .menu {max-width:23rem;gap:.12rem;justify-items:center}
+.cover .menu-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .35rem;width:100%;margin:.45rem 0 0}
+.cover .menu > button {width:min(16.5rem,94%)}
+.cover .menu button, .hand-foot .btn:has(.relief-button) {
+  display:grid;place-items:center;position:relative;min-height:44px;
+  padding:0;border:0;background:none;box-shadow:none;text-decoration:none;
+}
+.cover .menu button::before,.hand-foot .btn:has(.relief-button)::before {display:none}
+.relief-button {width:100%;height:auto;display:block}
+.cover .menu button:disabled,.hand-foot .btn:disabled {filter:saturate(.38);opacity:.62}
+.hand-foot .btn:has(.relief-button) {width:9.5rem}
+.relief-heading img {display:block;width:auto;max-width:100%;height:auto;max-height:1.55em;object-fit:contain;object-position:left center}
+.handoff .relief-heading img,.cinema .relief-heading img {margin-inline:auto}
+h2,h3,.hand-copy strong,.film-question {font-weight:900;letter-spacing:-.025em}
+.podium h2,.clay-dialog h2 {color:#32615a;text-shadow:0 1px #e9e3ce,0 2px #94a797,1px 3px 2px #71574055}
+:is(.btn,summary,.deck-toggle,.role-badge,.score span,[role=timer]) {
+  --skin:var(--bisque-skin);
+  border:solid transparent;border-width:6px 12px 9px;
+  border-image:var(--skin) 29 60 39 fill / 6px 12px 9px stretch;
+  background:transparent;box-shadow:none;color:#44372b;font-weight:850;
+  text-shadow:0 1px 1px #fff7;
+}
+.btn,summary,.deck-toggle {padding:.37em .62em;transition:transform 110ms ease-out}
+.btn--primary,.dealt-deck summary,.role-badge--team-a,.board-tools .btn[aria-pressed=true] {
+  --skin:var(--sage-skin);color:#fff7dd;text-shadow:0 1px 2px #244a45;
+}
+.btn--red,.role-badge--team-b {--skin:var(--earth-skin);color:#fff8e6;text-shadow:0 1px 2px #673a2b}
+.btn:hover,.btn:active,.menu-links button:active,summary:active {box-shadow:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html:not(.clay-still) :is(.btn,.cover button,.deck-toggle,summary):not(:disabled):hover {transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.clay-still) :is(.btn,.cover button,.deck-toggle,summary):not(:disabled):active {transform:translateY(2px) scale(.985,.965)}
+}
+.clay-still :is(.btn,.menu-links button,.deck-toggle,summary,.role-badge) {transition:none;animation:none;transform:none}
+@media(prefers-reduced-motion:reduce) {
+  :is(.btn,.menu-links button,.deck-toggle,summary):is(:hover,:active) {transform:none;transition:none}
+}
+:is(.motion-option,.notice,.empty,.game-header,.standings li,.board-tools) {
+  background:linear-gradient(120deg,#f8e6c6,#e9cfaa);border:1px solid #cfb38e;
+  border-radius:16px 21px 14px 19px;box-shadow:inset 1px 2px 3px #fff8,0 2px 4px #795a3a22;
+}
+.motion-option {cursor:pointer;min-height:48px}
+.motion-option small {display:block;font-weight:600;line-height:1.35}
+.motion-option input[type=checkbox] {
+  appearance:none;flex:none;width:3.75rem;height:1.9rem;margin:0;
+  border:0;background:transparent url("../docs/atelier/objets/b-switch0.webp") center / contain no-repeat;cursor:pointer;
+}
+.motion-option input:checked {background-image:url("../docs/atelier/objets/b-switch1.webp")}
+.field :is(select,input:not([type=range]),textarea),.hand-foot select {
+  font-family:var(--type);color:var(--ink);background-color:#fff5e3;
+  box-shadow:inset 1px 2px 4px #916d4930;max-width:100%;
+}
+fieldset {min-width:0;margin:1rem 0;padding:.65rem;border:1px solid #c9ad8b;border-radius:20px}
+legend {font-weight:850;padding:0 .4rem}
+fieldset .motion-option + .motion-option {margin-top:.45rem}
+.hand-dock {background:linear-gradient(108deg,#e1bc94,#f4daba 48%,#deba92);border-color:#b18661}
+.hand-face,.hand-card[aria-pressed=true] .hand-face,.collection-card,.live-board .figure-detail {
+  background:transparent;border:solid transparent;border-width:9px 10px 13px;
+  border-image:var(--slab) 38 38 49 fill / 12px 13px 17px stretch;
+  box-shadow:none;
+}
+.hand-card[aria-pressed=true] .hand-face {border-image-source:var(--chosen-slab)}
+.hand-face {padding:.35rem .5rem}
+.collection-card {padding:.68rem}
+.live-board .figure-detail {padding:.5rem .65rem}
+.hand-copy strong,.collection-card h3,.figure-detail h3 {color:#3f362c}
+.hand-check,.standings strong {background:#3a7166;color:#ffefcf;box-shadow:inset 1px 2px 2px #b8d5b280,0 2px 1px #466657}
+.standings li {margin:.3rem 0}
+.hand-back {background:radial-gradient(ellipse at 30% 25%,#548e82,#30605a);border-color:#ddb78d}
+.live-board .character-label {background:#fff0d3;border-color:#967754;box-shadow:inset 0 1px 2px #fff9,0 2px 3px #4f402a42}
+.board-tools {padding:.18rem}
+.board-tools .season-button {
+  padding:0;width:44px;min-height:44px;border-width:4px;
+  border-image-width:5px;font-size:0;background:transparent;
+}
+.season-button::after {content:"";display:inline-block;background:var(--world) center / contain no-repeat;width:33px;height:33px;vertical-align:middle}
+[data-season=spring] {--world:url("../assets/handcrafted/svet-spring.webp")}
+[data-season=summer] {--world:url("../assets/handcrafted/svet-summer.webp")}
+[data-season=autumn] {--world:url("../assets/handcrafted/svet-autumn.webp")}
+[data-season=winter] {--world:url("../assets/handcrafted/svet-winter.webp")}
+[data-season=prague] {--world:url("../assets/handcrafted/svet-prague.webp")}
+:is(button.btn,[role=timer][role])::before {mask:none;background:var(--stamp) center / contain no-repeat;filter:none}
+.film-shade {background:radial-gradient(ellipse at 28% 22%,#ca8069,#ab5d4c 60%,#894637)}
+@media(max-width:720px) {
+  .wordmark {width:min(90%,14rem)}
+  .cover .menu > button {width:min(14rem,90%)}
+  .cover .menu-links {max-width:22rem}
+}
+[data-action=menu],[data-action=home] {--stamp:url("../assets/handcrafted/ikona-home.webp")}
+[data-action=camera] {--stamp:url("../assets/handcrafted/ikona-camera.webp")}
+[data-sound] {--stamp:url("../assets/handcrafted/ikona-sound.webp")}
+[data-action=next] {--stamp:url("../assets/handcrafted/ikona-next.webp")}
+button[type=submit],[data-action=reveal],button[value=yes] {--stamp:url("../assets/handcrafted/ikona-check.webp")}
+[data-action=pause] {--stamp:url("../assets/handcrafted/ikona-pause.webp")}
+[data-action=rules] {--stamp:url("../assets/handcrafted/ikona-rules.webp")}
+[data-action=settings] {--stamp:url("../assets/handcrafted/ikona-settings.webp")}
+[data-action=stats] {--stamp:url("../assets/handcrafted/ikona-stats.webp")}
+[role=timer] {--stamp:url("../assets/handcrafted/ikona-timer.webp")}
+/* V režimu vnucených barev jsou místo fotografovaných popisků k dispozici
+   stejné české názvy a systémové ovládací prvky. */
+@media(forced-colors:active) {
+  .relief-heading .accessible-label,.cover button .accessible-label,.hand-foot .accessible-label {
+    position:static;width:auto;height:auto;margin:0;clip-path:none;white-space:normal;
+  }
+  .relief-heading img,.relief-button {display:none}
+  .btn,.cover .menu button,.hand-foot .btn:has(.relief-button),summary,.deck-toggle {border:1px solid ButtonText;border-image:none}
+  .hand-card[aria-pressed=true] {outline:3px solid Highlight}
+  .motion-option input[type=checkbox] {appearance:auto;width:1.5rem;height:1.5rem}
+  .board-tools .season-button {font-size:1.3rem}
+  .season-button::after {display:none}
+}
+.role-badge--team-a,.score-a {--role-icon:url("../assets/handcrafted/svet-tym-a.webp")}
+.role-badge--team-b,.score-b {--role-icon:url("../assets/handcrafted/svet-tym-b.webp")}
+.role-badge--judge {--role-icon:url("../assets/handcrafted/svet-rozhodci.webp")}
+.role-badge::before,.score span::before,.privacy-note::before {
+  content:"";display:inline-block;width:1.35em;height:1.35em;
+  vertical-align:-.31em;background:var(--role-icon) center / contain no-repeat;
+}
+.score span::before,.privacy-note::before {margin-right:.3em}
+.privacy-note,.handoff__icon {--role-icon:url("../assets/handcrafted/svet-zamek.webp")}
+.handoff__icon {height:69px;width:75px;border:0;background:var(--role-icon) center / contain no-repeat;box-shadow:none}
+.handoff__icon::before,.handoff__icon::after {display:none}

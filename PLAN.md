@@ -108,6 +108,6 @@ Dokončen audit od rozdání po výsledkové pódium. Všechna obsazení, rekviz
 
 Dokončeno po výtvarném schválení všech osmi modelů. Příchody se řídí veřejnou debatou, respektují volbu omezeného pohybu a nemají vliv na bodování.
 
-## Rozhraní po schválení výtvarné studie
+## Dokončené rozhraní Handcrafted Clay
 
-Podle schválené palety rozšířit společné styly a sadu modelovaných ikon na další herní obrazovky. Před nasazením ověřit čitelnost, klávesnici, omezený pohyb a rozložení na různých zařízeních.
+Schválená varianta B je zapojená od hlavního menu přes nastavení, předávání rolí, herní ruku a rozhodování až po výsledky a historii. Stejné materiály používá také kolekce, pravidla a pauza. Při dalších úpravách využívejte sdílené styly a reliéfy. Výchozí podobu před změnou rozhraní uchovává značka `vychozi-kompozice-handcrafted`.

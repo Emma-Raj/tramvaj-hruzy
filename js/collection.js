@@ -1,3 +1,4 @@
+import { reliefHeading } from "./clay-ui.js";
 import { activeGuests } from "./guests.js";
 import { portraitKey } from "./portrait.js";
 import { modifierArt } from "./modifiers.js";
@@ -8,7 +9,7 @@ const categories = {positive:"Pozitivní",negative:"Negativní",modifier:"Modifi
 const normalize = value => value.toLocaleLowerCase("cs").normalize("NFD").replace(/\p{Diacritic}/gu,"");
 
 export async function showCollection(root, back) {
-  root.innerHTML = `<section class="screen panel collection"><div class="collection-header"><h2>Kolekce</h2><button class="btn" data-action="home">Do menu</button></div><div class="collection-filters"><label class="field">Hledat kartičky<input type="search" placeholder="Název nebo popis"></label><label class="field">Kategorie<select><option value="">Všechny</option>${Object.entries(categories).map(([id,name])=>`<option value="${id}">${name}</option>`).join("")}</select></label></div><p role="status">Načítám kolekci…</p><div class="collection-grid"></div><button class="btn more-cards" hidden>Zobrazit další</button></section>`;
+  root.innerHTML = `<section class="screen panel collection"><div class="collection-header">${reliefHeading("kolekce","Kolekce")}<button class="btn" data-action="home">Do menu</button></div><div class="collection-filters"><label class="field">Hledat kartičky<input type="search" placeholder="Název nebo popis"></label><label class="field">Kategorie<select><option value="">Všechny</option>${Object.entries(categories).map(([id,name])=>`<option value="${id}">${name}</option>`).join("")}</select></label></div><p role="status">Načítám kolekci…</p><div class="collection-grid"></div><button class="btn more-cards" hidden>Zobrazit další</button></section>`;
   const panel = root.firstElementChild;
   panel.querySelector("[data-action=home]").onclick = back;
   const status=panel.querySelector("[role=status]");

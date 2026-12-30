@@ -1,3 +1,4 @@
+import { reliefButton } from "./clay-ui.js";
 import { modifierArt } from "./modifiers.js";
 import { effect } from "./result-sound.js";
 import { PHASES } from "./demo.js";
@@ -10,7 +11,7 @@ export function mountHand(dock, cards, figures, offerKey, reduced, markTargets, 
   const phase=cards[0].category==="bonus"?"positive":cards[0].category;
   dock.classList.toggle("still",reduced);
   dock.innerHTML=`<div class="hand-bar"><button type="button" class="deck-toggle" aria-expanded="false" aria-controls="hand-cards"><i aria-hidden="true"></i><span></span></button><span class="hand-hint"></span></div>
-    <div id="hand-cards" hidden><div class="hand-fan"></div><div class="hand-foot"><label hidden>Cílová figurka <select><option value="">Vyberte figurku</option></select></label><button class="btn btn--primary" disabled>Potvrdit výběr</button></div></div>`;
+    <div id="hand-cards" hidden><div class="hand-fan"></div><div class="hand-foot"><label hidden>Cílová figurka <select><option value="">Vyberte figurku</option></select></label><button class="btn btn--primary" disabled>${reliefButton("confirm","Potvrdit výběr")}</button></div></div>`;
   const toggle=dock.querySelector(".deck-toggle"), panel=dock.querySelector("#hand-cards");
   const hint=dock.querySelector(".hand-hint"), fan=dock.querySelector(".hand-fan");
   const destination=dock.querySelector("select"), confirm=dock.querySelector(".hand-foot button");

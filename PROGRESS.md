@@ -248,4 +248,12 @@ Nové partie ukládají obě volby při založení. Osm osobností může vstoup
 
 Osobnost v týmové řadě používá polohu a natočení volného statického kolejového stanoviště. Nevytváří se samostatný podstavec. Dříve uložené partie se třemi obsazenými pozicemi používají místo vedle střední figurky. V nových partiích se karta osobnosti může losovat ve 45 % kol, podle obsahu společného balíčku. Starším uloženým partiím zůstává dřívější četnost. V simulaci 10 000 nových rozdání se alespoň jedna osobnost nabídla ve 3 635 kolech.
 
-Desktopová úprava obálky platí od šířky 721 px. Srovnávací studie v docs/ui-studie obsahuje šest prvků, tři palety a snímky z hlavního menu a rozehrané partie. Celkové nasazení rozhraní čeká na výtvarné schválení.
+Desktopová úprava obálky platí od šířky 721 px. Srovnávací studie v docs/ui-studie obsahuje šest prvků, tři palety a snímky z hlavního menu a rozehrané partie. Po této zkoušce vznikl samostatný ateliér tří variant.
+
+## Handcrafted Clay v hlavní hře
+
+Schválené prvky B nyní používá hlavní aplikace. Vznikly doplňující reliéfy pro nadpisy, ovládání prostředí, týmová označení a soukromé předání. Popisek volby osobností obsahuje větu „V některých kolech se může objevit známá osobnost.“ Ve vzorku 5 000 prvních rozdání se zapnutými osobnostmi dostal alespoň jeden tým osobnost do nabídky v 1 780 případech (35,6 %).
+
+Prošlo 29 testů včetně všech čtyř kombinací pravidel. V Chromiu prošla celá jednokolová týmová partie od nastavení po archiv, včetně obnovy, pauzy, výběru všech kategorií, pěti prostředí, soukromého předání a rozhodnutí. Menu bylo zkontrolováno při šířkách 390, 768, 1024 a 1440 px. Dotyková emulace iPhonu 13 ověřila přepínače, výběr, potvrzení a předání při omezeném pohybu. Fyzický telefon nebyl součástí tohoto testu.
+
+[Snímky původní a nové verze](docs/handcrafted/index.html)

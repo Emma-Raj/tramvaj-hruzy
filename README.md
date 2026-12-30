@@ -1,5 +1,7 @@
 # Tramvaj hrůzy
 
+[Hra na GitHub Pages](https://emma-raj.github.io/tramvaj-hruzy/) · [Galerie rozhraní před a po úpravě](https://emma-raj.github.io/tramvaj-hruzy/docs/handcrafted/)
+
 Česká hot-seat digitální adaptace společenské hry založené na tramvajovém dilematu. Projekt vzniká jako školní práce a používá pouze HTML, CSS a JavaScript s knihovnou Three.js pro vykreslení herní plochy.
 
 ## Bonusové karty podpory
@@ -92,7 +94,7 @@ Uložené starší partie zachovávají tehdejší texty karet. Archiv obsahuje 
 
 ### AI a licence prostředků
 
-AI pomáhala s programováním, návrhem obsahu, procedurálních modelů, testováním a dokumentací. Úvodní ilustrace vznikla generováním obrázku. Hudba i efekty jsou procedurální a používají Web Audio. Three.js 0.170.0 a jeho doplňky používají licenci MIT (https://github.com/mrdoob/three.js/blob/r170/LICENSE). Typografie využívá systémové fonty. Projekt neobsahuje komerční databázi ani grafické podklady původní hry. Pravidla vycházejí z citované příručky v RULES.md.
+AI pomáhala s programováním, návrhem obsahu, procedurálních modelů, testováním a dokumentací. Úvodní ilustrace vznikla generováním obrázku. Hudba i efekty jsou procedurální a používají Web Audio. Three.js 0.170.0 a jeho doplňky používají licenci MIT (https://github.com/mrdoob/three.js/blob/r170/LICENSE). Rozhraní používá místně uložené písmo Nunito se [svobodnou licencí OFL](assets/handcrafted/OFL.txt). Projekt neobsahuje komerční databázi ani grafické podklady původní hry. Pravidla vycházejí z citované příručky v RULES.md.
 
 ### Ruční přejímka RC1
 

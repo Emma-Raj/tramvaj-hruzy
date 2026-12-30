@@ -161,8 +161,14 @@ Ewa má dva modelované copy, šeříkový koncertní oděv s květy a mikrofon 
 
 ## Bonusové karty podpory
 
-Karty podpory používají portréty schválených modelů a stejný výběr i otáčení jako ostatní karty. Obě bezpečná stanoviště používají týmové barvy a popisky Podpora A a Podpora B.
+Osobnost stojí na volné týmové pozici a používá orientaci své řady. U staršího uložení s plnou řadou se umístí vedle střední figurky. Kliknutí otevře stejný detail jako u běžné postavy.
 
-## Studie matného rozhraní ke schválení
+## Schválené rozhraní Handcrafted Clay
 
-Návrh používá měkce tvarovanou horní plochu, tmavší boční hranu a krátký kontaktní stín. Kamera, dvojice karet a fajfka jsou průhledné obrázky původních plastelínových miniatur. Písmo nadpisů má reliéf, běžné texty zůstávají bez efektů. Materiál lze posoudit v šalvějové, švestkové a terakotové variantě v docs/ui-studie.
+Hlavní menu používá přímo dvoubarevný nápis z plastelínových válečků a šest reliéfních tlačítek varianty B. Obrázky přepínačů, povrchy karet a potvrzovací tlačítko sdílí hra s výtvarným ateliérem. Kompozici menu na úzkých displejích nadále určuje původní responzivní rozvržení.
+
+Šalvějová označuje hlavní akci, terakota rámuje běžné karty a krémová nese delší texty. Výběr pozná hráč podle zelené vrstvy i vystouplé fajfky. České názvy pevných obrazovek mají předem nasvícený reliéf. Jména hráčů, skóre a popisy karet se vykreslují místním písmem Nunito.
+
+Sdílená vrstva `css/handcrafted.css` skládá pružné rámečky z devíti částí. Tlačítka a přepínače mají běžnou sémantiku HTML, dostupný název a viditelné klávesnicové zaměření. Při omezeném pohybu se nadzvednutí a stlačení vynechá. Grafiku rozšíření lze znovu vyrobit skriptem `docs/atelier/herni-prvky.py`.
+
+[Srovnávací galerie skutečných obrazovek](docs/handcrafted/index.html)

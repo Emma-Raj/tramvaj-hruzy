@@ -1,7 +1,8 @@
+import { reliefHeading } from "./clay-ui.js";
 import { playScore, soundButton, stopScore } from "./result-sound.js";
 
 export function showFilm(root,onFinish,season) {
-  root.innerHTML='<section class="screen panel cinema"><h2>Odhalení výsledku</h2><div class="film-frame"><div class="film-scene"></div><div class="film-shade"></div><p class="film-question" hidden>KDO BYL ZACHRÁNĚN?</p></div><div class="actions"><button class="btn" data-sound></button><button class="btn btn--primary" data-skip>Přeskočit animaci</button></div></section>';
+  root.innerHTML=`<section class="screen panel cinema">${reliefHeading("odhaleni","Odhalení výsledku")}<div class="film-frame"><div class="film-scene"></div><div class="film-shade"></div><p class="film-question" hidden>KDO BYL ZACHRÁNĚN?</p></div><div class="actions"><button class="btn" data-sound></button><button class="btn btn--primary" data-skip>Přeskočit animaci</button></div></section>`;
   const holder=root.querySelector(".film-scene"), shade=root.querySelector(".film-shade");
   const question=root.querySelector(".film-question");
   const words=question.textContent.split(" ");

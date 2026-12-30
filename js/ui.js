@@ -1,3 +1,4 @@
+import { reliefHeading, reliefButton } from "./clay-ui.js";
 import { loadDatabase } from "./database.js";
 import { guestSetting } from "./guests.js";
 import { portraitKey } from "./portrait.js";
@@ -19,12 +20,15 @@ import { mountBoard } from "./board.js";
 import { reducedMotion, saveMotion } from "./settings.js";
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
 const roleInfo = (role, setup) => ({
-  [ROLES.TEAM_A]: { name: setup.teamA, icon: "🔵", css: "team-a" },
-  [ROLES.TEAM_B]: { name: setup.teamB, icon: "🔴", css: "team-b" },
-  [ROLES.JUDGE]: { name: setup.judge, icon: "🎩", css: "judge" }
+  [ROLES.TEAM_A]: { name: setup.teamA, css: "team-a" },
+  [ROLES.TEAM_B]: { name: setup.teamB, css: "team-b" },
+  [ROLES.JUDGE]: { name: setup.judge, css: "judge" }
 })[role];
 const themeOptions=()=>Object.entries(THEMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join("");
 export function createUI(root, handlers) {
+  const syncMotion = () => document.documentElement.classList.toggle("clay-still", reducedMotion());
+  syncMotion();
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncMotion);
   let game = null;
   let board;
   let arriving = null;
@@ -52,7 +56,7 @@ export function createUI(root, handlers) {
     game = null;
     atmosphere("menu");
     arriving = null;
-    root.innerHTML = `<section class="screen cover"><div class="cover-art"><img src="assets/krajina.webp" alt="Červená tramvaj projíždí loukou kolem vědkyně a psa."></div><div class="cover-panel"><h1>Tramvaj<br><em>hrůzy</em></h1><p class="subtitle">Dvě koleje. Jedno rozhodnutí.</p><nav class="menu" aria-label="Hlavní nabídka"><button class="btn btn--primary" data-action="new">Nová hra</button><button class="btn" data-action="continue" ${loadMatch() ? "" : "disabled"}>Pokračovat ve hře</button><div class="menu-links"><button data-action="rules">Pravidla hry</button><button data-action="settings">Nastavení</button><button data-action="stats">Statistiky</button><button data-action="collection">Kolekce</button></div></nav></div></section>`;
+    root.innerHTML = `<section class="screen cover"><div class="cover-art"><img src="assets/krajina.webp" alt="Plastelínová tramvaj na pražské koleji, za ní Karlův most a Hradčany."></div><div class="cover-panel"><h1><img class="wordmark" src="docs/atelier/objets/b-titre.webp" alt="Tramvaj hrůzy"></h1><p class="subtitle">Dvě koleje. Jedno rozhodnutí.</p><nav class="menu" aria-label="Hlavní nabídka"><button class="btn btn--primary" data-action="new">${reliefButton("new","Nová hra")}</button><button class="btn" data-action="continue" ${loadMatch() ? "" : "disabled"}>${reliefButton("resume","Pokračovat ve hře")}</button><div class="menu-links"><button data-action="rules">${reliefButton("rules","Pravidla hry")}</button><button data-action="settings">${reliefButton("settings","Nastavení")}</button><button data-action="stats">${reliefButton("stats","Statistiky")}</button><button data-action="collection">${reliefButton("cards","Kolekce")}</button></div></nav></div></section>`;
     bindAction('[data-action="new"]', "click", async () => { if (!loadMatch() || await confirmClay("Založit novou partii místo uložené?")) setup(loadSetup() ?? {}); });
     bindAction('[data-action="continue"]', "click", async event => {
       const button=event.currentTarget, restored=loadMatch();
@@ -70,12 +74,19 @@ export function createUI(root, handlers) {
   }
   function ruleSwitches(container,writeImmediately){
     const inputs={};
-    for(const [name,title,key] of [["supportCards","Známé osobnosti (v některých kolech se může objevit známá osobnost)",guestSetting],["modifiers","Modifikátory","tramvajHruzy.modifiers"]]){
+    for(const [name,title,key] of [["supportCards","Známé osobnosti",guestSetting],["modifiers","Modifikátory","tramvajHruzy.modifiers"]]){
       const label=document.createElement("label"),input=document.createElement("input");
       label.className="motion-option";input.type="checkbox";input.name=name;
       input.checked=localStorage.getItem(key)!=="false";
       if(writeImmediately)input.onchange=()=>localStorage.setItem(key,String(input.checked));
-      label.append(input," "+title);container.append(label);
+      const copy=document.createElement("span");
+      copy.textContent=title;
+      if(name==="supportCards"){
+        const note=document.createElement("small");
+        note.textContent="V některých kolech se může objevit známá osobnost.";
+        copy.append(note);
+      }
+      label.append(input,copy);container.append(label);
       inputs[name]={input,key};
     }
     return ()=>Object.fromEntries(Object.entries(inputs).map(([name,{input,key}])=>{
@@ -83,7 +94,7 @@ export function createUI(root, handlers) {
     }));
   }
   function setup(saved = {}) {
-    root.innerHTML = `<section class="screen panel"><h2>Nastavení nové hry</h2><p>Zadejte jména po jednom na řádek. První hráč začíná jako rozhodčí. U pevných týmů následují členové A a potom členové B.</p><form id="setup-form"><div class="form-grid"><label class="field field--wide">Herní režim<select name="mode"><option value="classic" ${saved.mode !== MODES.TEAM ? "selected" : ""}>Klasický režim</option><option value="team" ${saved.mode === MODES.TEAM ? "selected" : ""}>Týmový režim – vlastní varianta</option></select></label><label class="field fixed-option">Počet členů A<input type="number" name="sizeA" min="1" max="11" required value="${escapeHtml(saved.sizeA ?? 1)}"></label><label class="field fixed-option">Počet členů B<input type="number" name="sizeB" min="1" max="11" required value="${escapeHtml(saved.sizeB ?? 1)}"></label><label class="field">Název týmu A<input name="teamA" maxlength="24" value="${escapeHtml(saved.teamA ?? "Modré blesky")}" autocomplete="off"></label><label class="field">Název týmu B<input name="teamB" maxlength="24" value="${escapeHtml(saved.teamB ?? "Rudé výhybky")}" autocomplete="off"></label><label class="field field--wide">Jména hráčů<textarea name="names" rows="5" required>${escapeHtml(saved.names?.join("\n") ?? "Alex\nBára\nCyril")}</textarea></label><label class="field fixed-option">Počet kol pevných týmů<input name="rounds" type="number" min="1" max="20" value="${escapeHtml(saved.rounds ?? 5)}"></label></div><p class="notice">🔒 Při každém předání počítače se soukromé karty skryjí a zobrazí se až po potvrzení nové role.</p><p class="error" id="form-error" role="alert"></p><div class="actions"><button class="btn btn--primary" type="submit">Zahájit partii</button><button class="btn btn--quiet" type="button" data-action="back">Zpět</button></div></form></section>`;
+    root.innerHTML = `<section class="screen panel">${reliefHeading("nova","Nastavení nové hry")}<p>Zadejte jména po jednom na řádek. První hráč začíná jako rozhodčí. U pevných týmů následují členové A a potom členové B.</p><form id="setup-form"><div class="form-grid"><label class="field field--wide">Herní režim<select name="mode"><option value="classic" ${saved.mode !== MODES.TEAM ? "selected" : ""}>Klasický režim</option><option value="team" ${saved.mode === MODES.TEAM ? "selected" : ""}>Týmový režim – vlastní varianta</option></select></label><label class="field fixed-option">Počet členů A<input type="number" name="sizeA" min="1" max="11" required value="${escapeHtml(saved.sizeA ?? 1)}"></label><label class="field fixed-option">Počet členů B<input type="number" name="sizeB" min="1" max="11" required value="${escapeHtml(saved.sizeB ?? 1)}"></label><label class="field">Název týmu A<input name="teamA" maxlength="24" value="${escapeHtml(saved.teamA ?? "Modré blesky")}" autocomplete="off"></label><label class="field">Název týmu B<input name="teamB" maxlength="24" value="${escapeHtml(saved.teamB ?? "Rudé výhybky")}" autocomplete="off"></label><label class="field field--wide">Jména hráčů<textarea name="names" rows="5" required>${escapeHtml(saved.names?.join("\n") ?? "Alex\nBára\nCyril")}</textarea></label><label class="field fixed-option">Počet kol pevných týmů<input name="rounds" type="number" min="1" max="20" value="${escapeHtml(saved.rounds ?? 5)}"></label></div><p class="notice privacy-note">Při každém předání počítače se soukromé karty skryjí a zobrazí se až po potvrzení nové role.</p><p class="error" id="form-error" role="alert"></p><div class="actions"><button class="btn btn--primary" type="submit">Zahájit partii</button><button class="btn btn--quiet" type="button" data-action="back">Zpět</button></div></form></section>`;
     root.querySelector(".form-grid").insertAdjacentHTML("beforeend",`<label class="field">Prostředí<select name="season">${themeOptions()}</select></label>`);
     root.querySelector("[name=season]").value=saved.season??visualSettings().season;
     const saveRules=ruleSwitches(root.querySelector(".form-grid"),false);
@@ -124,7 +135,7 @@ export function createUI(root, handlers) {
     const content = settings
       ? '<label class="field">Čas debaty v sekundách (0 = bez limitu)<input name="timer" type="number" min="0" max="3600"></label><div class="volume-settings"></div><label class="motion-option"><input type="checkbox" name="motion"> Omezit pohyb figurek a krajiny</label><p>Systémová předvolba omezeného pohybu má vždy přednost.</p><p role="status"></p>'
       : saved ? `<p>Poslední uložená partie · kolo ${saved.round} z ${saved.match.total}</p>${scoreList(saved)}` : "<p>Po zahájení první partie zde uvidíte její průběžné skóre.</p>";
-    root.innerHTML = `<section class="screen panel"><h2>${settings ? "Nastavení" : "Statistiky"}</h2>${content}<button class="btn btn--quiet" data-action="back">Zpět do menu</button></section>`;
+    root.innerHTML = `<section class="screen panel">${settings ? reliefHeading("volby","Nastavení") : reliefHeading("statistiky","Statistiky")}${content}<button class="btn btn--quiet" data-action="back">Zpět do menu</button></section>`;
     if (!settings) {
       root.querySelector("section").insertAdjacentHTML("beforeend",`<h3>Dokončené partie · ${history().length}</h3>${history().map(row=>`<details><summary>${escapeHtml(new Date(row.date).toLocaleDateString("cs"))} · ${row.rounds.length} kol</summary><p>${row.players.map(p=>escapeHtml(p.name)+" · "+p.points).join(" / ")}</p></details>`).join("")}`);
     }
@@ -151,6 +162,7 @@ export function createUI(root, handlers) {
       field.onchange = () => {
         root.querySelector("[role=status]").textContent = saveMotion(field.checked) ? "Nastavení uloženo." : "Nastavení nelze uložit.";
         field.checked = reducedMotion();
+        syncMotion();
       };
     }
     bindAction('[data-action="back"]', "click", menu);
@@ -169,7 +181,7 @@ export function createUI(root, handlers) {
     const info = roleInfo(view.role, view.setup);
     const isJudge = view.role === ROLES.JUDGE;
     const roster = TEAMS.map((team, index) => "Tým " + (index ? "B" : "A") + " · " + game.match.teams[team].map(player => player.name).join(", ")).join(" / ");
-    root.innerHTML = `<section class="screen panel game-screen"><header class="game-header"><div><span class="role-badge role-badge--${info.css}">${info.icon} ${escapeHtml(activePlayer(game, view.role))}</span><h2>${isJudge ? "Rozhraní rozhodčího" : "Soukromé rozhraní týmu"}</h2><p>Kolo ${view.round} / ${game.match.total} · ${escapeHtml(view.phase)}</p></div><div class="score" ${game.setup.mode === MODES.CLASSIC ? "hidden" : ""}><span>🔵 ${escapeHtml(view.setup.teamA)}: ${view.scores[ROLES.TEAM_A]}</span><span>🔴 ${escapeHtml(view.setup.teamB)}: ${view.scores[ROLES.TEAM_B]}</span></div><p>${escapeHtml(roster)}</p>
+    root.innerHTML = `<section class="screen panel game-screen"><header class="game-header"><div><span class="role-badge role-badge--${info.css}">${escapeHtml(activePlayer(game, view.role))}</span>${isJudge ? reliefHeading("soudce","Rozhraní rozhodčího") : reliefHeading("tym","Soukromé rozhraní týmu")}<p>Kolo ${view.round} / ${game.match.total} · ${escapeHtml(view.phase)}</p></div><div class="score" ${game.setup.mode === MODES.CLASSIC ? "hidden" : ""}><span class="score-a">${escapeHtml(view.setup.teamA)}: ${view.scores[ROLES.TEAM_A]}</span><span class="score-b">${escapeHtml(view.setup.teamB)}: ${view.scores[ROLES.TEAM_B]}</span></div><p>${escapeHtml(roster)}</p>
       ${game.setup.mode === MODES.CLASSIC ? `<details><summary>Trestné body hráčů</summary><p>${game.match.players.map(player => escapeHtml(player.name) + " · " + player.points).join(" / ")}</p></details>` : ""}</header><div class="dashboard"><section class="board"><div class="tabletop"><div class="live-board"><p role="status">Načítám 3D plochu…</p></div>${isJudge ? "" : '<section class="hand-dock" aria-label="Soukromá ruka" hidden></section>'}</div><button class="btn" data-action="camera">Výchozí pohled role</button><details class="public-figures"><summary>Přehled postav</summary></details><div class="figure-detail" aria-label="Detail figurky" role="region" hidden></div></section>${isJudge ? `<aside class="private-zone"><h3>Pokyny pro rozhodčího</h3><p>${PHASES[game.category][1]}</p><div class="round-actions"></div></aside>` : ""}</div><div class="demo-nav"><button class="btn" data-action="rules">Pravidla</button><button class="btn" data-action="pause">Pauza</button><button class="btn btn--quiet" data-action="menu">Do menu</button></div>${saved ? "" : '<p role="alert">Partii nelze uložit v tomto prohlížeči.</p>'}</section>`;
     connectBoard(isJudge,takeover===true);
     bindAction('[data-action="rules"]', "click", () => rules(returnToProfile));
@@ -245,6 +257,7 @@ export function createUI(root, handlers) {
     for (const [season,icon] of Object.entries(icons)) {
       const button=document.createElement("button");
       button.className="btn season-button";
+      button.dataset.season=season;
       button.textContent=icon;
       button.title=THEMES[season];
       button.setAttribute("aria-label",THEMES[season]);
@@ -353,13 +366,13 @@ export function createUI(root, handlers) {
   }
   function handoff(view) {
     const info = { name: activePlayer(game, view.pendingRole) };
-    root.innerHTML = `<section class="screen panel handoff"><div class="handoff__icon" aria-hidden="true">🔒</div><span class="tag">Soukromí chráněno</span><h2>Předejte počítač</h2><p>Na řadě je <strong>${escapeHtml(info.name)}</strong>. Předchozí soukromé karty jsou skryté.</p><p class="notice">Až bude u počítače správný tým nebo rozhodčí, potvrďte převzetí obrazovky.</p><div class="actions" style="justify-content:center"><button class="btn btn--primary" data-action="reveal">Jsem ${escapeHtml(info.name)} – zobrazit obrazovku</button><button class="btn btn--quiet" data-action="menu">Zpět do menu</button></div></section>`;
+    root.innerHTML = `<section class="screen panel handoff"><div class="handoff__icon" aria-hidden="true"></div><span class="tag">Soukromí chráněno</span>${reliefHeading("predani","Předejte počítač")}<p>Na řadě je <strong>${escapeHtml(info.name)}</strong>. Předchozí soukromé karty jsou skryté.</p><p class="notice">Až bude u počítače správný tým nebo rozhodčí, potvrďte převzetí obrazovky.</p><div class="actions" style="justify-content:center"><button class="btn btn--primary" data-action="reveal">Jsem ${escapeHtml(info.name)} – zobrazit obrazovku</button><button class="btn btn--quiet" data-action="menu">Zpět do menu</button></div></section>`;
     bindAction('[data-action="reveal"]', "click", () => { game = revealPendingRole(game); renderGame(true); });
     bindAction('[data-action="menu"]', "click", menu);
   }
   function revealScreen() {
     prepareRevealMusic();
-    root.innerHTML = '<section class="screen panel handoff"><h2>Předejte počítač oběma týmům</h2><p>Až budou oba týmy připravené, společně odhalte výsledek.</p><button class="btn btn--primary" data-action="result">Odhalit výsledek</button><button class="btn" data-sound></button><button class="btn" data-action="correct">Vrátit volbu rozhodčímu</button><button class="btn" data-action="menu">Do menu</button></section>';
+    root.innerHTML = `<section class="screen panel handoff">${reliefHeading("spolecne","Předejte počítač oběma týmům")}<p>Až budou oba týmy připravené, společně odhalte výsledek.</p><button class="btn btn--primary" data-action="result">Odhalit výsledek</button><button class="btn" data-sound></button><button class="btn" data-action="correct">Vrátit volbu rozhodčímu</button><button class="btn" data-action="menu">Do menu</button></section>`;
     soundButton(root.querySelector("[data-sound]"));
     bindAction('[data-action="result"]', "click", () => {
       if (!revealResult(game)) return;
@@ -382,7 +395,7 @@ export function createUI(root, handlers) {
   function pause() {
     clearBoard();
     if(game.debateEnd) {game.debateRemaining=Math.max(0,game.debateEnd-Date.now());delete game.debateEnd;saveMatch(game);}
-    root.innerHTML = '<section class="screen panel handoff"><h2>Partie je pozastavená</h2><button class="btn btn--primary" data-action="resume">Pokračovat</button><button class="btn" data-action="menu">Do menu</button><button class="btn" data-action="end">Ukončit partii</button></section>';
+    root.innerHTML = `<section class="screen panel handoff">${reliefHeading("pauza","Partie je pozastavená")}<button class="btn btn--primary" data-action="resume">Pokračovat</button><button class="btn" data-action="menu">Do menu</button><button class="btn" data-action="end">Ukončit partii</button></section>`;
     bindAction('[data-action="end"]', "click",async()=>{if(await confirmClay("Ukončit rozehranou partii a odstranit její uložení?")) {localStorage.removeItem("tramvajHruzy.match.v1");menu();}});
     bindAction('[data-action="resume"]', "click", () => {
       if(game.debateRemaining!=null) {game.debateEnd=Date.now()+game.debateRemaining;delete game.debateRemaining;}
@@ -393,7 +406,7 @@ export function createUI(root, handlers) {
   }
   function rules(back) {
     clearBoard();
-    root.innerHTML = `<section class="screen panel"><h2>Pravidla hry</h2>
+    root.innerHTML = `<section class="screen panel">${reliefHeading("pravidla","Pravidla hry")}
       <p>Hrají 3–13 lidí. Jeden rozhoduje a ostatní tvoří dva týmy. Každý hájí svou kolej.</p>
       <ol><li>Oba týmy dostanou po třech nevinných, vinných a modifikačních kartách. V týmu s více než třemi členy přidá každý další člen vlastní trojici modifikátorů. Menší tým role sdílí.</li>
       <li>Při zapnuté volbě Známé osobnosti se osm bonusů zamíchá mezi nevinné karty. Vybíráte jednu ze tří. Zvolená osobnost zůstane mimo kolej a ochrání tým i jeho členy před trestným bodem v tomto kole.</li>
